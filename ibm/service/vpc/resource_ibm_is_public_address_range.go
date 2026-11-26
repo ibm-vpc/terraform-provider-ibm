@@ -302,12 +302,12 @@ func ResourceIBMPublicAddressRange() *schema.Resource {
 				},
 			},
 			"cidr": &schema.Schema{
-				Type:          schema.TypeString,
-				Optional:      true,
-				Computed:      true,
-				ForceNew:      true,
+				Type:         schema.TypeString,
+				Optional:     true,
+				Computed:     true,
+				ForceNew:     true,
 				ExactlyOneOf: []string{"ipv4_address_count", "cidr", "authorized_cidr"},
-				Description:   "The public IPv4 range, expressed in CIDR format. If specified, used to allocate this public address range from a specific authorized CIDR.",
+				Description:  "The public IPv4 range, expressed in CIDR format. If specified, used to allocate this public address range from a specific authorized CIDR.",
 			},
 			"created_at": &schema.Schema{
 				Type:        schema.TypeString,
