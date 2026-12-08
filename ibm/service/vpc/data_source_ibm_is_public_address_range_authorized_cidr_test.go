@@ -35,6 +35,7 @@ func TestAccIBMIsPublicAddressRangeAuthorizedCIDRDataSourceBasic(t *testing.T) {
 					resource.TestCheckResourceAttrSet("data.ibm_is_public_address_range_authorized_cidr.is_public_address_range_authorized_cidr_instance", "ip_version"),
 					resource.TestCheckResourceAttrSet("data.ibm_is_public_address_range_authorized_cidr.is_public_address_range_authorized_cidr_instance", "name"),
 					resource.TestCheckResourceAttrSet("data.ibm_is_public_address_range_authorized_cidr.is_public_address_range_authorized_cidr_instance", "network_prefix_length"),
+					resource.TestCheckResourceAttrSet("data.ibm_is_public_address_range_authorized_cidr.is_public_address_range_authorized_cidr_instance", "origin"),
 					resource.TestCheckResourceAttrSet("data.ibm_is_public_address_range_authorized_cidr.is_public_address_range_authorized_cidr_instance", "resource_type"),
 				),
 			},

@@ -163,6 +163,11 @@ func ResourceIBMIsPublicAddressRangeAuthorizedCIDR() *schema.Resource {
 				Computed:    true,
 				Description: "The lifecycle state of the public address range authorized CIDR.",
 			},
+			"origin": {
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "The origin of this public address range authorized CIDR.",
+			},
 			"resource_type": {
 				Type:        schema.TypeString,
 				Computed:    true,
@@ -375,6 +380,10 @@ func resourceIBMIsPublicAddressRangeAuthorizedCIDRRead(context context.Context, 
 	if err = d.Set("lifecycle_state", authorizedCIDR.LifecycleState); err != nil {
 		err = fmt.Errorf("Error setting lifecycle_state: %s", err)
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_public_address_range_authorized_cidr", "read", "set-lifecycle_state").GetDiag()
+	}
+	if err = d.Set("origin", authorizedCIDR.Origin); err != nil {
+		err = fmt.Errorf("Error setting origin: %s", err)
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_public_address_range_authorized_cidr", "read", "set-origin").GetDiag()
 	}
 	if err = d.Set("resource_type", authorizedCIDR.ResourceType); err != nil {
 		err = fmt.Errorf("Error setting resource_type: %s", err)

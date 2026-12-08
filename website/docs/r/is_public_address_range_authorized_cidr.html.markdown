@@ -64,6 +64,7 @@ In addition to all argument reference list, you can access the following attribu
   - `message` - (String) An explanation of the reason for this lifecycle state.
   - `more_info` - (String) A link to documentation about the reason for this lifecycle state.
 - `lifecycle_state` - (String) The lifecycle state of the public address range authorized CIDR.
+- `origin` - (String) The origin of this public address range authorized CIDR.
 - `resource_group` - (List) The resource group for this public address range authorized CIDR.
 
   Nested schema for `resource_group`:

@@ -118,6 +118,11 @@ func DataSourceIBMIsPublicAddressRangeAuthorizedCIDR() *schema.Resource {
 				Computed:    true,
 				Description: "The network prefix length for this public address range authorized CIDR.",
 			},
+			"origin": &schema.Schema{
+				Type:        schema.TypeString,
+				Computed:    true,
+				Description: "The origin of this public address range authorized CIDR:- `user_onboarded`: An externally procured CIDR range onboarded by the user into the  VPC infrastructure.- `provider_migrated`: A provider-managed CIDR range migrated from Classic  infrastructure to the VPC infrastructure.- `provider_vpc`: A provider-managed CIDR range allocated from the VPC infrastructure.The enumerated values for this property may[expand](https://cloud.ibm.com/apidocs/vpc#property-value-expansion) in the future.",
+			},
 			"resource_group": &schema.Schema{
 				Type:        schema.TypeList,
 				Computed:    true,
@@ -247,6 +252,10 @@ func dataSourceIBMIsPublicAddressRangeAuthorizedCIDRRead(context context.Context
 
 	if err = d.Set("network_prefix_length", flex.IntValue(publicAddressRangeAuthorizedCIDR.NetworkPrefixLength)); err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting network_prefix_length: %s", err), "(Data) ibm_is_public_address_range_authorized_cidr", "read", "set-network_prefix_length").GetDiag()
+	}
+
+	if err = d.Set("origin", publicAddressRangeAuthorizedCIDR.Origin); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting origin: %s", err), "(Data) ibm_is_public_address_range_authorized_cidr", "read", "set-origin").GetDiag()
 	}
 
 	resourceGroup := []map[string]interface{}{}

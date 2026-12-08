@@ -37,6 +37,11 @@ func DataSourceIBMIsPublicAddressRangeAuthorizedCidrs() *schema.Resource {
 				Optional:    true,
 				Description: "Filters the collection to resources with an `availability_mode` property matching the exact specified value.",
 			},
+			"origin": &schema.Schema{
+				Type:        schema.TypeString,
+				Optional:    true,
+				Description: "Filters the collection to resources with an `origin` property matching the exact specified value.",
+			},
 			"authorized_cidrs": &schema.Schema{
 				Type:        schema.TypeList,
 				Computed:    true,
@@ -135,6 +140,11 @@ func DataSourceIBMIsPublicAddressRangeAuthorizedCidrs() *schema.Resource {
 							Computed:    true,
 							Description: "The network prefix length for this public address range authorized CIDR.",
 						},
+						"origin": &schema.Schema{
+							Type:        schema.TypeString,
+							Computed:    true,
+							Description: "The origin of this public address range authorized CIDR:- `user_onboarded`: An externally procured CIDR range onboarded by the user into the  VPC infrastructure.- `provider_migrated`: A provider-managed CIDR range migrated from Classic  infrastructure to the VPC infrastructure.- `provider_vpc`: A provider-managed CIDR range allocated from the VPC infrastructure.The enumerated values for this property may[expand](https://cloud.ibm.com/apidocs/vpc#property-value-expansion) in the future.",
+						},
 						"resource_group": &schema.Schema{
 							Type:        schema.TypeList,
 							Computed:    true,
@@ -206,6 +216,9 @@ func dataSourceIBMIsPublicAddressRangeAuthorizedCidrsRead(context context.Contex
 	if _, ok := d.GetOk("availability_mode"); ok {
 		listPublicAddressRangeAuthorizedCidrsOptions.SetAvailabilityMode(d.Get("availability_mode").(string))
 	}
+	if _, ok := d.GetOk("origin"); ok {
+		listPublicAddressRangeAuthorizedCidrsOptions.SetOrigin(d.Get("origin").(string))
+	}
 
 	var pager *vpcv1.PublicAddressRangeAuthorizedCIDRsPager
 	pager, err = vpcClient.NewPublicAddressRangeAuthorizedCIDRsPager(listPublicAddressRangeAuthorizedCidrsOptions)
@@ -271,6 +284,9 @@ func DataSourceIBMIsPublicAddressRangeAuthorizedCidrsPublicAddressRangeAuthorize
 	modelMap["lifecycle_state"] = *model.LifecycleState
 	modelMap["name"] = *model.Name
 	modelMap["network_prefix_length"] = flex.IntValue(model.NetworkPrefixLength)
+	if model.Origin != nil {
+		modelMap["origin"] = *model.Origin
+	}
 	resourceGroup := []map[string]interface{}{}
 	if !core.IsNil(model.ResourceGroup) {
 		resourceGroupMap, err := DataSourceIBMIsPublicAddressRangeAuthorizedCidrsResourceGroupReferenceToMap(model.ResourceGroup)
