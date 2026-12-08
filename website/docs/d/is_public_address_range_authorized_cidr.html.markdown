@@ -58,6 +58,8 @@ Nested schema for **lifecycle_reasons**:
   * Constraints: The maximum length is `63` characters. The minimum length is `1` character. The value must match regular expression `/^([a-z]|[a-z][-a-z0-9]*[a-z0-9]|[0-9][-a-z0-9]*([a-z]|[-a-z][-a-z0-9]*[a-z0-9]))$/`.
 * `network_prefix_length` - (Integer) The network prefix length for this public address range authorized CIDR.
   * Constraints: The maximum value is `128`. The minimum value is `1`.
+* `origin` - (String) The origin of this public address range authorized CIDR:- `user_onboarded`: An externally procured CIDR range onboarded by the user into the  VPC infrastructure.- `provider_migrated`: A provider-managed CIDR range migrated from Classic  infrastructure to the VPC infrastructure.- `provider_vpc`: A provider-managed CIDR range allocated from the VPC infrastructure.The enumerated values for this property may[expand](https://cloud.ibm.com/apidocs/vpc#property-value-expansion) in the future.
+  * Constraints: Allowable values are: `provider_migrated`, `provider_vpc`, `user_onboarded`. The value must match regular expression `/^[a-z][a-z0-9]*(_[a-z0-9]+)*$/`.
 * `resource_group` - (List) The resource group for this public address range authorized CIDR.
 Nested schema for **resource_group**:
 	* `href` - (String) The URL for this resource group.
