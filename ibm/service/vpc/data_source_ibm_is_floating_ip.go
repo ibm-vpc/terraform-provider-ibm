@@ -343,7 +343,7 @@ func floatingIPGet(ctx context.Context, d *schema.ResourceData, meta interface{}
 				authorizedCIDRList = append(authorizedCIDRList, authorizedCIDRMap)
 			}
 			if err = d.Set(isFloatingIPAuthorizedCIDR, authorizedCIDRList); err != nil {
-				return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting authorized_cidr: %s", err), "(Data) ibm_ibm_is_floating_ip", "read", "set-authorized_cidr").GetDiag()
+				return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting authorized_cidr: %s", err), "(Data) ibm_is_floating_ip", "read", "set-authorized_cidr").GetDiag()
 			}
 			profileList := make([]map[string]interface{}, 0)
 			if floatingIP.Profile != nil {
@@ -360,7 +360,7 @@ func floatingIPGet(ctx context.Context, d *schema.ResourceData, meta interface{}
 				profileList = append(profileList, profileMap)
 			}
 			if err = d.Set(isFloatingIPProfile, profileList); err != nil {
-				return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting profile: %s", err), "(Data) ibm_ibm_is_floating_ip", "read", "set-profile").GetDiag()
+				return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting profile: %s", err), "(Data) ibm_is_floating_ip", "read", "set-profile").GetDiag()
 			}
 
 			if floatingIP.Target != nil {

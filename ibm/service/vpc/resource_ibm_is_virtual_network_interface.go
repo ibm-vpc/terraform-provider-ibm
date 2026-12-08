@@ -716,19 +716,17 @@ func resourceIBMIsVirtualNetworkInterfaceRead(context context.Context, d *schema
 			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface", "read", "set-zone").GetDiag()
 		}
 	}
-	if !core.IsNil(virtualNetworkInterface.PublicAddressRanges) {
-		publicAddressRanges := []map[string]interface{}{}
-		for _, parItem := range virtualNetworkInterface.PublicAddressRanges {
-			parItemMap, err := resourceIBMIsVirtualNetworkInterfacePublicAddressRangeReferenceToMap(&parItem)
-			if err != nil {
-				return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface", "read", "public_address_ranges-to-map").GetDiag()
-			}
-			publicAddressRanges = append(publicAddressRanges, parItemMap)
+	publicAddressRanges := []map[string]interface{}{}
+	for _, parItem := range virtualNetworkInterface.PublicAddressRanges {
+		parItemMap, err := resourceIBMIsVirtualNetworkInterfacePublicAddressRangeReferenceToMap(&parItem)
+		if err != nil {
+			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface", "read", "public_address_ranges-to-map").GetDiag()
 		}
-		if err = d.Set("public_address_ranges", publicAddressRanges); err != nil {
-			err = fmt.Errorf("Error setting public_address_ranges: %s", err)
-			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface", "read", "set-public_address_ranges").GetDiag()
-		}
+		publicAddressRanges = append(publicAddressRanges, parItemMap)
+	}
+	if err = d.Set("public_address_ranges", publicAddressRanges); err != nil {
+		err = fmt.Errorf("Error setting public_address_ranges: %s", err)
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface", "read", "set-public_address_ranges").GetDiag()
 	}
 
 	tags, err := flex.GetGlobalTagsUsingCRN(meta, *virtualNetworkInterface.CRN, "", isUserTagType)
