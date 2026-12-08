@@ -755,9 +755,11 @@ Review the argument references that you can specify for your resource.
 
 - `default_trusted_profile_auto_link` - (Optional, Forces new resource, Boolean) If set to `true`, the system will create a link to the specified `target` trusted profile during instance creation. Regardless of whether a link is created by the system or manually using the IAM Identity service, it will be automatically deleted when the instance is deleted. Default value : **true**
 - `default_trusted_profile_target` - (Optional, Forces new resource, String) The unique identifier or CRN of the default IAM trusted profile to use for this virtual server instance.
-- `boot_firmware_selection_mode` - (Optional, String) The boot firmware selection mode to use for this virtual server instance. Possible values are: `bios` - Basic Input/Output System (BIOS) boot firmware, `detect` - Automatically detect the appropriate boot firmware, `uefi` - Unified Extensible Firmware Interface (UEFI) boot firmware. If unspecified, the default boot firmware selection mode from the profile will be used. **Constraints: Allowable values are: `bios`, `detect`, `uefi`**
+- `boot_firmware_selection_mode` - (Optional, String) The boot firmware selection mode to use for this virtual server instance. Possible values are: `bios` - Basic Input/Output System (BIOS) boot firmware, `detect` - Automatically detect the appropriate boot firmware, `uefi` - Unified Extensible Firmware Interface (UEFI) boot firmware. If unspecified, `detect` will be used, but this default value may change in the future. **Constraints: Allowable values are: `bios`, `detect`, `uefi`**
 
-  ~>**Note:** For this property to be set to `bios`, `enable_secure_boot` must be `false` and `confidential_compute_mode` must be disabled.
+  ~>**Note:** For this property to be set to `bios`, `enable_secure_boot` must be `false` and `confidential_compute_mode` must be `disabled`. This is validated at plan time for values set in the configuration.
+
+  ~>**Note:** This argument is optional and computed. Removing it from the configuration does not revert the instance to the default mode; to go back, set it to `detect` explicitly.
 
 - `enable_secure_boot` - (Optional, Boolean) Indicates whether secure boot is enabled for this virtual server instance.If unspecified, the default secure boot mode from the profile will be used. {Select Availability}
 

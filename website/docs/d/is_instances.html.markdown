@@ -108,7 +108,7 @@ In addition to all argument reference list, you can access the following attribu
 
 	- `boot_firmware` - (String) The active boot firmware for this virtual server instance. This property will be absent if the instance status is not running.
 
-	- `boot_firmware_selection_mode` - (String) The boot firmware selection mode to use for this virtual server instance. Possible values are: `bios` - Basic Input/Output System (BIOS) boot firmware, `detect` - Automatically detect the appropriate boot firmware, `uefi` - Unified Extensible Firmware Interface (UEFI) boot firmware. If unspecified, the default boot firmware selection mode from the profile will be used.
+	- `boot_firmware_selection_mode` - (String) The boot firmware selection mode to use for this virtual server instance. Possible values are: `bios` - Basic Input/Output System (BIOS) boot firmware, `detect` - Automatically detect the appropriate boot firmware, `uefi` - Unified Extensible Firmware Interface (UEFI) boot firmware. If unspecified, `detect` will be used, but this default value may change in the future.
 
 	- `confidential_compute_mode` - (String) The confidential compute mode to use for this virtual server instance.If unspecified, the default confidential compute mode from the profile will be used.
 	- `crn` - (String) The CRN of the instance.

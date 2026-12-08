@@ -253,7 +253,7 @@ func DataSourceIBMISInstances() *schema.Resource {
 						"boot_firmware_selection_mode": &schema.Schema{
 							Type:        schema.TypeString,
 							Computed:    true,
-							Description: "The boot firmware selection mode to use for this virtual server instance. If unspecified, the default boot firmware selection mode from the profile will be used.",
+							Description: "The boot firmware selection mode to use for this virtual server instance. If unspecified, `detect` will be used, but this default value may change in the future.",
 						},
 						"boot_firmware": &schema.Schema{
 							Type:        schema.TypeString,

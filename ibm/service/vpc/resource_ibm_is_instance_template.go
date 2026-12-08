@@ -95,6 +95,11 @@ func ResourceIBMISInstanceTemplate() *schema.Resource {
 				func(_ context.Context, diff *schema.ResourceDiff, v interface{}) error {
 					return flex.ResourceVolumeAttachmentValidate(diff)
 				}),
+
+			customdiff.Sequence(
+				func(_ context.Context, diff *schema.ResourceDiff, v interface{}) error {
+					return validateBootFirmwareBios(diff)
+				}),
 		),
 
 		Schema: map[string]*schema.Schema{
@@ -274,7 +279,7 @@ func ResourceIBMISInstanceTemplate() *schema.Resource {
 				Computed:     true,
 				ForceNew:     true,
 				ValidateFunc: validate.InvokeValidator("ibm_is_instance_template", "boot_firmware_selection_mode"),
-				Description:  "The boot firmware selection mode to use for this virtual server instance. If unspecified, the default boot firmware selection mode from the profile will be used.",
+				Description:  "The boot firmware selection mode to use for this virtual server instance. If unspecified, `detect` will be used, but this default value may change in the future.",
 			},
 
 			isInstanceTemplateMetadataServiceEnabled: {
@@ -1447,9 +1452,6 @@ func ResourceIBMISInstanceTemplateValidator() *validate.ResourceValidator {
 			Type:                       validate.TypeString,
 			Optional:                   true,
 			AllowedValues:              "bios, detect, uefi",
-			Regexp:                     `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`,
-			MinValueLength:             1,
-			MaxValueLength:             128,
 		},
 		validate.ValidateSchema{
 			Identifier:                 isInstanceTemplateVolAttachmentName,

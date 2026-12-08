@@ -5057,6 +5057,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVE
 // TestAccIBMISInstance_BootFirmwareSelectionMode_update verifies that
 // boot_firmware_selection_mode can be changed via PATCH (requires stop first).
 // Pattern mirrors TestAccIBMISInstanceSGXtoTDX_basic.
+// Requires an instance profile whose supported_boot_firmware includes both bios and uefi.
 func TestAccIBMISInstance_BootFirmwareSelectionMode_update(t *testing.T) {
 	var instance string
 	vpcname := fmt.Sprintf("tf-vpc-%d", acctest.RandIntRange(10, 100))
@@ -5087,6 +5088,9 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVE
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr(
 						"ibm_is_instance_action.testacc_instanceaction", "action", "stop"),
+					// boot_firmware is absent when the instance is not running
+					resource.TestCheckResourceAttr(
+						"ibm_is_instance.testacc_instance", "boot_firmware", ""),
 				),
 			},
 			// Step 3: patch to bios while stopped
@@ -5125,6 +5129,8 @@ func testAccCheckIBMISInstanceBootFirmwareConfig(vpcname, subnetname, sshname, p
 		image                        = "%s"
 		profile                      = "%s"
 		boot_firmware_selection_mode = "%s"
+		enable_secure_boot           = false
+		confidential_compute_mode    = "disabled"
 		primary_network_interface {
 			subnet = ibm_is_subnet.testacc_subnet.id
 		}

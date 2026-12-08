@@ -1658,10 +1658,13 @@ func instanceGetByName(context context.Context, d *schema.ResourceData, meta int
 			return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting boot_firmware_selection_mode: %s", err), "(Data) ibm_is_instance", "read", "set-boot_firmware_selection_mode").GetDiag()
 		}
 	}
+	// boot_firmware is absent unless the instance is running; clear it explicitly so state does not go stale.
+	bootFirmware := ""
 	if !core.IsNil(instance.BootFirmware) {
-		if err = d.Set("boot_firmware", instance.BootFirmware); err != nil {
-			return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting boot_firmware: %s", err), "(Data) ibm_is_instance", "read", "set-boot_firmware").GetDiag()
-		}
+		bootFirmware = *instance.BootFirmware
+	}
+	if err = d.Set("boot_firmware", bootFirmware); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting boot_firmware: %s", err), "(Data) ibm_is_instance", "read", "set-boot_firmware").GetDiag()
 	}
 	if instance.NetworkInterfaces != nil {
 		interfacesList := make([]map[string]interface{}, 0)

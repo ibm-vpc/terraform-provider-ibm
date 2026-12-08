@@ -188,6 +188,10 @@ func ResourceIBMISInstance() *schema.Resource {
 				func(_ context.Context, diff *schema.ResourceDiff, v interface{}) error {
 					return flex.ResourceValidateAccessTags(diff, v)
 				}),
+			customdiff.Sequence(
+				func(_ context.Context, diff *schema.ResourceDiff, v interface{}) error {
+					return validateBootFirmwareBios(diff)
+				}),
 		),
 
 		Schema: map[string]*schema.Schema{
@@ -459,7 +463,7 @@ func ResourceIBMISInstance() *schema.Resource {
 				Optional:     true,
 				Computed:     true,
 				ValidateFunc: validate.InvokeValidator("ibm_is_instance", "boot_firmware_selection_mode"),
-				Description:  "The boot firmware selection mode to use for this virtual server instance. If unspecified, the default boot firmware selection mode from the profile will be used.",
+				Description:  "The boot firmware selection mode to use for this virtual server instance. If unspecified, `detect` will be used, but this default value may change in the future.",
 			},
 			"boot_firmware": &schema.Schema{
 				Type:        schema.TypeString,
@@ -2237,6 +2241,29 @@ func ResourceIBMISInstance() *schema.Resource {
 	}
 }
 
+// validateBootFirmwareBios rejects boot_firmware_selection_mode = "bios" when the configuration
+// also sets enable_secure_boot = true or a confidential_compute_mode other than "disabled",
+// as the VPC API does not allow either combination.
+func validateBootFirmwareBios(diff *schema.ResourceDiff) error {
+	rawConfig := diff.GetRawConfig()
+	if rawConfig.IsNull() || !rawConfig.IsKnown() {
+		return nil
+	}
+	mode := rawConfig.GetAttr("boot_firmware_selection_mode")
+	if mode.IsNull() || !mode.IsKnown() || mode.AsString() != "bios" {
+		return nil
+	}
+	secureBoot := rawConfig.GetAttr("enable_secure_boot")
+	if !secureBoot.IsNull() && secureBoot.IsKnown() && secureBoot.True() {
+		return fmt.Errorf("boot_firmware_selection_mode cannot be set to \"bios\" when enable_secure_boot is true")
+	}
+	ccm := rawConfig.GetAttr("confidential_compute_mode")
+	if !ccm.IsNull() && ccm.IsKnown() && ccm.AsString() != "disabled" {
+		return fmt.Errorf("boot_firmware_selection_mode cannot be set to \"bios\" when confidential_compute_mode is %q; it must be \"disabled\"", ccm.AsString())
+	}
+	return nil
+}
+
 func ResourceIBMISInstanceValidator() *validate.ResourceValidator {
 	actions := "stop, start, reboot"
 	host_failure := "restart, stop"
@@ -2260,9 +2287,6 @@ func ResourceIBMISInstanceValidator() *validate.ResourceValidator {
 			Type:                       validate.TypeString,
 			Optional:                   true,
 			AllowedValues:              "bios, detect, uefi",
-			Regexp:                     `^[a-z][a-z0-9]*(_[a-z0-9]+)*$`,
-			MinValueLength:             1,
-			MaxValueLength:             128,
 		},
 		validate.ValidateSchema{
 			Identifier:                 isInstanceMetadataServiceRespHopLimit,
@@ -5654,11 +5678,14 @@ func instanceGet(context context.Context, d *schema.ResourceData, meta interface
 			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance", "read", "set-boot_firmware_selection_mode").GetDiag()
 		}
 	}
+	// boot_firmware is absent unless the instance is running; clear it explicitly so state does not go stale.
+	bootFirmware := ""
 	if !core.IsNil(instance.BootFirmware) {
-		if err = d.Set("boot_firmware", instance.BootFirmware); err != nil {
-			err = fmt.Errorf("Error setting boot_firmware: %s", err)
-			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance", "read", "set-boot_firmware").GetDiag()
-		}
+		bootFirmware = *instance.BootFirmware
+	}
+	if err = d.Set("boot_firmware", bootFirmware); err != nil {
+		err = fmt.Errorf("Error setting boot_firmware: %s", err)
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance", "read", "set-boot_firmware").GetDiag()
 	}
 	instanceInitialization, response, err := instanceC.GetInstanceInitializationWithContext(context, getinsIniOptions)
 	if err != nil {
