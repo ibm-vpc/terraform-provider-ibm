@@ -15,7 +15,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.96.1-5136e54a-20241108-203028
+ * IBM OpenAPI SDK Code Generator Version: 3.116.0-df613dbc-20260803-154903
  */
 
 // Package vpcv1 : Operations and models for the VpcV1 service
@@ -38,7 +38,7 @@ import (
 // VpcV1 : The IBM Cloud Virtual Private Cloud (VPC) API can be used to programmatically provision and manage virtual
 // server instances, along with subnets, volumes, load balancers, and more.
 //
-// API Version: 2026-04-07
+// API Version: 2026-09-01
 type VpcV1 struct {
 	Service *core.BaseService
 
@@ -46,8 +46,8 @@ type VpcV1 struct {
 	// `2`.
 	Generation *int64
 
-	// The API version, in format `YYYY-MM-DD`. For the API behavior documented here, specify any date between `2026-04-07`
-	// and `2026-08-10`.
+	// The API version, in format `YYYY-MM-DD`. For the API behavior documented here, specify any date between `2026-09-01`
+	// and `2026-09-24`.
 	Version *string
 }
 
@@ -160,6 +160,7 @@ func GetServiceURLForRegion(region string) (string, error) {
 		"eu-es":    "https://eu-es.iaas.cloud.ibm.com/v1",    // Spain (Madrid)
 		"eu-gb":    "https://eu-gb.iaas.cloud.ibm.com/v1",    // United Kingdom (London)
 		"in-che":   "https://in-che.iaas.cloud.ibm.com/v1",   // India (Chennai)
+		"in-mum":   "https://in-mum.iaas.cloud.ibm.com/v1",   // India (Mumbai)
 		"jp-osa":   "https://jp-osa.iaas.cloud.ibm.com/v1",   // Japan (Osaka)
 		"jp-tok":   "https://jp-tok.iaas.cloud.ibm.com/v1",   // Japan (Tokyo)
 		"us-east":  "https://us-east.iaas.cloud.ibm.com/v1",  // US East (Washington DC)
@@ -248,12 +249,12 @@ func (vpc *VpcV1) ListBackupPoliciesWithContext(ctx context.Context, listBackupP
 		return
 	}
 
-	for headerName, headerValue := range listBackupPoliciesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBackupPolicies")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBackupPolicies")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBackupPoliciesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -332,12 +333,12 @@ func (vpc *VpcV1) CreateBackupPolicyWithContext(ctx context.Context, createBacku
 		return
 	}
 
-	for headerName, headerValue := range createBackupPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBackupPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBackupPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createBackupPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -412,12 +413,12 @@ func (vpc *VpcV1) ListBackupPolicyJobsWithContext(ctx context.Context, listBacku
 		return
 	}
 
-	for headerName, headerValue := range listBackupPolicyJobsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBackupPolicyJobs")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBackupPolicyJobs")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBackupPolicyJobsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -509,12 +510,12 @@ func (vpc *VpcV1) GetBackupPolicyJobWithContext(ctx context.Context, getBackupPo
 		return
 	}
 
-	for headerName, headerValue := range getBackupPolicyJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBackupPolicyJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBackupPolicyJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBackupPolicyJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -581,12 +582,12 @@ func (vpc *VpcV1) ListBackupPolicyPlansWithContext(ctx context.Context, listBack
 		return
 	}
 
-	for headerName, headerValue := range listBackupPolicyPlansOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBackupPolicyPlans")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBackupPolicyPlans")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBackupPolicyPlansOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -663,12 +664,12 @@ func (vpc *VpcV1) CreateBackupPolicyPlanWithContext(ctx context.Context, createB
 		return
 	}
 
-	for headerName, headerValue := range createBackupPolicyPlanOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBackupPolicyPlan")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBackupPolicyPlan")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createBackupPolicyPlanOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -773,12 +774,12 @@ func (vpc *VpcV1) DeleteBackupPolicyPlanWithContext(ctx context.Context, deleteB
 		return
 	}
 
-	for headerName, headerValue := range deleteBackupPolicyPlanOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBackupPolicyPlan")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBackupPolicyPlan")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteBackupPolicyPlanOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -849,12 +850,12 @@ func (vpc *VpcV1) GetBackupPolicyPlanWithContext(ctx context.Context, getBackupP
 		return
 	}
 
-	for headerName, headerValue := range getBackupPolicyPlanOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBackupPolicyPlan")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBackupPolicyPlan")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBackupPolicyPlanOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -923,12 +924,12 @@ func (vpc *VpcV1) UpdateBackupPolicyPlanWithContext(ctx context.Context, updateB
 		return
 	}
 
-	for headerName, headerValue := range updateBackupPolicyPlanOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBackupPolicyPlan")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBackupPolicyPlan")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateBackupPolicyPlanOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1008,12 +1009,12 @@ func (vpc *VpcV1) DeleteBackupPolicyWithContext(ctx context.Context, deleteBacku
 		return
 	}
 
-	for headerName, headerValue := range deleteBackupPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBackupPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBackupPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteBackupPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1083,12 +1084,12 @@ func (vpc *VpcV1) GetBackupPolicyWithContext(ctx context.Context, getBackupPolic
 		return
 	}
 
-	for headerName, headerValue := range getBackupPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBackupPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBackupPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBackupPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1156,12 +1157,12 @@ func (vpc *VpcV1) UpdateBackupPolicyWithContext(ctx context.Context, updateBacku
 		return
 	}
 
-	for headerName, headerValue := range updateBackupPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBackupPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBackupPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateBackupPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1229,12 +1230,12 @@ func (vpc *VpcV1) ListBareMetalServerCapacitiesWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range listBareMetalServerCapacitiesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerCapacities")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerCapacities")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBareMetalServerCapacitiesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1306,12 +1307,12 @@ func (vpc *VpcV1) ListBareMetalServerProfilesWithContext(ctx context.Context, li
 		return
 	}
 
-	for headerName, headerValue := range listBareMetalServerProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBareMetalServerProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1384,12 +1385,12 @@ func (vpc *VpcV1) GetBareMetalServerProfileWithContext(ctx context.Context, getB
 		return
 	}
 
-	for headerName, headerValue := range getBareMetalServerProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBareMetalServerProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1447,12 +1448,12 @@ func (vpc *VpcV1) ListBareMetalServersWithContext(ctx context.Context, listBareM
 		return
 	}
 
-	for headerName, headerValue := range listBareMetalServersOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServers")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServers")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBareMetalServersOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1549,12 +1550,12 @@ func (vpc *VpcV1) CreateBareMetalServerWithContext(ctx context.Context, createBa
 		return
 	}
 
-	for headerName, headerValue := range createBareMetalServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBareMetalServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBareMetalServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createBareMetalServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1632,12 +1633,12 @@ func (vpc *VpcV1) CreateBareMetalServerConsoleAccessTokenWithContext(ctx context
 		return
 	}
 
-	for headerName, headerValue := range createBareMetalServerConsoleAccessTokenOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBareMetalServerConsoleAccessToken")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBareMetalServerConsoleAccessToken")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createBareMetalServerConsoleAccessTokenOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1719,12 +1720,12 @@ func (vpc *VpcV1) ListBareMetalServerDisksWithContext(ctx context.Context, listB
 		return
 	}
 
-	for headerName, headerValue := range listBareMetalServerDisksOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerDisks")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerDisks")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBareMetalServerDisksOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1792,12 +1793,12 @@ func (vpc *VpcV1) GetBareMetalServerDiskWithContext(ctx context.Context, getBare
 		return
 	}
 
-	for headerName, headerValue := range getBareMetalServerDiskOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerDisk")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerDisk")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBareMetalServerDiskOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1865,12 +1866,12 @@ func (vpc *VpcV1) UpdateBareMetalServerDiskWithContext(ctx context.Context, upda
 		return
 	}
 
-	for headerName, headerValue := range updateBareMetalServerDiskOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBareMetalServerDisk")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBareMetalServerDisk")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateBareMetalServerDiskOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -1951,12 +1952,12 @@ func (vpc *VpcV1) ListBareMetalServerNetworkAttachmentsWithContext(ctx context.C
 		return
 	}
 
-	for headerName, headerValue := range listBareMetalServerNetworkAttachmentsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerNetworkAttachments")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerNetworkAttachments")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBareMetalServerNetworkAttachmentsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2031,12 +2032,12 @@ func (vpc *VpcV1) CreateBareMetalServerNetworkAttachmentWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range createBareMetalServerNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBareMetalServerNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBareMetalServerNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createBareMetalServerNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2114,12 +2115,12 @@ func (vpc *VpcV1) DeleteBareMetalServerNetworkAttachmentWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range deleteBareMetalServerNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBareMetalServerNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBareMetalServerNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteBareMetalServerNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -2177,12 +2178,12 @@ func (vpc *VpcV1) GetBareMetalServerNetworkAttachmentWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range getBareMetalServerNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBareMetalServerNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2252,12 +2253,12 @@ func (vpc *VpcV1) UpdateBareMetalServerNetworkAttachmentWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range updateBareMetalServerNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBareMetalServerNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBareMetalServerNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateBareMetalServerNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2338,12 +2339,12 @@ func (vpc *VpcV1) ListBareMetalServerNetworkInterfacesWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range listBareMetalServerNetworkInterfacesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerNetworkInterfaces")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerNetworkInterfaces")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBareMetalServerNetworkInterfacesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2424,12 +2425,12 @@ func (vpc *VpcV1) CreateBareMetalServerNetworkInterfaceWithContext(ctx context.C
 		return
 	}
 
-	for headerName, headerValue := range createBareMetalServerNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBareMetalServerNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateBareMetalServerNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createBareMetalServerNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2510,12 +2511,12 @@ func (vpc *VpcV1) DeleteBareMetalServerNetworkInterfaceWithContext(ctx context.C
 		return
 	}
 
-	for headerName, headerValue := range deleteBareMetalServerNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBareMetalServerNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBareMetalServerNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteBareMetalServerNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -2577,12 +2578,12 @@ func (vpc *VpcV1) GetBareMetalServerNetworkInterfaceWithContext(ctx context.Cont
 		return
 	}
 
-	for headerName, headerValue := range getBareMetalServerNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBareMetalServerNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2656,12 +2657,12 @@ func (vpc *VpcV1) UpdateBareMetalServerNetworkInterfaceWithContext(ctx context.C
 		return
 	}
 
-	for headerName, headerValue := range updateBareMetalServerNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBareMetalServerNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBareMetalServerNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateBareMetalServerNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2736,12 +2737,12 @@ func (vpc *VpcV1) ListBareMetalServerNetworkInterfaceFloatingIpsWithContext(ctx 
 		return
 	}
 
-	for headerName, headerValue := range listBareMetalServerNetworkInterfaceFloatingIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerNetworkInterfaceFloatingIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerNetworkInterfaceFloatingIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBareMetalServerNetworkInterfaceFloatingIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2810,12 +2811,12 @@ func (vpc *VpcV1) RemoveBareMetalServerNetworkInterfaceFloatingIPWithContext(ctx
 		return
 	}
 
-	for headerName, headerValue := range removeBareMetalServerNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveBareMetalServerNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveBareMetalServerNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range removeBareMetalServerNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -2875,12 +2876,12 @@ func (vpc *VpcV1) GetBareMetalServerNetworkInterfaceFloatingIPWithContext(ctx co
 		return
 	}
 
-	for headerName, headerValue := range getBareMetalServerNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBareMetalServerNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -2958,12 +2959,12 @@ func (vpc *VpcV1) AddBareMetalServerNetworkInterfaceFloatingIPWithContext(ctx co
 		return
 	}
 
-	for headerName, headerValue := range addBareMetalServerNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddBareMetalServerNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddBareMetalServerNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range addBareMetalServerNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3034,12 +3035,12 @@ func (vpc *VpcV1) ListBareMetalServerNetworkInterfaceIpsWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range listBareMetalServerNetworkInterfaceIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerNetworkInterfaceIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListBareMetalServerNetworkInterfaceIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listBareMetalServerNetworkInterfaceIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3111,12 +3112,12 @@ func (vpc *VpcV1) GetBareMetalServerNetworkInterfaceIPWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range getBareMetalServerNetworkInterfaceIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerNetworkInterfaceIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerNetworkInterfaceIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBareMetalServerNetworkInterfaceIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3184,12 +3185,12 @@ func (vpc *VpcV1) DeleteBareMetalServerWithContext(ctx context.Context, deleteBa
 		return
 	}
 
-	for headerName, headerValue := range deleteBareMetalServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBareMetalServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteBareMetalServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteBareMetalServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -3246,12 +3247,12 @@ func (vpc *VpcV1) GetBareMetalServerWithContext(ctx context.Context, getBareMeta
 		return
 	}
 
-	for headerName, headerValue := range getBareMetalServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBareMetalServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3322,12 +3323,12 @@ func (vpc *VpcV1) UpdateBareMetalServerWithContext(ctx context.Context, updateBa
 		return
 	}
 
-	for headerName, headerValue := range updateBareMetalServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBareMetalServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateBareMetalServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateBareMetalServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3401,12 +3402,12 @@ func (vpc *VpcV1) UpdateFirmwareForBareMetalServerWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range updateFirmwareForBareMetalServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateFirmwareForBareMetalServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateFirmwareForBareMetalServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateFirmwareForBareMetalServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Content-Type", "application/json")
@@ -3476,12 +3477,12 @@ func (vpc *VpcV1) GetBareMetalServerInitializationWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range getBareMetalServerInitializationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerInitialization")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetBareMetalServerInitialization")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getBareMetalServerInitializationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3516,7 +3517,7 @@ func (vpc *VpcV1) GetBareMetalServerInitializationWithContext(ctx context.Contex
 
 // ReplaceBareMetalServerInitialization : Reinitialize a bare metal server
 // This request reinitializes a bare metal server with the specified image and SSH keys. The server must be stopped.
-// Upon successful reinitiatilization, the bare metal server will be started automatically.
+// Upon successful reinitialization, the bare metal server will be started automatically.
 //
 // For this request to succeed, the properties of the server which would result from the reinitialization must adhere to
 // the specified image's `allowed_use` property.
@@ -3552,12 +3553,12 @@ func (vpc *VpcV1) ReplaceBareMetalServerInitializationWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range replaceBareMetalServerInitializationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceBareMetalServerInitialization")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceBareMetalServerInitialization")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range replaceBareMetalServerInitializationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3645,12 +3646,12 @@ func (vpc *VpcV1) RestartBareMetalServerWithContext(ctx context.Context, restart
 		return
 	}
 
-	for headerName, headerValue := range restartBareMetalServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RestartBareMetalServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RestartBareMetalServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range restartBareMetalServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -3707,12 +3708,12 @@ func (vpc *VpcV1) StartBareMetalServerWithContext(ctx context.Context, startBare
 		return
 	}
 
-	for headerName, headerValue := range startBareMetalServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "StartBareMetalServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "StartBareMetalServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range startBareMetalServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -3770,12 +3771,12 @@ func (vpc *VpcV1) StopBareMetalServerWithContext(ctx context.Context, stopBareMe
 		return
 	}
 
-	for headerName, headerValue := range stopBareMetalServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "StopBareMetalServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "StopBareMetalServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range stopBareMetalServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Content-Type", "application/json")
@@ -3835,12 +3836,12 @@ func (vpc *VpcV1) ListClusterNetworkProfilesWithContext(ctx context.Context, lis
 		return
 	}
 
-	for headerName, headerValue := range listClusterNetworkProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworkProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworkProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listClusterNetworkProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3913,12 +3914,12 @@ func (vpc *VpcV1) GetClusterNetworkProfileWithContext(ctx context.Context, getCl
 		return
 	}
 
-	for headerName, headerValue := range getClusterNetworkProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetworkProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetworkProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getClusterNetworkProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -3978,12 +3979,12 @@ func (vpc *VpcV1) ListClusterNetworksWithContext(ctx context.Context, listCluste
 		return
 	}
 
-	for headerName, headerValue := range listClusterNetworksOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworks")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworks")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listClusterNetworksOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4072,12 +4073,12 @@ func (vpc *VpcV1) CreateClusterNetworkWithContext(ctx context.Context, createClu
 		return
 	}
 
-	for headerName, headerValue := range createClusterNetworkOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetwork")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetwork")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createClusterNetworkOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4175,12 +4176,12 @@ func (vpc *VpcV1) ListClusterNetworkInterfacesWithContext(ctx context.Context, l
 		return
 	}
 
-	for headerName, headerValue := range listClusterNetworkInterfacesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworkInterfaces")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworkInterfaces")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listClusterNetworkInterfacesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4261,12 +4262,12 @@ func (vpc *VpcV1) CreateClusterNetworkInterfaceWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range createClusterNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createClusterNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4353,12 +4354,12 @@ func (vpc *VpcV1) DeleteClusterNetworkInterfaceWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range deleteClusterNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteClusterNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteClusterNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteClusterNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4429,12 +4430,12 @@ func (vpc *VpcV1) GetClusterNetworkInterfaceWithContext(ctx context.Context, get
 		return
 	}
 
-	for headerName, headerValue := range getClusterNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getClusterNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4504,12 +4505,12 @@ func (vpc *VpcV1) UpdateClusterNetworkInterfaceWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range updateClusterNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateClusterNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateClusterNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateClusterNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4587,12 +4588,12 @@ func (vpc *VpcV1) ListClusterNetworkSubnetsWithContext(ctx context.Context, list
 		return
 	}
 
-	for headerName, headerValue := range listClusterNetworkSubnetsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworkSubnets")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworkSubnets")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listClusterNetworkSubnetsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4673,12 +4674,12 @@ func (vpc *VpcV1) CreateClusterNetworkSubnetWithContext(ctx context.Context, cre
 		return
 	}
 
-	for headerName, headerValue := range createClusterNetworkSubnetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetworkSubnet")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetworkSubnet")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createClusterNetworkSubnetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4753,12 +4754,12 @@ func (vpc *VpcV1) ListClusterNetworkSubnetReservedIpsWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range listClusterNetworkSubnetReservedIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworkSubnetReservedIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListClusterNetworkSubnetReservedIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listClusterNetworkSubnetReservedIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4840,12 +4841,12 @@ func (vpc *VpcV1) CreateClusterNetworkSubnetReservedIPWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range createClusterNetworkSubnetReservedIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetworkSubnetReservedIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetworkSubnetReservedIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createClusterNetworkSubnetReservedIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -4931,12 +4932,12 @@ func (vpc *VpcV1) DeleteClusterNetworkSubnetReservedIPWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range deleteClusterNetworkSubnetReservedIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteClusterNetworkSubnetReservedIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteClusterNetworkSubnetReservedIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteClusterNetworkSubnetReservedIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5008,12 +5009,12 @@ func (vpc *VpcV1) GetClusterNetworkSubnetReservedIPWithContext(ctx context.Conte
 		return
 	}
 
-	for headerName, headerValue := range getClusterNetworkSubnetReservedIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetworkSubnetReservedIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetworkSubnetReservedIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getClusterNetworkSubnetReservedIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5084,12 +5085,12 @@ func (vpc *VpcV1) UpdateClusterNetworkSubnetReservedIPWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range updateClusterNetworkSubnetReservedIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateClusterNetworkSubnetReservedIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateClusterNetworkSubnetReservedIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateClusterNetworkSubnetReservedIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5169,12 +5170,12 @@ func (vpc *VpcV1) DeleteClusterNetworkSubnetWithContext(ctx context.Context, del
 		return
 	}
 
-	for headerName, headerValue := range deleteClusterNetworkSubnetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteClusterNetworkSubnet")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteClusterNetworkSubnet")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteClusterNetworkSubnetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5245,12 +5246,12 @@ func (vpc *VpcV1) GetClusterNetworkSubnetWithContext(ctx context.Context, getClu
 		return
 	}
 
-	for headerName, headerValue := range getClusterNetworkSubnetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetworkSubnet")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetworkSubnet")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getClusterNetworkSubnetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5320,12 +5321,12 @@ func (vpc *VpcV1) UpdateClusterNetworkSubnetWithContext(ctx context.Context, upd
 		return
 	}
 
-	for headerName, headerValue := range updateClusterNetworkSubnetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateClusterNetworkSubnet")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateClusterNetworkSubnet")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateClusterNetworkSubnetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5404,12 +5405,12 @@ func (vpc *VpcV1) DeleteClusterNetworkWithContext(ctx context.Context, deleteClu
 		return
 	}
 
-	for headerName, headerValue := range deleteClusterNetworkOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteClusterNetwork")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteClusterNetwork")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteClusterNetworkOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5479,12 +5480,12 @@ func (vpc *VpcV1) GetClusterNetworkWithContext(ctx context.Context, getClusterNe
 		return
 	}
 
-	for headerName, headerValue := range getClusterNetworkOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetwork")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetClusterNetwork")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getClusterNetworkOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5553,12 +5554,12 @@ func (vpc *VpcV1) UpdateClusterNetworkWithContext(ctx context.Context, updateClu
 		return
 	}
 
-	for headerName, headerValue := range updateClusterNetworkOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateClusterNetwork")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateClusterNetwork")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateClusterNetworkOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5627,12 +5628,12 @@ func (vpc *VpcV1) ListDedicatedHostGroupsWithContext(ctx context.Context, listDe
 		return
 	}
 
-	for headerName, headerValue := range listDedicatedHostGroupsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListDedicatedHostGroups")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListDedicatedHostGroups")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listDedicatedHostGroupsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5710,12 +5711,12 @@ func (vpc *VpcV1) CreateDedicatedHostGroupWithContext(ctx context.Context, creat
 		return
 	}
 
-	for headerName, headerValue := range createDedicatedHostGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateDedicatedHostGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateDedicatedHostGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createDedicatedHostGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5805,12 +5806,12 @@ func (vpc *VpcV1) DeleteDedicatedHostGroupWithContext(ctx context.Context, delet
 		return
 	}
 
-	for headerName, headerValue := range deleteDedicatedHostGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteDedicatedHostGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteDedicatedHostGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteDedicatedHostGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -5867,12 +5868,12 @@ func (vpc *VpcV1) GetDedicatedHostGroupWithContext(ctx context.Context, getDedic
 		return
 	}
 
-	for headerName, headerValue := range getDedicatedHostGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetDedicatedHostGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetDedicatedHostGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getDedicatedHostGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -5941,12 +5942,12 @@ func (vpc *VpcV1) UpdateDedicatedHostGroupWithContext(ctx context.Context, updat
 		return
 	}
 
-	for headerName, headerValue := range updateDedicatedHostGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateDedicatedHostGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateDedicatedHostGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateDedicatedHostGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6012,12 +6013,12 @@ func (vpc *VpcV1) ListDedicatedHostProfilesWithContext(ctx context.Context, list
 		return
 	}
 
-	for headerName, headerValue := range listDedicatedHostProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListDedicatedHostProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListDedicatedHostProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listDedicatedHostProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6090,12 +6091,12 @@ func (vpc *VpcV1) GetDedicatedHostProfileWithContext(ctx context.Context, getDed
 		return
 	}
 
-	for headerName, headerValue := range getDedicatedHostProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetDedicatedHostProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetDedicatedHostProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getDedicatedHostProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6153,12 +6154,12 @@ func (vpc *VpcV1) ListDedicatedHostsWithContext(ctx context.Context, listDedicat
 		return
 	}
 
-	for headerName, headerValue := range listDedicatedHostsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListDedicatedHosts")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListDedicatedHosts")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listDedicatedHostsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6239,12 +6240,12 @@ func (vpc *VpcV1) CreateDedicatedHostWithContext(ctx context.Context, createDedi
 		return
 	}
 
-	for headerName, headerValue := range createDedicatedHostOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateDedicatedHost")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateDedicatedHost")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createDedicatedHostOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6320,12 +6321,12 @@ func (vpc *VpcV1) ListDedicatedHostDisksWithContext(ctx context.Context, listDed
 		return
 	}
 
-	for headerName, headerValue := range listDedicatedHostDisksOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListDedicatedHostDisks")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListDedicatedHostDisks")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listDedicatedHostDisksOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6393,12 +6394,12 @@ func (vpc *VpcV1) GetDedicatedHostDiskWithContext(ctx context.Context, getDedica
 		return
 	}
 
-	for headerName, headerValue := range getDedicatedHostDiskOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetDedicatedHostDisk")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetDedicatedHostDisk")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getDedicatedHostDiskOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6466,12 +6467,12 @@ func (vpc *VpcV1) UpdateDedicatedHostDiskWithContext(ctx context.Context, update
 		return
 	}
 
-	for headerName, headerValue := range updateDedicatedHostDiskOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateDedicatedHostDisk")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateDedicatedHostDisk")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateDedicatedHostDiskOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6546,12 +6547,12 @@ func (vpc *VpcV1) DeleteDedicatedHostWithContext(ctx context.Context, deleteDedi
 		return
 	}
 
-	for headerName, headerValue := range deleteDedicatedHostOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteDedicatedHost")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteDedicatedHost")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteDedicatedHostOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -6608,12 +6609,12 @@ func (vpc *VpcV1) GetDedicatedHostWithContext(ctx context.Context, getDedicatedH
 		return
 	}
 
-	for headerName, headerValue := range getDedicatedHostOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetDedicatedHost")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetDedicatedHost")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getDedicatedHostOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6682,12 +6683,12 @@ func (vpc *VpcV1) UpdateDedicatedHostWithContext(ctx context.Context, updateDedi
 		return
 	}
 
-	for headerName, headerValue := range updateDedicatedHostOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateDedicatedHost")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateDedicatedHost")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateDedicatedHostOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6757,12 +6758,12 @@ func (vpc *VpcV1) ListEndpointGatewaysWithContext(ctx context.Context, listEndpo
 		return
 	}
 
-	for headerName, headerValue := range listEndpointGatewaysOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListEndpointGateways")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListEndpointGateways")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listEndpointGatewaysOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6854,12 +6855,12 @@ func (vpc *VpcV1) CreateEndpointGatewayWithContext(ctx context.Context, createEn
 		return
 	}
 
-	for headerName, headerValue := range createEndpointGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateEndpointGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateEndpointGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createEndpointGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -6955,12 +6956,12 @@ func (vpc *VpcV1) ListEndpointGatewayIpsWithContext(ctx context.Context, listEnd
 		return
 	}
 
-	for headerName, headerValue := range listEndpointGatewayIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListEndpointGatewayIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListEndpointGatewayIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listEndpointGatewayIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7038,12 +7039,12 @@ func (vpc *VpcV1) RemoveEndpointGatewayIPWithContext(ctx context.Context, remove
 		return
 	}
 
-	for headerName, headerValue := range removeEndpointGatewayIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveEndpointGatewayIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveEndpointGatewayIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range removeEndpointGatewayIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -7101,12 +7102,12 @@ func (vpc *VpcV1) GetEndpointGatewayIPWithContext(ctx context.Context, getEndpoi
 		return
 	}
 
-	for headerName, headerValue := range getEndpointGatewayIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetEndpointGatewayIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetEndpointGatewayIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getEndpointGatewayIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7177,12 +7178,12 @@ func (vpc *VpcV1) AddEndpointGatewayIPWithContext(ctx context.Context, addEndpoi
 		return
 	}
 
-	for headerName, headerValue := range addEndpointGatewayIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddEndpointGatewayIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddEndpointGatewayIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range addEndpointGatewayIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7256,12 +7257,12 @@ func (vpc *VpcV1) ListEndpointGatewayResourceBindingsWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range listEndpointGatewayResourceBindingsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListEndpointGatewayResourceBindings")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListEndpointGatewayResourceBindings")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listEndpointGatewayResourceBindingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7340,12 +7341,12 @@ func (vpc *VpcV1) CreateEndpointGatewayResourceBindingWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range createEndpointGatewayResourceBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateEndpointGatewayResourceBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateEndpointGatewayResourceBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createEndpointGatewayResourceBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7428,12 +7429,12 @@ func (vpc *VpcV1) DeleteEndpointGatewayResourceBindingWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range deleteEndpointGatewayResourceBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteEndpointGatewayResourceBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteEndpointGatewayResourceBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteEndpointGatewayResourceBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -7491,12 +7492,12 @@ func (vpc *VpcV1) GetEndpointGatewayResourceBindingWithContext(ctx context.Conte
 		return
 	}
 
-	for headerName, headerValue := range getEndpointGatewayResourceBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetEndpointGatewayResourceBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetEndpointGatewayResourceBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getEndpointGatewayResourceBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7566,12 +7567,12 @@ func (vpc *VpcV1) UpdateEndpointGatewayResourceBindingWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range updateEndpointGatewayResourceBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateEndpointGatewayResourceBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateEndpointGatewayResourceBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateEndpointGatewayResourceBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7652,12 +7653,12 @@ func (vpc *VpcV1) DeleteEndpointGatewayWithContext(ctx context.Context, deleteEn
 		return
 	}
 
-	for headerName, headerValue := range deleteEndpointGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteEndpointGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteEndpointGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteEndpointGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -7714,12 +7715,12 @@ func (vpc *VpcV1) GetEndpointGatewayWithContext(ctx context.Context, getEndpoint
 		return
 	}
 
-	for headerName, headerValue := range getEndpointGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetEndpointGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetEndpointGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getEndpointGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7788,12 +7789,12 @@ func (vpc *VpcV1) UpdateEndpointGatewayWithContext(ctx context.Context, updateEn
 		return
 	}
 
-	for headerName, headerValue := range updateEndpointGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateEndpointGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateEndpointGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateEndpointGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7859,12 +7860,12 @@ func (vpc *VpcV1) ListFloatingIPProfilesWithContext(ctx context.Context, listFlo
 		return
 	}
 
-	for headerName, headerValue := range listFloatingIPProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListFloatingIPProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListFloatingIPProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listFloatingIPProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -7937,12 +7938,12 @@ func (vpc *VpcV1) GetFloatingIPProfileWithContext(ctx context.Context, getFloati
 		return
 	}
 
-	for headerName, headerValue := range getFloatingIPProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetFloatingIPProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetFloatingIPProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getFloatingIPProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8001,12 +8002,12 @@ func (vpc *VpcV1) ListFloatingIpsWithContext(ctx context.Context, listFloatingIp
 		return
 	}
 
-	for headerName, headerValue := range listFloatingIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListFloatingIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListFloatingIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listFloatingIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8096,12 +8097,12 @@ func (vpc *VpcV1) CreateFloatingIPWithContext(ctx context.Context, createFloatin
 		return
 	}
 
-	for headerName, headerValue := range createFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8192,12 +8193,12 @@ func (vpc *VpcV1) DeleteFloatingIPWithContext(ctx context.Context, deleteFloatin
 		return
 	}
 
-	for headerName, headerValue := range deleteFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -8254,12 +8255,12 @@ func (vpc *VpcV1) GetFloatingIPWithContext(ctx context.Context, getFloatingIPOpt
 		return
 	}
 
-	for headerName, headerValue := range getFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8326,12 +8327,12 @@ func (vpc *VpcV1) UpdateFloatingIPWithContext(ctx context.Context, updateFloatin
 		return
 	}
 
-	for headerName, headerValue := range updateFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8399,12 +8400,12 @@ func (vpc *VpcV1) ListFlowLogCollectorsWithContext(ctx context.Context, listFlow
 		return
 	}
 
-	for headerName, headerValue := range listFlowLogCollectorsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListFlowLogCollectors")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListFlowLogCollectors")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listFlowLogCollectorsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8496,12 +8497,12 @@ func (vpc *VpcV1) CreateFlowLogCollectorWithContext(ctx context.Context, createF
 		return
 	}
 
-	for headerName, headerValue := range createFlowLogCollectorOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateFlowLogCollector")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateFlowLogCollector")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createFlowLogCollectorOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8593,12 +8594,12 @@ func (vpc *VpcV1) DeleteFlowLogCollectorWithContext(ctx context.Context, deleteF
 		return
 	}
 
-	for headerName, headerValue := range deleteFlowLogCollectorOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteFlowLogCollector")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteFlowLogCollector")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteFlowLogCollectorOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -8655,12 +8656,12 @@ func (vpc *VpcV1) GetFlowLogCollectorWithContext(ctx context.Context, getFlowLog
 		return
 	}
 
-	for headerName, headerValue := range getFlowLogCollectorOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetFlowLogCollector")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetFlowLogCollector")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getFlowLogCollectorOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8729,12 +8730,12 @@ func (vpc *VpcV1) UpdateFlowLogCollectorWithContext(ctx context.Context, updateF
 		return
 	}
 
-	for headerName, headerValue := range updateFlowLogCollectorOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateFlowLogCollector")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateFlowLogCollector")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateFlowLogCollectorOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8803,12 +8804,12 @@ func (vpc *VpcV1) ListRegionsWithContext(ctx context.Context, listRegionsOptions
 		return
 	}
 
-	for headerName, headerValue := range listRegionsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListRegions")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListRegions")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listRegionsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8875,12 +8876,12 @@ func (vpc *VpcV1) GetRegionWithContext(ctx context.Context, getRegionOptions *Ge
 		return
 	}
 
-	for headerName, headerValue := range getRegionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetRegion")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetRegion")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getRegionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -8948,12 +8949,12 @@ func (vpc *VpcV1) ListRegionZonesWithContext(ctx context.Context, listRegionZone
 		return
 	}
 
-	for headerName, headerValue := range listRegionZonesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListRegionZones")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListRegionZones")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listRegionZonesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9021,12 +9022,12 @@ func (vpc *VpcV1) GetRegionZoneWithContext(ctx context.Context, getRegionZoneOpt
 		return
 	}
 
-	for headerName, headerValue := range getRegionZoneOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetRegionZone")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetRegionZone")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getRegionZoneOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9085,12 +9086,12 @@ func (vpc *VpcV1) ListImagesWithContext(ctx context.Context, listImagesOptions *
 		return
 	}
 
-	for headerName, headerValue := range listImagesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListImages")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListImages")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listImagesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9180,12 +9181,12 @@ func (vpc *VpcV1) CreateImageWithContext(ctx context.Context, createImageOptions
 		return
 	}
 
-	for headerName, headerValue := range createImageOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateImage")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateImage")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createImageOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9263,12 +9264,12 @@ func (vpc *VpcV1) DeleteImageWithContext(ctx context.Context, deleteImageOptions
 		return
 	}
 
-	for headerName, headerValue := range deleteImageOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteImage")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteImage")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteImageOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -9325,12 +9326,12 @@ func (vpc *VpcV1) GetImageWithContext(ctx context.Context, getImageOptions *GetI
 		return
 	}
 
-	for headerName, headerValue := range getImageOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetImage")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetImage")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getImageOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9399,12 +9400,12 @@ func (vpc *VpcV1) UpdateImageWithContext(ctx context.Context, updateImageOptions
 		return
 	}
 
-	for headerName, headerValue := range updateImageOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateImage")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateImage")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateImageOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9480,12 +9481,12 @@ func (vpc *VpcV1) ListImageBareMetalServerProfilesWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range listImageBareMetalServerProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListImageBareMetalServerProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListImageBareMetalServerProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listImageBareMetalServerProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9566,12 +9567,12 @@ func (vpc *VpcV1) DeprecateImageWithContext(ctx context.Context, deprecateImageO
 		return
 	}
 
-	for headerName, headerValue := range deprecateImageOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeprecateImage")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeprecateImage")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deprecateImageOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -9630,12 +9631,12 @@ func (vpc *VpcV1) ListImageInstanceProfilesWithContext(ctx context.Context, list
 		return
 	}
 
-	for headerName, headerValue := range listImageInstanceProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListImageInstanceProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListImageInstanceProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listImageInstanceProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9717,12 +9718,12 @@ func (vpc *VpcV1) ObsoleteImageWithContext(ctx context.Context, obsoleteImageOpt
 		return
 	}
 
-	for headerName, headerValue := range obsoleteImageOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ObsoleteImage")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ObsoleteImage")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range obsoleteImageOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -9784,12 +9785,12 @@ func (vpc *VpcV1) ListImageExportJobsWithContext(ctx context.Context, listImageE
 		return
 	}
 
-	for headerName, headerValue := range listImageExportJobsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListImageExportJobs")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListImageExportJobs")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listImageExportJobsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9862,12 +9863,12 @@ func (vpc *VpcV1) CreateImageExportJobWithContext(ctx context.Context, createIma
 		return
 	}
 
-	for headerName, headerValue := range createImageExportJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateImageExportJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateImageExportJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createImageExportJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -9954,12 +9955,12 @@ func (vpc *VpcV1) DeleteImageExportJobWithContext(ctx context.Context, deleteIma
 		return
 	}
 
-	for headerName, headerValue := range deleteImageExportJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteImageExportJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteImageExportJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteImageExportJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -10017,12 +10018,12 @@ func (vpc *VpcV1) GetImageExportJobWithContext(ctx context.Context, getImageExpo
 		return
 	}
 
-	for headerName, headerValue := range getImageExportJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetImageExportJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetImageExportJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getImageExportJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10092,12 +10093,12 @@ func (vpc *VpcV1) UpdateImageExportJobWithContext(ctx context.Context, updateIma
 		return
 	}
 
-	for headerName, headerValue := range updateImageExportJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateImageExportJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateImageExportJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateImageExportJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10162,12 +10163,12 @@ func (vpc *VpcV1) ListOperatingSystemsWithContext(ctx context.Context, listOpera
 		return
 	}
 
-	for headerName, headerValue := range listOperatingSystemsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListOperatingSystems")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListOperatingSystems")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listOperatingSystemsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10240,12 +10241,12 @@ func (vpc *VpcV1) GetOperatingSystemWithContext(ctx context.Context, getOperatin
 		return
 	}
 
-	for headerName, headerValue := range getOperatingSystemOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetOperatingSystem")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetOperatingSystem")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getOperatingSystemOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10303,12 +10304,12 @@ func (vpc *VpcV1) ListInstanceGroupsWithContext(ctx context.Context, listInstanc
 		return
 	}
 
-	for headerName, headerValue := range listInstanceGroupsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroups")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroups")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceGroupsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10377,12 +10378,12 @@ func (vpc *VpcV1) CreateInstanceGroupWithContext(ctx context.Context, createInst
 		return
 	}
 
-	for headerName, headerValue := range createInstanceGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10482,12 +10483,12 @@ func (vpc *VpcV1) DeleteInstanceGroupWithContext(ctx context.Context, deleteInst
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -10544,12 +10545,12 @@ func (vpc *VpcV1) GetInstanceGroupWithContext(ctx context.Context, getInstanceGr
 		return
 	}
 
-	for headerName, headerValue := range getInstanceGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10617,12 +10618,12 @@ func (vpc *VpcV1) UpdateInstanceGroupWithContext(ctx context.Context, updateInst
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10696,12 +10697,12 @@ func (vpc *VpcV1) DeleteInstanceGroupLoadBalancerWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceGroupLoadBalancerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupLoadBalancer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupLoadBalancer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceGroupLoadBalancerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -10758,12 +10759,12 @@ func (vpc *VpcV1) ListInstanceGroupManagersWithContext(ctx context.Context, list
 		return
 	}
 
-	for headerName, headerValue := range listInstanceGroupManagersOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroupManagers")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroupManagers")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceGroupManagersOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10836,12 +10837,12 @@ func (vpc *VpcV1) CreateInstanceGroupManagerWithContext(ctx context.Context, cre
 		return
 	}
 
-	for headerName, headerValue := range createInstanceGroupManagerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceGroupManager")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceGroupManager")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceGroupManagerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -10916,12 +10917,12 @@ func (vpc *VpcV1) DeleteInstanceGroupManagerWithContext(ctx context.Context, del
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceGroupManagerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupManager")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupManager")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceGroupManagerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -10979,12 +10980,12 @@ func (vpc *VpcV1) GetInstanceGroupManagerWithContext(ctx context.Context, getIns
 		return
 	}
 
-	for headerName, headerValue := range getInstanceGroupManagerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroupManager")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroupManager")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceGroupManagerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11052,12 +11053,12 @@ func (vpc *VpcV1) UpdateInstanceGroupManagerWithContext(ctx context.Context, upd
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceGroupManagerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroupManager")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroupManager")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceGroupManagerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11132,12 +11133,12 @@ func (vpc *VpcV1) ListInstanceGroupManagerActionsWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range listInstanceGroupManagerActionsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroupManagerActions")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroupManagerActions")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceGroupManagerActionsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11211,12 +11212,12 @@ func (vpc *VpcV1) CreateInstanceGroupManagerActionWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range createInstanceGroupManagerActionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceGroupManagerAction")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceGroupManagerAction")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceGroupManagerActionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11292,12 +11293,12 @@ func (vpc *VpcV1) DeleteInstanceGroupManagerActionWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceGroupManagerActionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupManagerAction")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupManagerAction")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceGroupManagerActionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -11356,12 +11357,12 @@ func (vpc *VpcV1) GetInstanceGroupManagerActionWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range getInstanceGroupManagerActionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroupManagerAction")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroupManagerAction")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceGroupManagerActionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11430,12 +11431,12 @@ func (vpc *VpcV1) UpdateInstanceGroupManagerActionWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceGroupManagerActionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroupManagerAction")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroupManagerAction")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceGroupManagerActionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11510,12 +11511,12 @@ func (vpc *VpcV1) ListInstanceGroupManagerPoliciesWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range listInstanceGroupManagerPoliciesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroupManagerPolicies")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroupManagerPolicies")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceGroupManagerPoliciesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11589,12 +11590,12 @@ func (vpc *VpcV1) CreateInstanceGroupManagerPolicyWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range createInstanceGroupManagerPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceGroupManagerPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceGroupManagerPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceGroupManagerPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11670,12 +11671,12 @@ func (vpc *VpcV1) DeleteInstanceGroupManagerPolicyWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceGroupManagerPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupManagerPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupManagerPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceGroupManagerPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -11734,12 +11735,12 @@ func (vpc *VpcV1) GetInstanceGroupManagerPolicyWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range getInstanceGroupManagerPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroupManagerPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroupManagerPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceGroupManagerPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11808,12 +11809,12 @@ func (vpc *VpcV1) UpdateInstanceGroupManagerPolicyWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceGroupManagerPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroupManagerPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroupManagerPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceGroupManagerPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -11888,12 +11889,12 @@ func (vpc *VpcV1) DeleteInstanceGroupMembershipsWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceGroupMembershipsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupMemberships")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupMemberships")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceGroupMembershipsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -11950,12 +11951,12 @@ func (vpc *VpcV1) ListInstanceGroupMembershipsWithContext(ctx context.Context, l
 		return
 	}
 
-	for headerName, headerValue := range listInstanceGroupMembershipsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroupMemberships")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceGroupMemberships")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceGroupMembershipsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12030,12 +12031,12 @@ func (vpc *VpcV1) DeleteInstanceGroupMembershipWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceGroupMembershipOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupMembership")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceGroupMembership")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceGroupMembershipOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -12093,12 +12094,12 @@ func (vpc *VpcV1) GetInstanceGroupMembershipWithContext(ctx context.Context, get
 		return
 	}
 
-	for headerName, headerValue := range getInstanceGroupMembershipOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroupMembership")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceGroupMembership")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceGroupMembershipOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12166,12 +12167,12 @@ func (vpc *VpcV1) UpdateInstanceGroupMembershipWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceGroupMembershipOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroupMembership")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceGroupMembership")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceGroupMembershipOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12236,12 +12237,12 @@ func (vpc *VpcV1) ListInstanceTemplatesWithContext(ctx context.Context, listInst
 		return
 	}
 
-	for headerName, headerValue := range listInstanceTemplatesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceTemplates")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceTemplates")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceTemplatesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12308,12 +12309,12 @@ func (vpc *VpcV1) CreateInstanceTemplateWithContext(ctx context.Context, createI
 		return
 	}
 
-	for headerName, headerValue := range createInstanceTemplateOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceTemplate")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceTemplate")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceTemplateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12387,12 +12388,12 @@ func (vpc *VpcV1) DeleteInstanceTemplateWithContext(ctx context.Context, deleteI
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceTemplateOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceTemplate")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceTemplate")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceTemplateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -12449,12 +12450,12 @@ func (vpc *VpcV1) GetInstanceTemplateWithContext(ctx context.Context, getInstanc
 		return
 	}
 
-	for headerName, headerValue := range getInstanceTemplateOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceTemplate")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceTemplate")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceTemplateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12523,12 +12524,12 @@ func (vpc *VpcV1) UpdateInstanceTemplateWithContext(ctx context.Context, updateI
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceTemplateOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceTemplate")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceTemplate")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceTemplateOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12594,12 +12595,12 @@ func (vpc *VpcV1) ListInstanceProfilesWithContext(ctx context.Context, listInsta
 		return
 	}
 
-	for headerName, headerValue := range listInstanceProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12672,12 +12673,12 @@ func (vpc *VpcV1) GetInstanceProfileWithContext(ctx context.Context, getInstance
 		return
 	}
 
-	for headerName, headerValue := range getInstanceProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12735,12 +12736,12 @@ func (vpc *VpcV1) ListInstancesWithContext(ctx context.Context, listInstancesOpt
 		return
 	}
 
-	for headerName, headerValue := range listInstancesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstances")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstances")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstancesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12877,12 +12878,12 @@ func (vpc *VpcV1) CreateInstanceWithContext(ctx context.Context, createInstanceO
 		return
 	}
 
-	for headerName, headerValue := range createInstanceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstance")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstance")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -12960,12 +12961,12 @@ func (vpc *VpcV1) DeleteInstanceWithContext(ctx context.Context, deleteInstanceO
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstance")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstance")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	if deleteInstanceOptions.IfMatch != nil {
@@ -13025,12 +13026,12 @@ func (vpc *VpcV1) GetInstanceWithContext(ctx context.Context, getInstanceOptions
 		return
 	}
 
-	for headerName, headerValue := range getInstanceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstance")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstance")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13101,12 +13102,12 @@ func (vpc *VpcV1) UpdateInstanceWithContext(ctx context.Context, updateInstanceO
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstance")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstance")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13184,12 +13185,12 @@ func (vpc *VpcV1) GetInstanceInitializationWithContext(ctx context.Context, getI
 		return
 	}
 
-	for headerName, headerValue := range getInstanceInitializationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceInitialization")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceInitialization")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceInitializationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13263,12 +13264,12 @@ func (vpc *VpcV1) CreateInstanceReinitializationWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range createInstanceReinitializationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceReinitialization")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceReinitialization")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceReinitializationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Content-Type", "application/json")
@@ -13333,12 +13334,12 @@ func (vpc *VpcV1) CreateInstanceActionWithContext(ctx context.Context, createIns
 		return
 	}
 
-	for headerName, headerValue := range createInstanceActionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceAction")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceAction")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceActionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13420,12 +13421,12 @@ func (vpc *VpcV1) ListInstanceClusterNetworkAttachmentsWithContext(ctx context.C
 		return
 	}
 
-	for headerName, headerValue := range listInstanceClusterNetworkAttachmentsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceClusterNetworkAttachments")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceClusterNetworkAttachments")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceClusterNetworkAttachmentsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13502,12 +13503,12 @@ func (vpc *VpcV1) CreateClusterNetworkAttachmentWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range createClusterNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateClusterNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createClusterNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13595,12 +13596,12 @@ func (vpc *VpcV1) DeleteInstanceClusterNetworkAttachmentWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceClusterNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceClusterNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceClusterNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceClusterNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13668,12 +13669,12 @@ func (vpc *VpcV1) GetInstanceClusterNetworkAttachmentWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range getInstanceClusterNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceClusterNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceClusterNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceClusterNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13743,12 +13744,12 @@ func (vpc *VpcV1) UpdateInstanceClusterNetworkAttachmentWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceClusterNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceClusterNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceClusterNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceClusterNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13825,12 +13826,12 @@ func (vpc *VpcV1) CreateInstanceConsoleAccessTokenWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range createInstanceConsoleAccessTokenOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceConsoleAccessToken")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceConsoleAccessToken")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceConsoleAccessTokenOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13913,12 +13914,12 @@ func (vpc *VpcV1) ListInstanceDisksWithContext(ctx context.Context, listInstance
 		return
 	}
 
-	for headerName, headerValue := range listInstanceDisksOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceDisks")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceDisks")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceDisksOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -13986,12 +13987,12 @@ func (vpc *VpcV1) GetInstanceDiskWithContext(ctx context.Context, getInstanceDis
 		return
 	}
 
-	for headerName, headerValue := range getInstanceDiskOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceDisk")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceDisk")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceDiskOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14059,12 +14060,12 @@ func (vpc *VpcV1) UpdateInstanceDiskWithContext(ctx context.Context, updateInsta
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceDiskOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceDisk")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceDisk")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceDiskOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14143,12 +14144,12 @@ func (vpc *VpcV1) ListInstanceNetworkAttachmentsWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range listInstanceNetworkAttachmentsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceNetworkAttachments")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceNetworkAttachments")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceNetworkAttachmentsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14217,12 +14218,12 @@ func (vpc *VpcV1) CreateInstanceNetworkAttachmentWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range createInstanceNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14307,12 +14308,12 @@ func (vpc *VpcV1) DeleteInstanceNetworkAttachmentWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -14370,12 +14371,12 @@ func (vpc *VpcV1) GetInstanceNetworkAttachmentWithContext(ctx context.Context, g
 		return
 	}
 
-	for headerName, headerValue := range getInstanceNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14445,12 +14446,12 @@ func (vpc *VpcV1) UpdateInstanceNetworkAttachmentWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceNetworkAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceNetworkAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceNetworkAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceNetworkAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14531,12 +14532,12 @@ func (vpc *VpcV1) ListInstanceNetworkInterfacesWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range listInstanceNetworkInterfacesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceNetworkInterfaces")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceNetworkInterfaces")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceNetworkInterfacesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14610,12 +14611,12 @@ func (vpc *VpcV1) CreateInstanceNetworkInterfaceWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range createInstanceNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14713,12 +14714,12 @@ func (vpc *VpcV1) DeleteInstanceNetworkInterfaceWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -14780,12 +14781,12 @@ func (vpc *VpcV1) GetInstanceNetworkInterfaceWithContext(ctx context.Context, ge
 		return
 	}
 
-	for headerName, headerValue := range getInstanceNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14859,12 +14860,12 @@ func (vpc *VpcV1) UpdateInstanceNetworkInterfaceWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -14939,12 +14940,12 @@ func (vpc *VpcV1) ListInstanceNetworkInterfaceFloatingIpsWithContext(ctx context
 		return
 	}
 
-	for headerName, headerValue := range listInstanceNetworkInterfaceFloatingIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceNetworkInterfaceFloatingIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceNetworkInterfaceFloatingIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceNetworkInterfaceFloatingIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15013,12 +15014,12 @@ func (vpc *VpcV1) RemoveInstanceNetworkInterfaceFloatingIPWithContext(ctx contex
 		return
 	}
 
-	for headerName, headerValue := range removeInstanceNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveInstanceNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveInstanceNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range removeInstanceNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -15078,12 +15079,12 @@ func (vpc *VpcV1) GetInstanceNetworkInterfaceFloatingIPWithContext(ctx context.C
 		return
 	}
 
-	for headerName, headerValue := range getInstanceNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15160,12 +15161,12 @@ func (vpc *VpcV1) AddInstanceNetworkInterfaceFloatingIPWithContext(ctx context.C
 		return
 	}
 
-	for headerName, headerValue := range addInstanceNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddInstanceNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddInstanceNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range addInstanceNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15236,12 +15237,12 @@ func (vpc *VpcV1) ListInstanceNetworkInterfaceIpsWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range listInstanceNetworkInterfaceIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceNetworkInterfaceIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceNetworkInterfaceIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceNetworkInterfaceIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15319,12 +15320,12 @@ func (vpc *VpcV1) GetInstanceNetworkInterfaceIPWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range getInstanceNetworkInterfaceIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceNetworkInterfaceIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceNetworkInterfaceIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceNetworkInterfaceIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15395,12 +15396,12 @@ func (vpc *VpcV1) ListInstanceSoftwareAttachmentsWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range listInstanceSoftwareAttachmentsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceSoftwareAttachments")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceSoftwareAttachments")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceSoftwareAttachmentsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15468,12 +15469,12 @@ func (vpc *VpcV1) GetInstanceSoftwareAttachmentWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range getInstanceSoftwareAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceSoftwareAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceSoftwareAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceSoftwareAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15543,12 +15544,12 @@ func (vpc *VpcV1) UpdateInstanceSoftwareAttachmentWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceSoftwareAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceSoftwareAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceSoftwareAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceSoftwareAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15624,12 +15625,12 @@ func (vpc *VpcV1) ListInstanceVolumeAttachmentsWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range listInstanceVolumeAttachmentsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceVolumeAttachments")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListInstanceVolumeAttachments")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listInstanceVolumeAttachmentsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15699,12 +15700,12 @@ func (vpc *VpcV1) CreateInstanceVolumeAttachmentWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range createInstanceVolumeAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceVolumeAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateInstanceVolumeAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createInstanceVolumeAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15790,12 +15791,12 @@ func (vpc *VpcV1) DeleteInstanceVolumeAttachmentWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range deleteInstanceVolumeAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceVolumeAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteInstanceVolumeAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteInstanceVolumeAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -15853,12 +15854,12 @@ func (vpc *VpcV1) GetInstanceVolumeAttachmentWithContext(ctx context.Context, ge
 		return
 	}
 
-	for headerName, headerValue := range getInstanceVolumeAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceVolumeAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetInstanceVolumeAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getInstanceVolumeAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15928,12 +15929,12 @@ func (vpc *VpcV1) UpdateInstanceVolumeAttachmentWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range updateInstanceVolumeAttachmentOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceVolumeAttachment")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateInstanceVolumeAttachment")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateInstanceVolumeAttachmentOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -15999,12 +16000,12 @@ func (vpc *VpcV1) ListKeysWithContext(ctx context.Context, listKeysOptions *List
 		return
 	}
 
-	for headerName, headerValue := range listKeysOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListKeys")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListKeys")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listKeysOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16078,12 +16079,12 @@ func (vpc *VpcV1) CreateKeyWithContext(ctx context.Context, createKeyOptions *Cr
 		return
 	}
 
-	for headerName, headerValue := range createKeyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateKey")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateKey")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createKeyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16170,12 +16171,12 @@ func (vpc *VpcV1) DeleteKeyWithContext(ctx context.Context, deleteKeyOptions *De
 		return
 	}
 
-	for headerName, headerValue := range deleteKeyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteKey")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteKey")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteKeyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -16232,12 +16233,12 @@ func (vpc *VpcV1) GetKeyWithContext(ctx context.Context, getKeyOptions *GetKeyOp
 		return
 	}
 
-	for headerName, headerValue := range getKeyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetKey")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetKey")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getKeyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16304,12 +16305,12 @@ func (vpc *VpcV1) UpdateKeyWithContext(ctx context.Context, updateKeyOptions *Up
 		return
 	}
 
-	for headerName, headerValue := range updateKeyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateKey")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateKey")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateKeyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16375,12 +16376,12 @@ func (vpc *VpcV1) ListLoadBalancerProfilesWithContext(ctx context.Context, listL
 		return
 	}
 
-	for headerName, headerValue := range listLoadBalancerProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listLoadBalancerProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16453,12 +16454,12 @@ func (vpc *VpcV1) GetLoadBalancerProfileWithContext(ctx context.Context, getLoad
 		return
 	}
 
-	for headerName, headerValue := range getLoadBalancerProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getLoadBalancerProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16516,12 +16517,12 @@ func (vpc *VpcV1) ListLoadBalancersWithContext(ctx context.Context, listLoadBala
 		return
 	}
 
-	for headerName, headerValue := range listLoadBalancersOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancers")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancers")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listLoadBalancersOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16590,12 +16591,12 @@ func (vpc *VpcV1) CreateLoadBalancerWithContext(ctx context.Context, createLoadB
 		return
 	}
 
-	for headerName, headerValue := range createLoadBalancerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createLoadBalancerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16707,12 +16708,12 @@ func (vpc *VpcV1) DeleteLoadBalancerWithContext(ctx context.Context, deleteLoadB
 		return
 	}
 
-	for headerName, headerValue := range deleteLoadBalancerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteLoadBalancerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	if deleteLoadBalancerOptions.IfMatch != nil {
@@ -16772,12 +16773,12 @@ func (vpc *VpcV1) GetLoadBalancerWithContext(ctx context.Context, getLoadBalance
 		return
 	}
 
-	for headerName, headerValue := range getLoadBalancerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getLoadBalancerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16846,12 +16847,12 @@ func (vpc *VpcV1) UpdateLoadBalancerWithContext(ctx context.Context, updateLoadB
 		return
 	}
 
-	for headerName, headerValue := range updateLoadBalancerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateLoadBalancerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -16928,12 +16929,12 @@ func (vpc *VpcV1) GetLoadBalancerStatisticsWithContext(ctx context.Context, getL
 		return
 	}
 
-	for headerName, headerValue := range getLoadBalancerStatisticsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerStatistics")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerStatistics")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getLoadBalancerStatisticsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17000,12 +17001,12 @@ func (vpc *VpcV1) ListLoadBalancerListenersWithContext(ctx context.Context, list
 		return
 	}
 
-	for headerName, headerValue := range listLoadBalancerListenersOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerListeners")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerListeners")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listLoadBalancerListenersOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17072,12 +17073,12 @@ func (vpc *VpcV1) CreateLoadBalancerListenerWithContext(ctx context.Context, cre
 		return
 	}
 
-	for headerName, headerValue := range createLoadBalancerListenerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerListener")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerListener")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createLoadBalancerListenerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17190,12 +17191,12 @@ func (vpc *VpcV1) DeleteLoadBalancerListenerWithContext(ctx context.Context, del
 		return
 	}
 
-	for headerName, headerValue := range deleteLoadBalancerListenerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerListener")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerListener")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteLoadBalancerListenerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -17253,12 +17254,12 @@ func (vpc *VpcV1) GetLoadBalancerListenerWithContext(ctx context.Context, getLoa
 		return
 	}
 
-	for headerName, headerValue := range getLoadBalancerListenerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerListener")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerListener")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getLoadBalancerListenerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17326,12 +17327,12 @@ func (vpc *VpcV1) UpdateLoadBalancerListenerWithContext(ctx context.Context, upd
 		return
 	}
 
-	for headerName, headerValue := range updateLoadBalancerListenerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerListener")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerListener")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateLoadBalancerListenerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17407,12 +17408,12 @@ func (vpc *VpcV1) ListLoadBalancerListenerPoliciesWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range listLoadBalancerListenerPoliciesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerListenerPolicies")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerListenerPolicies")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listLoadBalancerListenerPoliciesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17482,12 +17483,12 @@ func (vpc *VpcV1) CreateLoadBalancerListenerPolicyWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range createLoadBalancerListenerPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerListenerPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerListenerPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createLoadBalancerListenerPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17579,12 +17580,12 @@ func (vpc *VpcV1) DeleteLoadBalancerListenerPolicyWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range deleteLoadBalancerListenerPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerListenerPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerListenerPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteLoadBalancerListenerPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -17643,12 +17644,12 @@ func (vpc *VpcV1) GetLoadBalancerListenerPolicyWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range getLoadBalancerListenerPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerListenerPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerListenerPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getLoadBalancerListenerPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17718,12 +17719,12 @@ func (vpc *VpcV1) UpdateLoadBalancerListenerPolicyWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range updateLoadBalancerListenerPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerListenerPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerListenerPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateLoadBalancerListenerPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17799,12 +17800,12 @@ func (vpc *VpcV1) ListLoadBalancerListenerPolicyRulesWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range listLoadBalancerListenerPolicyRulesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerListenerPolicyRules")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerListenerPolicyRules")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listLoadBalancerListenerPolicyRulesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17873,12 +17874,12 @@ func (vpc *VpcV1) CreateLoadBalancerListenerPolicyRuleWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range createLoadBalancerListenerPolicyRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerListenerPolicyRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerListenerPolicyRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createLoadBalancerListenerPolicyRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -17968,12 +17969,12 @@ func (vpc *VpcV1) DeleteLoadBalancerListenerPolicyRuleWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range deleteLoadBalancerListenerPolicyRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerListenerPolicyRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerListenerPolicyRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteLoadBalancerListenerPolicyRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -18033,12 +18034,12 @@ func (vpc *VpcV1) GetLoadBalancerListenerPolicyRuleWithContext(ctx context.Conte
 		return
 	}
 
-	for headerName, headerValue := range getLoadBalancerListenerPolicyRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerListenerPolicyRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerListenerPolicyRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getLoadBalancerListenerPolicyRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18108,12 +18109,12 @@ func (vpc *VpcV1) UpdateLoadBalancerListenerPolicyRuleWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range updateLoadBalancerListenerPolicyRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerListenerPolicyRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerListenerPolicyRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateLoadBalancerListenerPolicyRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18187,12 +18188,12 @@ func (vpc *VpcV1) ListLoadBalancerPoolsWithContext(ctx context.Context, listLoad
 		return
 	}
 
-	for headerName, headerValue := range listLoadBalancerPoolsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerPools")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerPools")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listLoadBalancerPoolsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18259,12 +18260,12 @@ func (vpc *VpcV1) CreateLoadBalancerPoolWithContext(ctx context.Context, createL
 		return
 	}
 
-	for headerName, headerValue := range createLoadBalancerPoolOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerPool")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerPool")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createLoadBalancerPoolOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18371,12 +18372,12 @@ func (vpc *VpcV1) DeleteLoadBalancerPoolWithContext(ctx context.Context, deleteL
 		return
 	}
 
-	for headerName, headerValue := range deleteLoadBalancerPoolOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerPool")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerPool")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteLoadBalancerPoolOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -18434,12 +18435,12 @@ func (vpc *VpcV1) GetLoadBalancerPoolWithContext(ctx context.Context, getLoadBal
 		return
 	}
 
-	for headerName, headerValue := range getLoadBalancerPoolOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerPool")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerPool")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getLoadBalancerPoolOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18507,12 +18508,12 @@ func (vpc *VpcV1) UpdateLoadBalancerPoolWithContext(ctx context.Context, updateL
 		return
 	}
 
-	for headerName, headerValue := range updateLoadBalancerPoolOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerPool")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerPool")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateLoadBalancerPoolOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18590,12 +18591,12 @@ func (vpc *VpcV1) ListLoadBalancerPoolMembersWithContext(ctx context.Context, li
 		return
 	}
 
-	for headerName, headerValue := range listLoadBalancerPoolMembersOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerPoolMembers")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListLoadBalancerPoolMembers")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listLoadBalancerPoolMembersOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18665,12 +18666,12 @@ func (vpc *VpcV1) CreateLoadBalancerPoolMemberWithContext(ctx context.Context, c
 		return
 	}
 
-	for headerName, headerValue := range createLoadBalancerPoolMemberOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerPoolMember")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateLoadBalancerPoolMember")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createLoadBalancerPoolMemberOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18756,12 +18757,12 @@ func (vpc *VpcV1) ReplaceLoadBalancerPoolMembersWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range replaceLoadBalancerPoolMembersOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceLoadBalancerPoolMembers")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceLoadBalancerPoolMembers")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range replaceLoadBalancerPoolMembersOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18841,12 +18842,12 @@ func (vpc *VpcV1) DeleteLoadBalancerPoolMemberWithContext(ctx context.Context, d
 		return
 	}
 
-	for headerName, headerValue := range deleteLoadBalancerPoolMemberOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerPoolMember")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteLoadBalancerPoolMember")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteLoadBalancerPoolMemberOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -18905,12 +18906,12 @@ func (vpc *VpcV1) GetLoadBalancerPoolMemberWithContext(ctx context.Context, getL
 		return
 	}
 
-	for headerName, headerValue := range getLoadBalancerPoolMemberOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerPoolMember")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetLoadBalancerPoolMember")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getLoadBalancerPoolMemberOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -18979,12 +18980,12 @@ func (vpc *VpcV1) UpdateLoadBalancerPoolMemberWithContext(ctx context.Context, u
 		return
 	}
 
-	for headerName, headerValue := range updateLoadBalancerPoolMemberOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerPoolMember")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateLoadBalancerPoolMember")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateLoadBalancerPoolMemberOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -19052,19 +19053,18 @@ func (vpc *VpcV1) ListNetworkAclsWithContext(ctx context.Context, listNetworkAcl
 		return
 	}
 
-	for headerName, headerValue := range listNetworkAclsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListNetworkAcls")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListNetworkAcls")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listNetworkAclsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 	if listNetworkAclsOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listNetworkAclsOptions.Start))
 	}
@@ -19132,12 +19132,12 @@ func (vpc *VpcV1) CreateNetworkACLWithContext(ctx context.Context, createNetwork
 		return
 	}
 
-	for headerName, headerValue := range createNetworkACLOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateNetworkACL")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateNetworkACL")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createNetworkACLOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -19145,7 +19145,6 @@ func (vpc *VpcV1) CreateNetworkACLWithContext(ctx context.Context, createNetwork
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(createNetworkACLOptions.NetworkACLPrototype)
 	if err != nil {
@@ -19213,18 +19212,17 @@ func (vpc *VpcV1) DeleteNetworkACLWithContext(ctx context.Context, deleteNetwork
 		return
 	}
 
-	for headerName, headerValue := range deleteNetworkACLOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
-	}
-
 	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteNetworkACL")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
+	for headerName, headerValue := range deleteNetworkACLOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -19276,19 +19274,18 @@ func (vpc *VpcV1) GetNetworkACLWithContext(ctx context.Context, getNetworkACLOpt
 		return
 	}
 
-	for headerName, headerValue := range getNetworkACLOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetNetworkACL")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetNetworkACL")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getNetworkACLOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -19349,12 +19346,12 @@ func (vpc *VpcV1) UpdateNetworkACLWithContext(ctx context.Context, updateNetwork
 		return
 	}
 
-	for headerName, headerValue := range updateNetworkACLOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateNetworkACL")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateNetworkACL")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateNetworkACLOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -19362,7 +19359,6 @@ func (vpc *VpcV1) UpdateNetworkACLWithContext(ctx context.Context, updateNetwork
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(updateNetworkACLOptions.NetworkACLPatch)
 	if err != nil {
@@ -19430,19 +19426,18 @@ func (vpc *VpcV1) ListNetworkACLRulesWithContext(ctx context.Context, listNetwor
 		return
 	}
 
-	for headerName, headerValue := range listNetworkACLRulesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListNetworkACLRules")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListNetworkACLRules")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listNetworkACLRulesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 	if listNetworkACLRulesOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listNetworkACLRulesOptions.Start))
 	}
@@ -19513,12 +19508,12 @@ func (vpc *VpcV1) CreateNetworkACLRuleWithContext(ctx context.Context, createNet
 		return
 	}
 
-	for headerName, headerValue := range createNetworkACLRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateNetworkACLRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateNetworkACLRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createNetworkACLRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -19526,7 +19521,6 @@ func (vpc *VpcV1) CreateNetworkACLRuleWithContext(ctx context.Context, createNet
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(createNetworkACLRuleOptions.NetworkACLRulePrototype)
 	if err != nil {
@@ -19594,18 +19588,17 @@ func (vpc *VpcV1) DeleteNetworkACLRuleWithContext(ctx context.Context, deleteNet
 		return
 	}
 
-	for headerName, headerValue := range deleteNetworkACLRuleOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
-	}
-
 	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteNetworkACLRule")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
+	for headerName, headerValue := range deleteNetworkACLRuleOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -19658,19 +19651,18 @@ func (vpc *VpcV1) GetNetworkACLRuleWithContext(ctx context.Context, getNetworkAC
 		return
 	}
 
-	for headerName, headerValue := range getNetworkACLRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetNetworkACLRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetNetworkACLRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getNetworkACLRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -19734,12 +19726,12 @@ func (vpc *VpcV1) UpdateNetworkACLRuleWithContext(ctx context.Context, updateNet
 		return
 	}
 
-	for headerName, headerValue := range updateNetworkACLRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateNetworkACLRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateNetworkACLRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateNetworkACLRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -19747,7 +19739,6 @@ func (vpc *VpcV1) UpdateNetworkACLRuleWithContext(ctx context.Context, updateNet
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(updateNetworkACLRuleOptions.NetworkACLRulePatch)
 	if err != nil {
@@ -19805,12 +19796,12 @@ func (vpc *VpcV1) ListPlacementGroupsWithContext(ctx context.Context, listPlacem
 		return
 	}
 
-	for headerName, headerValue := range listPlacementGroupsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPlacementGroups")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPlacementGroups")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPlacementGroupsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -19879,12 +19870,12 @@ func (vpc *VpcV1) CreatePlacementGroupWithContext(ctx context.Context, createPla
 		return
 	}
 
-	for headerName, headerValue := range createPlacementGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePlacementGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePlacementGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createPlacementGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -19969,12 +19960,12 @@ func (vpc *VpcV1) DeletePlacementGroupWithContext(ctx context.Context, deletePla
 		return
 	}
 
-	for headerName, headerValue := range deletePlacementGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePlacementGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePlacementGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deletePlacementGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -20031,12 +20022,12 @@ func (vpc *VpcV1) GetPlacementGroupWithContext(ctx context.Context, getPlacement
 		return
 	}
 
-	for headerName, headerValue := range getPlacementGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPlacementGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPlacementGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPlacementGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20104,12 +20095,12 @@ func (vpc *VpcV1) UpdatePlacementGroupWithContext(ctx context.Context, updatePla
 		return
 	}
 
-	for headerName, headerValue := range updatePlacementGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePlacementGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePlacementGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updatePlacementGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20181,12 +20172,12 @@ func (vpc *VpcV1) ListPrivatePathServiceGatewaysWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range listPrivatePathServiceGatewaysOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPrivatePathServiceGateways")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPrivatePathServiceGateways")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPrivatePathServiceGatewaysOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20260,12 +20251,12 @@ func (vpc *VpcV1) CreatePrivatePathServiceGatewayWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range createPrivatePathServiceGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePrivatePathServiceGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePrivatePathServiceGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createPrivatePathServiceGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20359,12 +20350,12 @@ func (vpc *VpcV1) DeletePrivatePathServiceGatewayWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range deletePrivatePathServiceGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePrivatePathServiceGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePrivatePathServiceGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deletePrivatePathServiceGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -20421,12 +20412,12 @@ func (vpc *VpcV1) GetPrivatePathServiceGatewayWithContext(ctx context.Context, g
 		return
 	}
 
-	for headerName, headerValue := range getPrivatePathServiceGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPrivatePathServiceGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPrivatePathServiceGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPrivatePathServiceGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20495,12 +20486,12 @@ func (vpc *VpcV1) UpdatePrivatePathServiceGatewayWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range updatePrivatePathServiceGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePrivatePathServiceGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePrivatePathServiceGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updatePrivatePathServiceGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20579,12 +20570,12 @@ func (vpc *VpcV1) ListPrivatePathServiceGatewayAccountPoliciesWithContext(ctx co
 		return
 	}
 
-	for headerName, headerValue := range listPrivatePathServiceGatewayAccountPoliciesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPrivatePathServiceGatewayAccountPolicies")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPrivatePathServiceGatewayAccountPolicies")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPrivatePathServiceGatewayAccountPoliciesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20661,12 +20652,12 @@ func (vpc *VpcV1) CreatePrivatePathServiceGatewayAccountPolicyWithContext(ctx co
 		return
 	}
 
-	for headerName, headerValue := range createPrivatePathServiceGatewayAccountPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePrivatePathServiceGatewayAccountPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePrivatePathServiceGatewayAccountPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createPrivatePathServiceGatewayAccountPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20749,12 +20740,12 @@ func (vpc *VpcV1) DeletePrivatePathServiceGatewayAccountPolicyWithContext(ctx co
 		return
 	}
 
-	for headerName, headerValue := range deletePrivatePathServiceGatewayAccountPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePrivatePathServiceGatewayAccountPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePrivatePathServiceGatewayAccountPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deletePrivatePathServiceGatewayAccountPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -20812,12 +20803,12 @@ func (vpc *VpcV1) GetPrivatePathServiceGatewayAccountPolicyWithContext(ctx conte
 		return
 	}
 
-	for headerName, headerValue := range getPrivatePathServiceGatewayAccountPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPrivatePathServiceGatewayAccountPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPrivatePathServiceGatewayAccountPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPrivatePathServiceGatewayAccountPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20887,12 +20878,12 @@ func (vpc *VpcV1) UpdatePrivatePathServiceGatewayAccountPolicyWithContext(ctx co
 		return
 	}
 
-	for headerName, headerValue := range updatePrivatePathServiceGatewayAccountPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePrivatePathServiceGatewayAccountPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePrivatePathServiceGatewayAccountPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updatePrivatePathServiceGatewayAccountPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -20973,12 +20964,12 @@ func (vpc *VpcV1) ListPrivatePathServiceGatewayEndpointGatewayBindingsWithContex
 		return
 	}
 
-	for headerName, headerValue := range listPrivatePathServiceGatewayEndpointGatewayBindingsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPrivatePathServiceGatewayEndpointGatewayBindings")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPrivatePathServiceGatewayEndpointGatewayBindings")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPrivatePathServiceGatewayEndpointGatewayBindingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -21058,12 +21049,12 @@ func (vpc *VpcV1) GetPrivatePathServiceGatewayEndpointGatewayBindingWithContext(
 		return
 	}
 
-	for headerName, headerValue := range getPrivatePathServiceGatewayEndpointGatewayBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPrivatePathServiceGatewayEndpointGatewayBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPrivatePathServiceGatewayEndpointGatewayBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPrivatePathServiceGatewayEndpointGatewayBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -21132,12 +21123,12 @@ func (vpc *VpcV1) DenyPrivatePathServiceGatewayEndpointGatewayBindingWithContext
 		return
 	}
 
-	for headerName, headerValue := range denyPrivatePathServiceGatewayEndpointGatewayBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DenyPrivatePathServiceGatewayEndpointGatewayBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DenyPrivatePathServiceGatewayEndpointGatewayBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range denyPrivatePathServiceGatewayEndpointGatewayBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Content-Type", "application/json")
@@ -21207,12 +21198,12 @@ func (vpc *VpcV1) PermitPrivatePathServiceGatewayEndpointGatewayBindingWithConte
 		return
 	}
 
-	for headerName, headerValue := range permitPrivatePathServiceGatewayEndpointGatewayBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "PermitPrivatePathServiceGatewayEndpointGatewayBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "PermitPrivatePathServiceGatewayEndpointGatewayBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range permitPrivatePathServiceGatewayEndpointGatewayBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Content-Type", "application/json")
@@ -21280,12 +21271,12 @@ func (vpc *VpcV1) PublishPrivatePathServiceGatewayWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range publishPrivatePathServiceGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "PublishPrivatePathServiceGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "PublishPrivatePathServiceGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range publishPrivatePathServiceGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -21345,12 +21336,12 @@ func (vpc *VpcV1) RevokeAccountForPrivatePathServiceGatewayWithContext(ctx conte
 		return
 	}
 
-	for headerName, headerValue := range revokeAccountForPrivatePathServiceGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RevokeAccountForPrivatePathServiceGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RevokeAccountForPrivatePathServiceGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range revokeAccountForPrivatePathServiceGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Content-Type", "application/json")
@@ -21420,12 +21411,12 @@ func (vpc *VpcV1) UnpublishPrivatePathServiceGatewayWithContext(ctx context.Cont
 		return
 	}
 
-	for headerName, headerValue := range unpublishPrivatePathServiceGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UnpublishPrivatePathServiceGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UnpublishPrivatePathServiceGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range unpublishPrivatePathServiceGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -21476,19 +21467,18 @@ func (vpc *VpcV1) ListPublicAddressRangeAuthorizedCIDRsWithContext(ctx context.C
 		return
 	}
 
-	for headerName, headerValue := range listPublicAddressRangeAuthorizedCIDRsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicAddressRangeAuthorizedCIDRs")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicAddressRangeAuthorizedCIDRs")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPublicAddressRangeAuthorizedCIDRsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 	if listPublicAddressRangeAuthorizedCIDRsOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listPublicAddressRangeAuthorizedCIDRsOptions.Start))
 	}
@@ -21500,6 +21490,9 @@ func (vpc *VpcV1) ListPublicAddressRangeAuthorizedCIDRsWithContext(ctx context.C
 	}
 	if listPublicAddressRangeAuthorizedCIDRsOptions.AvailabilityMode != nil {
 		builder.AddQuery("availability_mode", fmt.Sprint(*listPublicAddressRangeAuthorizedCIDRsOptions.AvailabilityMode))
+	}
+	if listPublicAddressRangeAuthorizedCIDRsOptions.Origin != nil {
+		builder.AddQuery("origin", fmt.Sprint(*listPublicAddressRangeAuthorizedCIDRsOptions.Origin))
 	}
 
 	request, err := builder.Build()
@@ -21559,12 +21552,12 @@ func (vpc *VpcV1) CreatePublicAddressRangeAuthorizedCIDRWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range createPublicAddressRangeAuthorizedCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePublicAddressRangeAuthorizedCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePublicAddressRangeAuthorizedCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createPublicAddressRangeAuthorizedCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -21572,7 +21565,6 @@ func (vpc *VpcV1) CreatePublicAddressRangeAuthorizedCIDRWithContext(ctx context.
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(createPublicAddressRangeAuthorizedCIDROptions.PublicAddressRangeAuthorizedCIDRPrototype)
 	if err != nil {
@@ -21642,19 +21634,18 @@ func (vpc *VpcV1) ListPublicAddressRangeAuthorizedCIDRAllocationsWithContext(ctx
 		return
 	}
 
-	for headerName, headerValue := range listPublicAddressRangeAuthorizedCIDRAllocationsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicAddressRangeAuthorizedCIDRAllocations")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicAddressRangeAuthorizedCIDRAllocations")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPublicAddressRangeAuthorizedCIDRAllocationsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 	if listPublicAddressRangeAuthorizedCIDRAllocationsOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listPublicAddressRangeAuthorizedCIDRAllocationsOptions.Start))
 	}
@@ -21725,19 +21716,18 @@ func (vpc *VpcV1) GetPublicAddressRangeAuthorizedCIDRAllocationWithContext(ctx c
 		return
 	}
 
-	for headerName, headerValue := range getPublicAddressRangeAuthorizedCIDRAllocationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicAddressRangeAuthorizedCIDRAllocation")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicAddressRangeAuthorizedCIDRAllocation")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPublicAddressRangeAuthorizedCIDRAllocationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -21803,18 +21793,17 @@ func (vpc *VpcV1) DeletePublicAddressRangeAuthorizedCIDRWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range deletePublicAddressRangeAuthorizedCIDROptions.Headers {
-		builder.AddHeader(headerName, headerValue)
-	}
-
 	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePublicAddressRangeAuthorizedCIDR")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
+	for headerName, headerValue := range deletePublicAddressRangeAuthorizedCIDROptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -21866,19 +21855,18 @@ func (vpc *VpcV1) GetPublicAddressRangeAuthorizedCIDRWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range getPublicAddressRangeAuthorizedCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicAddressRangeAuthorizedCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicAddressRangeAuthorizedCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPublicAddressRangeAuthorizedCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -21941,12 +21929,12 @@ func (vpc *VpcV1) UpdatePublicAddressRangeAuthorizedCIDRWithContext(ctx context.
 		return
 	}
 
-	for headerName, headerValue := range updatePublicAddressRangeAuthorizedCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePublicAddressRangeAuthorizedCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePublicAddressRangeAuthorizedCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updatePublicAddressRangeAuthorizedCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -21954,7 +21942,6 @@ func (vpc *VpcV1) UpdatePublicAddressRangeAuthorizedCIDRWithContext(ctx context.
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(updatePublicAddressRangeAuthorizedCIDROptions.PublicAddressRangeAuthorizedCIDRPatch)
 	if err != nil {
@@ -22013,20 +22000,18 @@ func (vpc *VpcV1) ListPublicAddressRangeProfilesWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range listPublicAddressRangeProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicAddressRangeProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicAddressRangeProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPublicAddressRangeProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
-
 	if listPublicAddressRangeProfilesOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listPublicAddressRangeProfilesOptions.Start))
 	}
@@ -22093,19 +22078,18 @@ func (vpc *VpcV1) GetPublicAddressRangeProfileWithContext(ctx context.Context, g
 		return
 	}
 
-	for headerName, headerValue := range getPublicAddressRangeProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicAddressRangeProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicAddressRangeProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPublicAddressRangeProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -22164,19 +22148,18 @@ func (vpc *VpcV1) ListPublicAddressRangesWithContext(ctx context.Context, listPu
 		return
 	}
 
-	for headerName, headerValue := range listPublicAddressRangesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicAddressRanges")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicAddressRanges")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPublicAddressRangesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 	if listPublicAddressRangesOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listPublicAddressRangesOptions.Start))
 	}
@@ -22247,12 +22230,12 @@ func (vpc *VpcV1) CreatePublicAddressRangeWithContext(ctx context.Context, creat
 		return
 	}
 
-	for headerName, headerValue := range createPublicAddressRangeOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePublicAddressRange")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePublicAddressRange")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createPublicAddressRangeOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -22260,7 +22243,6 @@ func (vpc *VpcV1) CreatePublicAddressRangeWithContext(ctx context.Context, creat
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(createPublicAddressRangeOptions.PublicAddressRangePrototype)
 	if err != nil {
@@ -22328,19 +22310,18 @@ func (vpc *VpcV1) DeletePublicAddressRangeWithContext(ctx context.Context, delet
 		return
 	}
 
-	for headerName, headerValue := range deletePublicAddressRangeOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePublicAddressRange")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePublicAddressRange")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deletePublicAddressRangeOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -22401,19 +22382,18 @@ func (vpc *VpcV1) GetPublicAddressRangeWithContext(ctx context.Context, getPubli
 		return
 	}
 
-	for headerName, headerValue := range getPublicAddressRangeOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicAddressRange")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicAddressRange")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPublicAddressRangeOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -22476,12 +22456,12 @@ func (vpc *VpcV1) UpdatePublicAddressRangeWithContext(ctx context.Context, updat
 		return
 	}
 
-	for headerName, headerValue := range updatePublicAddressRangeOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePublicAddressRange")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePublicAddressRange")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updatePublicAddressRangeOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -22489,7 +22469,6 @@ func (vpc *VpcV1) UpdatePublicAddressRangeWithContext(ctx context.Context, updat
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(updatePublicAddressRangeOptions.PublicAddressRangePatch)
 	if err != nil {
@@ -22549,12 +22528,12 @@ func (vpc *VpcV1) ListPublicGatewaysWithContext(ctx context.Context, listPublicG
 		return
 	}
 
-	for headerName, headerValue := range listPublicGatewaysOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicGateways")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListPublicGateways")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listPublicGatewaysOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -22631,12 +22610,12 @@ func (vpc *VpcV1) CreatePublicGatewayWithContext(ctx context.Context, createPubl
 		return
 	}
 
-	for headerName, headerValue := range createPublicGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePublicGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreatePublicGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createPublicGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -22728,12 +22707,12 @@ func (vpc *VpcV1) DeletePublicGatewayWithContext(ctx context.Context, deletePubl
 		return
 	}
 
-	for headerName, headerValue := range deletePublicGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePublicGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeletePublicGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deletePublicGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -22790,12 +22769,12 @@ func (vpc *VpcV1) GetPublicGatewayWithContext(ctx context.Context, getPublicGate
 		return
 	}
 
-	for headerName, headerValue := range getPublicGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetPublicGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getPublicGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -22862,12 +22841,12 @@ func (vpc *VpcV1) UpdatePublicGatewayWithContext(ctx context.Context, updatePubl
 		return
 	}
 
-	for headerName, headerValue := range updatePublicGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePublicGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdatePublicGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updatePublicGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -22936,12 +22915,12 @@ func (vpc *VpcV1) ListReservationsWithContext(ctx context.Context, listReservati
 		return
 	}
 
-	for headerName, headerValue := range listReservationsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListReservations")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListReservations")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listReservationsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -23026,12 +23005,12 @@ func (vpc *VpcV1) CreateReservationWithContext(ctx context.Context, createReserv
 		return
 	}
 
-	for headerName, headerValue := range createReservationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateReservation")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateReservation")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createReservationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -23128,12 +23107,12 @@ func (vpc *VpcV1) DeleteReservationWithContext(ctx context.Context, deleteReserv
 		return
 	}
 
-	for headerName, headerValue := range deleteReservationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteReservation")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteReservation")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteReservationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -23200,12 +23179,12 @@ func (vpc *VpcV1) GetReservationWithContext(ctx context.Context, getReservationO
 		return
 	}
 
-	for headerName, headerValue := range getReservationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetReservation")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetReservation")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getReservationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -23273,12 +23252,12 @@ func (vpc *VpcV1) UpdateReservationWithContext(ctx context.Context, updateReserv
 		return
 	}
 
-	for headerName, headerValue := range updateReservationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateReservation")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateReservation")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateReservationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -23352,12 +23331,12 @@ func (vpc *VpcV1) ActivateReservationWithContext(ctx context.Context, activateRe
 		return
 	}
 
-	for headerName, headerValue := range activateReservationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ActivateReservation")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ActivateReservation")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range activateReservationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -23407,19 +23386,18 @@ func (vpc *VpcV1) ListSecurityGroupsWithContext(ctx context.Context, listSecurit
 		return
 	}
 
-	for headerName, headerValue := range listSecurityGroupsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSecurityGroups")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSecurityGroups")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSecurityGroupsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 	if listSecurityGroupsOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listSecurityGroupsOptions.Start))
 	}
@@ -23497,12 +23475,12 @@ func (vpc *VpcV1) CreateSecurityGroupWithContext(ctx context.Context, createSecu
 		return
 	}
 
-	for headerName, headerValue := range createSecurityGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSecurityGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSecurityGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createSecurityGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -23510,7 +23488,6 @@ func (vpc *VpcV1) CreateSecurityGroupWithContext(ctx context.Context, createSecu
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	body := make(map[string]interface{})
 	if createSecurityGroupOptions.VPC != nil {
@@ -23591,18 +23568,17 @@ func (vpc *VpcV1) DeleteSecurityGroupWithContext(ctx context.Context, deleteSecu
 		return
 	}
 
-	for headerName, headerValue := range deleteSecurityGroupOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
-	}
-
 	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSecurityGroup")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
+	for headerName, headerValue := range deleteSecurityGroupOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -23654,19 +23630,18 @@ func (vpc *VpcV1) GetSecurityGroupWithContext(ctx context.Context, getSecurityGr
 		return
 	}
 
-	for headerName, headerValue := range getSecurityGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSecurityGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSecurityGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSecurityGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -23729,12 +23704,12 @@ func (vpc *VpcV1) UpdateSecurityGroupWithContext(ctx context.Context, updateSecu
 		return
 	}
 
-	for headerName, headerValue := range updateSecurityGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSecurityGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSecurityGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateSecurityGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -23742,7 +23717,6 @@ func (vpc *VpcV1) UpdateSecurityGroupWithContext(ctx context.Context, updateSecu
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(updateSecurityGroupOptions.SecurityGroupPatch)
 	if err != nil {
@@ -23810,19 +23784,18 @@ func (vpc *VpcV1) ListSecurityGroupRulesWithContext(ctx context.Context, listSec
 		return
 	}
 
-	for headerName, headerValue := range listSecurityGroupRulesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSecurityGroupRules")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSecurityGroupRules")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSecurityGroupRulesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -23888,12 +23861,12 @@ func (vpc *VpcV1) CreateSecurityGroupRuleWithContext(ctx context.Context, create
 		return
 	}
 
-	for headerName, headerValue := range createSecurityGroupRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSecurityGroupRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSecurityGroupRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createSecurityGroupRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -23901,7 +23874,6 @@ func (vpc *VpcV1) CreateSecurityGroupRuleWithContext(ctx context.Context, create
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(createSecurityGroupRuleOptions.SecurityGroupRulePrototype)
 	if err != nil {
@@ -23970,18 +23942,17 @@ func (vpc *VpcV1) DeleteSecurityGroupRuleWithContext(ctx context.Context, delete
 		return
 	}
 
-	for headerName, headerValue := range deleteSecurityGroupRuleOptions.Headers {
-		builder.AddHeader(headerName, headerValue)
-	}
-
 	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSecurityGroupRule")
 	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
+	for headerName, headerValue := range deleteSecurityGroupRuleOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -24034,19 +24005,18 @@ func (vpc *VpcV1) GetSecurityGroupRuleWithContext(ctx context.Context, getSecuri
 		return
 	}
 
-	for headerName, headerValue := range getSecurityGroupRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSecurityGroupRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSecurityGroupRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSecurityGroupRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -24110,12 +24080,12 @@ func (vpc *VpcV1) UpdateSecurityGroupRuleWithContext(ctx context.Context, update
 		return
 	}
 
-	for headerName, headerValue := range updateSecurityGroupRuleOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSecurityGroupRule")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSecurityGroupRule")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateSecurityGroupRuleOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24123,7 +24093,6 @@ func (vpc *VpcV1) UpdateSecurityGroupRuleWithContext(ctx context.Context, update
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(updateSecurityGroupRuleOptions.SecurityGroupRulePatch)
 	if err != nil {
@@ -24190,12 +24159,12 @@ func (vpc *VpcV1) ListSecurityGroupTargetsWithContext(ctx context.Context, listS
 		return
 	}
 
-	for headerName, headerValue := range listSecurityGroupTargetsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSecurityGroupTargets")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSecurityGroupTargets")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSecurityGroupTargetsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24280,12 +24249,12 @@ func (vpc *VpcV1) DeleteSecurityGroupTargetBindingWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range deleteSecurityGroupTargetBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSecurityGroupTargetBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSecurityGroupTargetBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteSecurityGroupTargetBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -24344,12 +24313,12 @@ func (vpc *VpcV1) GetSecurityGroupTargetWithContext(ctx context.Context, getSecu
 		return
 	}
 
-	for headerName, headerValue := range getSecurityGroupTargetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSecurityGroupTarget")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSecurityGroupTarget")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSecurityGroupTargetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24427,12 +24396,12 @@ func (vpc *VpcV1) CreateSecurityGroupTargetBindingWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range createSecurityGroupTargetBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSecurityGroupTargetBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSecurityGroupTargetBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createSecurityGroupTargetBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24491,12 +24460,12 @@ func (vpc *VpcV1) ListShareProfilesWithContext(ctx context.Context, listSharePro
 		return
 	}
 
-	for headerName, headerValue := range listShareProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShareProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShareProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listShareProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24572,12 +24541,12 @@ func (vpc *VpcV1) GetShareProfileWithContext(ctx context.Context, getShareProfil
 		return
 	}
 
-	for headerName, headerValue := range getShareProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getShareProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24635,12 +24604,12 @@ func (vpc *VpcV1) ListSharesWithContext(ctx context.Context, listSharesOptions *
 		return
 	}
 
-	for headerName, headerValue := range listSharesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShares")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShares")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSharesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24725,12 +24694,12 @@ func (vpc *VpcV1) CreateShareWithContext(ctx context.Context, createShareOptions
 		return
 	}
 
-	for headerName, headerValue := range createShareOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateShare")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateShare")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createShareOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24810,12 +24779,12 @@ func (vpc *VpcV1) DeleteShareWithContext(ctx context.Context, deleteShareOptions
 		return
 	}
 
-	for headerName, headerValue := range deleteShareOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShare")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShare")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteShareOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24885,12 +24854,12 @@ func (vpc *VpcV1) GetShareWithContext(ctx context.Context, getShareOptions *GetS
 		return
 	}
 
-	for headerName, headerValue := range getShareOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShare")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShare")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getShareOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -24958,12 +24927,12 @@ func (vpc *VpcV1) UpdateShareWithContext(ctx context.Context, updateShareOptions
 		return
 	}
 
-	for headerName, headerValue := range updateShareOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateShare")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateShare")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateShareOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25043,12 +25012,12 @@ func (vpc *VpcV1) ListShareAccessorBindingsWithContext(ctx context.Context, list
 		return
 	}
 
-	for headerName, headerValue := range listShareAccessorBindingsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShareAccessorBindings")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShareAccessorBindings")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listShareAccessorBindingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25122,12 +25091,12 @@ func (vpc *VpcV1) DeleteShareAccessorBindingWithContext(ctx context.Context, del
 		return
 	}
 
-	for headerName, headerValue := range deleteShareAccessorBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShareAccessorBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShareAccessorBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteShareAccessorBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -25185,12 +25154,12 @@ func (vpc *VpcV1) GetShareAccessorBindingWithContext(ctx context.Context, getSha
 		return
 	}
 
-	for headerName, headerValue := range getShareAccessorBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareAccessorBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareAccessorBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getShareAccessorBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25262,12 +25231,12 @@ func (vpc *VpcV1) FailoverShareWithContext(ctx context.Context, failoverShareOpt
 		return
 	}
 
-	for headerName, headerValue := range failoverShareOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "FailoverShare")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "FailoverShare")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range failoverShareOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Content-Type", "application/json")
@@ -25341,12 +25310,12 @@ func (vpc *VpcV1) ListShareMountTargetsWithContext(ctx context.Context, listShar
 		return
 	}
 
-	for headerName, headerValue := range listShareMountTargetsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShareMountTargets")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShareMountTargets")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listShareMountTargetsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25425,12 +25394,12 @@ func (vpc *VpcV1) CreateShareMountTargetWithContext(ctx context.Context, createS
 		return
 	}
 
-	for headerName, headerValue := range createShareMountTargetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateShareMountTarget")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateShareMountTarget")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createShareMountTargetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25508,12 +25477,12 @@ func (vpc *VpcV1) DeleteShareMountTargetWithContext(ctx context.Context, deleteS
 		return
 	}
 
-	for headerName, headerValue := range deleteShareMountTargetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShareMountTarget")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShareMountTarget")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteShareMountTargetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25581,12 +25550,12 @@ func (vpc *VpcV1) GetShareMountTargetWithContext(ctx context.Context, getShareMo
 		return
 	}
 
-	for headerName, headerValue := range getShareMountTargetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareMountTarget")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareMountTarget")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getShareMountTargetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25656,12 +25625,12 @@ func (vpc *VpcV1) UpdateShareMountTargetWithContext(ctx context.Context, updateS
 		return
 	}
 
-	for headerName, headerValue := range updateShareMountTargetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateShareMountTarget")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateShareMountTarget")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateShareMountTargetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25738,12 +25707,12 @@ func (vpc *VpcV1) ListShareSnapshotsWithContext(ctx context.Context, listShareSn
 		return
 	}
 
-	for headerName, headerValue := range listShareSnapshotsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShareSnapshots")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListShareSnapshots")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listShareSnapshotsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25837,12 +25806,12 @@ func (vpc *VpcV1) CreateShareSnapshotWithContext(ctx context.Context, createShar
 		return
 	}
 
-	for headerName, headerValue := range createShareSnapshotOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateShareSnapshot")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateShareSnapshot")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createShareSnapshotOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -25935,12 +25904,12 @@ func (vpc *VpcV1) DeleteShareSnapshotWithContext(ctx context.Context, deleteShar
 		return
 	}
 
-	for headerName, headerValue := range deleteShareSnapshotOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShareSnapshot")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShareSnapshot")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteShareSnapshotOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26008,12 +25977,12 @@ func (vpc *VpcV1) GetShareSnapshotWithContext(ctx context.Context, getShareSnaps
 		return
 	}
 
-	for headerName, headerValue := range getShareSnapshotOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareSnapshot")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareSnapshot")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getShareSnapshotOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26083,12 +26052,12 @@ func (vpc *VpcV1) UpdateShareSnapshotWithContext(ctx context.Context, updateShar
 		return
 	}
 
-	for headerName, headerValue := range updateShareSnapshotOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateShareSnapshot")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateShareSnapshot")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateShareSnapshotOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26169,12 +26138,12 @@ func (vpc *VpcV1) DeleteShareSourceWithContext(ctx context.Context, deleteShareS
 		return
 	}
 
-	for headerName, headerValue := range deleteShareSourceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShareSource")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteShareSource")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteShareSourceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -26232,12 +26201,12 @@ func (vpc *VpcV1) GetShareSourceWithContext(ctx context.Context, getShareSourceO
 		return
 	}
 
-	for headerName, headerValue := range getShareSourceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareSource")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetShareSource")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getShareSourceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26296,12 +26265,12 @@ func (vpc *VpcV1) ListSnapshotConsistencyGroupsWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range listSnapshotConsistencyGroupsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshotConsistencyGroups")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshotConsistencyGroups")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSnapshotConsistencyGroupsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26387,12 +26356,12 @@ func (vpc *VpcV1) CreateSnapshotConsistencyGroupWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range createSnapshotConsistencyGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSnapshotConsistencyGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSnapshotConsistencyGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createSnapshotConsistencyGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26467,12 +26436,12 @@ func (vpc *VpcV1) DeleteSnapshotConsistencyGroupWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range deleteSnapshotConsistencyGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSnapshotConsistencyGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSnapshotConsistencyGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteSnapshotConsistencyGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26539,12 +26508,12 @@ func (vpc *VpcV1) GetSnapshotConsistencyGroupWithContext(ctx context.Context, ge
 		return
 	}
 
-	for headerName, headerValue := range getSnapshotConsistencyGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSnapshotConsistencyGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSnapshotConsistencyGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSnapshotConsistencyGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26613,12 +26582,12 @@ func (vpc *VpcV1) UpdateSnapshotConsistencyGroupWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range updateSnapshotConsistencyGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSnapshotConsistencyGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSnapshotConsistencyGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateSnapshotConsistencyGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26691,12 +26660,12 @@ func (vpc *VpcV1) DeleteSnapshotsWithContext(ctx context.Context, deleteSnapshot
 		return
 	}
 
-	for headerName, headerValue := range deleteSnapshotsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSnapshots")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSnapshots")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteSnapshotsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -26746,12 +26715,12 @@ func (vpc *VpcV1) ListSnapshotsWithContext(ctx context.Context, listSnapshotsOpt
 		return
 	}
 
-	for headerName, headerValue := range listSnapshotsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshots")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshots")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSnapshotsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26881,12 +26850,12 @@ func (vpc *VpcV1) CreateSnapshotWithContext(ctx context.Context, createSnapshotO
 		return
 	}
 
-	for headerName, headerValue := range createSnapshotOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSnapshot")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSnapshot")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createSnapshotOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -26960,12 +26929,12 @@ func (vpc *VpcV1) DeleteSnapshotWithContext(ctx context.Context, deleteSnapshotO
 		return
 	}
 
-	for headerName, headerValue := range deleteSnapshotOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSnapshot")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSnapshot")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteSnapshotOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	if deleteSnapshotOptions.IfMatch != nil {
@@ -27025,12 +26994,12 @@ func (vpc *VpcV1) GetSnapshotWithContext(ctx context.Context, getSnapshotOptions
 		return
 	}
 
-	for headerName, headerValue := range getSnapshotOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSnapshot")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSnapshot")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSnapshotOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27098,12 +27067,12 @@ func (vpc *VpcV1) UpdateSnapshotWithContext(ctx context.Context, updateSnapshotO
 		return
 	}
 
-	for headerName, headerValue := range updateSnapshotOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSnapshot")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSnapshot")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateSnapshotOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27180,12 +27149,12 @@ func (vpc *VpcV1) ListSnapshotClonesWithContext(ctx context.Context, listSnapsho
 		return
 	}
 
-	for headerName, headerValue := range listSnapshotClonesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshotClones")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshotClones")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSnapshotClonesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27254,12 +27223,12 @@ func (vpc *VpcV1) DeleteSnapshotCloneWithContext(ctx context.Context, deleteSnap
 		return
 	}
 
-	for headerName, headerValue := range deleteSnapshotCloneOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSnapshotClone")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSnapshotClone")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteSnapshotCloneOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -27317,12 +27286,12 @@ func (vpc *VpcV1) GetSnapshotCloneWithContext(ctx context.Context, getSnapshotCl
 		return
 	}
 
-	for headerName, headerValue := range getSnapshotCloneOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSnapshotClone")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSnapshotClone")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSnapshotCloneOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27391,12 +27360,12 @@ func (vpc *VpcV1) CreateSnapshotCloneWithContext(ctx context.Context, createSnap
 		return
 	}
 
-	for headerName, headerValue := range createSnapshotCloneOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSnapshotClone")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSnapshotClone")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createSnapshotCloneOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27466,12 +27435,12 @@ func (vpc *VpcV1) ListSnapshotInstanceProfilesWithContext(ctx context.Context, l
 		return
 	}
 
-	for headerName, headerValue := range listSnapshotInstanceProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshotInstanceProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshotInstanceProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSnapshotInstanceProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27510,6 +27479,237 @@ func (vpc *VpcV1) ListSnapshotInstanceProfilesWithContext(ctx context.Context, l
 	return
 }
 
+// ListSnapshotSoftwareAttachments : List snapshot software attachments associated with a snapshot
+// This request lists software attachments associated with a snapshot.
+//
+// The snapshot software attachments will be sorted by their `created_at` property values, with newest snapshot software
+// attachments first. Software attachments with identical
+// `created_at` property values will in turn be sorted by ascending `name` property values.
+func (vpc *VpcV1) ListSnapshotSoftwareAttachments(listSnapshotSoftwareAttachmentsOptions *ListSnapshotSoftwareAttachmentsOptions) (result *SnapshotSoftwareAttachmentCollection, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.ListSnapshotSoftwareAttachmentsWithContext(context.Background(), listSnapshotSoftwareAttachmentsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ListSnapshotSoftwareAttachmentsWithContext is an alternate form of the ListSnapshotSoftwareAttachments method which supports a Context parameter
+func (vpc *VpcV1) ListSnapshotSoftwareAttachmentsWithContext(ctx context.Context, listSnapshotSoftwareAttachmentsOptions *ListSnapshotSoftwareAttachmentsOptions) (result *SnapshotSoftwareAttachmentCollection, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(listSnapshotSoftwareAttachmentsOptions, "listSnapshotSoftwareAttachmentsOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(listSnapshotSoftwareAttachmentsOptions, "listSnapshotSoftwareAttachmentsOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"snapshot_id": *listSnapshotSoftwareAttachmentsOptions.SnapshotID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/snapshots/{snapshot_id}/software_attachments`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSnapshotSoftwareAttachments")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range listSnapshotSoftwareAttachmentsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "list_snapshot_software_attachments", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalSnapshotSoftwareAttachmentCollection)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// GetSnapshotSoftwareAttachment : Retrieve a snapshot software attachment
+// This request retrieves a single snapshot software attachment specified by identifier in the URL.
+func (vpc *VpcV1) GetSnapshotSoftwareAttachment(getSnapshotSoftwareAttachmentOptions *GetSnapshotSoftwareAttachmentOptions) (result *SnapshotSoftwareAttachment, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.GetSnapshotSoftwareAttachmentWithContext(context.Background(), getSnapshotSoftwareAttachmentOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// GetSnapshotSoftwareAttachmentWithContext is an alternate form of the GetSnapshotSoftwareAttachment method which supports a Context parameter
+func (vpc *VpcV1) GetSnapshotSoftwareAttachmentWithContext(ctx context.Context, getSnapshotSoftwareAttachmentOptions *GetSnapshotSoftwareAttachmentOptions) (result *SnapshotSoftwareAttachment, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(getSnapshotSoftwareAttachmentOptions, "getSnapshotSoftwareAttachmentOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(getSnapshotSoftwareAttachmentOptions, "getSnapshotSoftwareAttachmentOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"snapshot_id": *getSnapshotSoftwareAttachmentOptions.SnapshotID,
+		"id":          *getSnapshotSoftwareAttachmentOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/snapshots/{snapshot_id}/software_attachments/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSnapshotSoftwareAttachment")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range getSnapshotSoftwareAttachmentOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "get_snapshot_software_attachment", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalSnapshotSoftwareAttachment)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// UpdateSnapshotSoftwareAttachment : Update a snapshot software attachment
+// This request updates a snapshot software attachment with the information provided in a snapshot software attachment
+// patch object. The snapshot software attachment patch object is structured in the same way as a retrieved snapshot
+// software attachment and needs to contain only the information to be updated.
+func (vpc *VpcV1) UpdateSnapshotSoftwareAttachment(updateSnapshotSoftwareAttachmentOptions *UpdateSnapshotSoftwareAttachmentOptions) (result *SnapshotSoftwareAttachment, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.UpdateSnapshotSoftwareAttachmentWithContext(context.Background(), updateSnapshotSoftwareAttachmentOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// UpdateSnapshotSoftwareAttachmentWithContext is an alternate form of the UpdateSnapshotSoftwareAttachment method which supports a Context parameter
+func (vpc *VpcV1) UpdateSnapshotSoftwareAttachmentWithContext(ctx context.Context, updateSnapshotSoftwareAttachmentOptions *UpdateSnapshotSoftwareAttachmentOptions) (result *SnapshotSoftwareAttachment, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(updateSnapshotSoftwareAttachmentOptions, "updateSnapshotSoftwareAttachmentOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(updateSnapshotSoftwareAttachmentOptions, "updateSnapshotSoftwareAttachmentOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"snapshot_id": *updateSnapshotSoftwareAttachmentOptions.SnapshotID,
+		"id":          *updateSnapshotSoftwareAttachmentOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.PATCH)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/snapshots/{snapshot_id}/software_attachments/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSnapshotSoftwareAttachment")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateSnapshotSoftwareAttachmentOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/merge-patch+json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	_, err = builder.SetBodyContentJSON(updateSnapshotSoftwareAttachmentOptions.SnapshotSoftwareAttachmentPatch)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "update_snapshot_software_attachment", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalSnapshotSoftwareAttachment)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
 // ListSubnets : List subnets
 // This request lists subnets in the region. Subnets are contiguous ranges of IP addresses specified in CIDR block
 // notation. Each subnet is within a particular zone and cannot span multiple zones or regions.
@@ -27536,12 +27736,12 @@ func (vpc *VpcV1) ListSubnetsWithContext(ctx context.Context, listSubnetsOptions
 		return
 	}
 
-	for headerName, headerValue := range listSubnetsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSubnets")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSubnets")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSubnetsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27633,12 +27833,12 @@ func (vpc *VpcV1) CreateSubnetWithContext(ctx context.Context, createSubnetOptio
 		return
 	}
 
-	for headerName, headerValue := range createSubnetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSubnet")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSubnet")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createSubnetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27716,12 +27916,12 @@ func (vpc *VpcV1) DeleteSubnetWithContext(ctx context.Context, deleteSubnetOptio
 		return
 	}
 
-	for headerName, headerValue := range deleteSubnetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSubnet")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSubnet")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteSubnetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -27778,12 +27978,12 @@ func (vpc *VpcV1) GetSubnetWithContext(ctx context.Context, getSubnetOptions *Ge
 		return
 	}
 
-	for headerName, headerValue := range getSubnetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnet")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnet")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSubnetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27851,12 +28051,12 @@ func (vpc *VpcV1) UpdateSubnetWithContext(ctx context.Context, updateSubnetOptio
 		return
 	}
 
-	for headerName, headerValue := range updateSubnetOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSubnet")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSubnet")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateSubnetOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -27930,19 +28130,18 @@ func (vpc *VpcV1) GetSubnetNetworkACLWithContext(ctx context.Context, getSubnetN
 		return
 	}
 
-	for headerName, headerValue := range getSubnetNetworkACLOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnetNetworkACL")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnetNetworkACL")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSubnetNetworkACLOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -28003,12 +28202,12 @@ func (vpc *VpcV1) ReplaceSubnetNetworkACLWithContext(ctx context.Context, replac
 		return
 	}
 
-	for headerName, headerValue := range replaceSubnetNetworkACLOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceSubnetNetworkACL")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceSubnetNetworkACL")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range replaceSubnetNetworkACLOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28016,7 +28215,6 @@ func (vpc *VpcV1) ReplaceSubnetNetworkACLWithContext(ctx context.Context, replac
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(replaceSubnetNetworkACLOptions.NetworkACLIdentity)
 	if err != nil {
@@ -28083,12 +28281,12 @@ func (vpc *VpcV1) UnsetSubnetPublicGatewayWithContext(ctx context.Context, unset
 		return
 	}
 
-	for headerName, headerValue := range unsetSubnetPublicGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UnsetSubnetPublicGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UnsetSubnetPublicGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range unsetSubnetPublicGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -28145,12 +28343,12 @@ func (vpc *VpcV1) GetSubnetPublicGatewayWithContext(ctx context.Context, getSubn
 		return
 	}
 
-	for headerName, headerValue := range getSubnetPublicGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnetPublicGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnetPublicGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSubnetPublicGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28218,12 +28416,12 @@ func (vpc *VpcV1) SetSubnetPublicGatewayWithContext(ctx context.Context, setSubn
 		return
 	}
 
-	for headerName, headerValue := range setSubnetPublicGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "SetSubnetPublicGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "SetSubnetPublicGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range setSubnetPublicGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28297,12 +28495,12 @@ func (vpc *VpcV1) GetSubnetRoutingTableWithContext(ctx context.Context, getSubne
 		return
 	}
 
-	for headerName, headerValue := range getSubnetRoutingTableOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnetRoutingTable")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnetRoutingTable")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSubnetRoutingTableOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28372,12 +28570,12 @@ func (vpc *VpcV1) ReplaceSubnetRoutingTableWithContext(ctx context.Context, repl
 		return
 	}
 
-	for headerName, headerValue := range replaceSubnetRoutingTableOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceSubnetRoutingTable")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceSubnetRoutingTable")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range replaceSubnetRoutingTableOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28452,12 +28650,12 @@ func (vpc *VpcV1) ListSubnetReservedIpsWithContext(ctx context.Context, listSubn
 		return
 	}
 
-	for headerName, headerValue := range listSubnetReservedIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSubnetReservedIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListSubnetReservedIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listSubnetReservedIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28546,12 +28744,12 @@ func (vpc *VpcV1) CreateSubnetReservedIPWithContext(ctx context.Context, createS
 		return
 	}
 
-	for headerName, headerValue := range createSubnetReservedIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSubnetReservedIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateSubnetReservedIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createSubnetReservedIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28643,12 +28841,12 @@ func (vpc *VpcV1) DeleteSubnetReservedIPWithContext(ctx context.Context, deleteS
 		return
 	}
 
-	for headerName, headerValue := range deleteSubnetReservedIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSubnetReservedIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteSubnetReservedIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteSubnetReservedIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -28706,12 +28904,12 @@ func (vpc *VpcV1) GetSubnetReservedIPWithContext(ctx context.Context, getSubnetR
 		return
 	}
 
-	for headerName, headerValue := range getSubnetReservedIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnetReservedIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetSubnetReservedIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getSubnetReservedIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28782,12 +28980,12 @@ func (vpc *VpcV1) UpdateSubnetReservedIPWithContext(ctx context.Context, updateS
 		return
 	}
 
-	for headerName, headerValue := range updateSubnetReservedIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSubnetReservedIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateSubnetReservedIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateSubnetReservedIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28857,19 +29055,18 @@ func (vpc *VpcV1) ListVirtualNetworkInterfacesWithContext(ctx context.Context, l
 		return
 	}
 
-	for headerName, headerValue := range listVirtualNetworkInterfacesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVirtualNetworkInterfaces")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVirtualNetworkInterfaces")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVirtualNetworkInterfacesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 	if listVirtualNetworkInterfacesOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listVirtualNetworkInterfacesOptions.Start))
 	}
@@ -28937,12 +29134,12 @@ func (vpc *VpcV1) CreateVirtualNetworkInterfaceWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range createVirtualNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVirtualNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVirtualNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVirtualNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -28950,7 +29147,6 @@ func (vpc *VpcV1) CreateVirtualNetworkInterfaceWithContext(ctx context.Context, 
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	body := make(map[string]interface{})
 	if createVirtualNetworkInterfaceOptions.AllowIPSpoofing != nil {
@@ -29050,12 +29246,12 @@ func (vpc *VpcV1) DeleteVirtualNetworkInterfacesWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range deleteVirtualNetworkInterfacesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVirtualNetworkInterfaces")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVirtualNetworkInterfaces")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVirtualNetworkInterfacesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29065,7 +29261,6 @@ func (vpc *VpcV1) DeleteVirtualNetworkInterfacesWithContext(ctx context.Context,
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -29126,19 +29321,18 @@ func (vpc *VpcV1) GetVirtualNetworkInterfaceWithContext(ctx context.Context, get
 		return
 	}
 
-	for headerName, headerValue := range getVirtualNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVirtualNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVirtualNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVirtualNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -29201,12 +29395,12 @@ func (vpc *VpcV1) UpdateVirtualNetworkInterfaceWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range updateVirtualNetworkInterfaceOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVirtualNetworkInterface")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVirtualNetworkInterface")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVirtualNetworkInterfaceOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29217,7 +29411,6 @@ func (vpc *VpcV1) UpdateVirtualNetworkInterfaceWithContext(ctx context.Context, 
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(updateVirtualNetworkInterfaceOptions.VirtualNetworkInterfacePatch)
 	if err != nil {
@@ -29284,12 +29477,12 @@ func (vpc *VpcV1) ListNetworkInterfaceFloatingIpsWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range listNetworkInterfaceFloatingIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListNetworkInterfaceFloatingIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListNetworkInterfaceFloatingIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listNetworkInterfaceFloatingIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29366,12 +29559,12 @@ func (vpc *VpcV1) RemoveNetworkInterfaceFloatingIPWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range removeNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range removeNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -29430,12 +29623,12 @@ func (vpc *VpcV1) GetNetworkInterfaceFloatingIPWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range getNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29518,12 +29711,12 @@ func (vpc *VpcV1) AddNetworkInterfaceFloatingIPWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range addNetworkInterfaceFloatingIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddNetworkInterfaceFloatingIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddNetworkInterfaceFloatingIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range addNetworkInterfaceFloatingIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29590,12 +29783,12 @@ func (vpc *VpcV1) ListVirtualNetworkInterfaceIpsWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range listVirtualNetworkInterfaceIpsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVirtualNetworkInterfaceIps")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVirtualNetworkInterfaceIps")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVirtualNetworkInterfaceIpsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29675,12 +29868,12 @@ func (vpc *VpcV1) RemoveVirtualNetworkInterfaceIPWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range removeVirtualNetworkInterfaceIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveVirtualNetworkInterfaceIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveVirtualNetworkInterfaceIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range removeVirtualNetworkInterfaceIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -29739,12 +29932,12 @@ func (vpc *VpcV1) GetVirtualNetworkInterfaceIPWithContext(ctx context.Context, g
 		return
 	}
 
-	for headerName, headerValue := range getVirtualNetworkInterfaceIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVirtualNetworkInterfaceIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVirtualNetworkInterfaceIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVirtualNetworkInterfaceIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29816,12 +30009,12 @@ func (vpc *VpcV1) AddVirtualNetworkInterfaceIPWithContext(ctx context.Context, a
 		return
 	}
 
-	for headerName, headerValue := range addVirtualNetworkInterfaceIPOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddVirtualNetworkInterfaceIP")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddVirtualNetworkInterfaceIP")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range addVirtualNetworkInterfaceIPOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29880,12 +30073,12 @@ func (vpc *VpcV1) ListVolumeProfilesWithContext(ctx context.Context, listVolumeP
 		return
 	}
 
-	for headerName, headerValue := range listVolumeProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumeProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumeProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVolumeProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -29958,12 +30151,12 @@ func (vpc *VpcV1) GetVolumeProfileWithContext(ctx context.Context, getVolumeProf
 		return
 	}
 
-	for headerName, headerValue := range getVolumeProfileOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVolumeProfile")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVolumeProfile")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVolumeProfileOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30022,12 +30215,12 @@ func (vpc *VpcV1) ListVolumesWithContext(ctx context.Context, listVolumesOptions
 		return
 	}
 
-	for headerName, headerValue := range listVolumesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumes")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumes")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVolumesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30121,12 +30314,12 @@ func (vpc *VpcV1) CreateVolumeWithContext(ctx context.Context, createVolumeOptio
 		return
 	}
 
-	for headerName, headerValue := range createVolumeOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVolume")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVolume")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVolumeOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30201,12 +30394,12 @@ func (vpc *VpcV1) DeleteVolumeWithContext(ctx context.Context, deleteVolumeOptio
 		return
 	}
 
-	for headerName, headerValue := range deleteVolumeOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVolume")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVolume")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVolumeOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	if deleteVolumeOptions.IfMatch != nil {
@@ -30266,12 +30459,12 @@ func (vpc *VpcV1) GetVolumeWithContext(ctx context.Context, getVolumeOptions *Ge
 		return
 	}
 
-	for headerName, headerValue := range getVolumeOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVolume")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVolume")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVolumeOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30339,12 +30532,12 @@ func (vpc *VpcV1) UpdateVolumeWithContext(ctx context.Context, updateVolumeOptio
 		return
 	}
 
-	for headerName, headerValue := range updateVolumeOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVolume")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVolume")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVolumeOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30424,12 +30617,12 @@ func (vpc *VpcV1) ListVolumeInstanceProfilesWithContext(ctx context.Context, lis
 		return
 	}
 
-	for headerName, headerValue := range listVolumeInstanceProfilesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumeInstanceProfiles")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumeInstanceProfiles")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVolumeInstanceProfilesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30509,12 +30702,12 @@ func (vpc *VpcV1) ListVolumeJobsWithContext(ctx context.Context, listVolumeJobsO
 		return
 	}
 
-	for headerName, headerValue := range listVolumeJobsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumeJobs")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumeJobs")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVolumeJobsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30587,12 +30780,12 @@ func (vpc *VpcV1) CreateVolumeJobWithContext(ctx context.Context, createVolumeJo
 		return
 	}
 
-	for headerName, headerValue := range createVolumeJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVolumeJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVolumeJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVolumeJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30674,12 +30867,12 @@ func (vpc *VpcV1) DeleteVolumeJobWithContext(ctx context.Context, deleteVolumeJo
 		return
 	}
 
-	for headerName, headerValue := range deleteVolumeJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVolumeJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVolumeJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVolumeJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -30737,12 +30930,12 @@ func (vpc *VpcV1) GetVolumeJobWithContext(ctx context.Context, getVolumeJobOptio
 		return
 	}
 
-	for headerName, headerValue := range getVolumeJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVolumeJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVolumeJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVolumeJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30811,12 +31004,12 @@ func (vpc *VpcV1) UpdateVolumeJobWithContext(ctx context.Context, updateVolumeJo
 		return
 	}
 
-	for headerName, headerValue := range updateVolumeJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVolumeJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVolumeJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVolumeJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30891,12 +31084,12 @@ func (vpc *VpcV1) CancelVolumeJobWithContext(ctx context.Context, cancelVolumeJo
 		return
 	}
 
-	for headerName, headerValue := range cancelVolumeJobOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CancelVolumeJob")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CancelVolumeJob")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range cancelVolumeJobOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -30919,6 +31112,237 @@ func (vpc *VpcV1) CancelVolumeJobWithContext(ctx context.Context, cancelVolumeJo
 	}
 	if rawResponse != nil {
 		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalVolumeJob)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// ListVolumeSoftwareAttachments : List volume software attachments associated with a volume
+// This request lists software attachments associated with a volume.
+//
+// The volume software attachments will be sorted by their `created_at` property values, with newest volume software
+// attachments first. Software attachments with identical
+// `created_at` property values will in turn be sorted by ascending `name` property values.
+func (vpc *VpcV1) ListVolumeSoftwareAttachments(listVolumeSoftwareAttachmentsOptions *ListVolumeSoftwareAttachmentsOptions) (result *VolumeSoftwareAttachmentCollection, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.ListVolumeSoftwareAttachmentsWithContext(context.Background(), listVolumeSoftwareAttachmentsOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ListVolumeSoftwareAttachmentsWithContext is an alternate form of the ListVolumeSoftwareAttachments method which supports a Context parameter
+func (vpc *VpcV1) ListVolumeSoftwareAttachmentsWithContext(ctx context.Context, listVolumeSoftwareAttachmentsOptions *ListVolumeSoftwareAttachmentsOptions) (result *VolumeSoftwareAttachmentCollection, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(listVolumeSoftwareAttachmentsOptions, "listVolumeSoftwareAttachmentsOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(listVolumeSoftwareAttachmentsOptions, "listVolumeSoftwareAttachmentsOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"volume_id": *listVolumeSoftwareAttachmentsOptions.VolumeID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/volumes/{volume_id}/software_attachments`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVolumeSoftwareAttachments")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range listVolumeSoftwareAttachmentsOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "list_volume_software_attachments", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalVolumeSoftwareAttachmentCollection)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// GetVolumeSoftwareAttachment : Retrieve a volume software attachment
+// This request retrieves a single volume software attachment specified by identifier in the URL.
+func (vpc *VpcV1) GetVolumeSoftwareAttachment(getVolumeSoftwareAttachmentOptions *GetVolumeSoftwareAttachmentOptions) (result *VolumeSoftwareAttachment, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.GetVolumeSoftwareAttachmentWithContext(context.Background(), getVolumeSoftwareAttachmentOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// GetVolumeSoftwareAttachmentWithContext is an alternate form of the GetVolumeSoftwareAttachment method which supports a Context parameter
+func (vpc *VpcV1) GetVolumeSoftwareAttachmentWithContext(ctx context.Context, getVolumeSoftwareAttachmentOptions *GetVolumeSoftwareAttachmentOptions) (result *VolumeSoftwareAttachment, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(getVolumeSoftwareAttachmentOptions, "getVolumeSoftwareAttachmentOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(getVolumeSoftwareAttachmentOptions, "getVolumeSoftwareAttachmentOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"volume_id": *getVolumeSoftwareAttachmentOptions.VolumeID,
+		"id":        *getVolumeSoftwareAttachmentOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/volumes/{volume_id}/software_attachments/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVolumeSoftwareAttachment")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range getVolumeSoftwareAttachmentOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "get_volume_software_attachment", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalVolumeSoftwareAttachment)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// UpdateVolumeSoftwareAttachment : Update a volume software attachment
+// This request updates a volume software attachment with the information provided in a volume software attachment patch
+// object. The volume software attachment patch object is structured in the same way as a retrieved volume software
+// attachment and needs to contain only the information to be updated.
+func (vpc *VpcV1) UpdateVolumeSoftwareAttachment(updateVolumeSoftwareAttachmentOptions *UpdateVolumeSoftwareAttachmentOptions) (result *VolumeSoftwareAttachment, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.UpdateVolumeSoftwareAttachmentWithContext(context.Background(), updateVolumeSoftwareAttachmentOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// UpdateVolumeSoftwareAttachmentWithContext is an alternate form of the UpdateVolumeSoftwareAttachment method which supports a Context parameter
+func (vpc *VpcV1) UpdateVolumeSoftwareAttachmentWithContext(ctx context.Context, updateVolumeSoftwareAttachmentOptions *UpdateVolumeSoftwareAttachmentOptions) (result *VolumeSoftwareAttachment, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(updateVolumeSoftwareAttachmentOptions, "updateVolumeSoftwareAttachmentOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(updateVolumeSoftwareAttachmentOptions, "updateVolumeSoftwareAttachmentOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"volume_id": *updateVolumeSoftwareAttachmentOptions.VolumeID,
+		"id":        *updateVolumeSoftwareAttachmentOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.PATCH)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/volumes/{volume_id}/software_attachments/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVolumeSoftwareAttachment")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range updateVolumeSoftwareAttachmentOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/merge-patch+json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	_, err = builder.SetBodyContentJSON(updateVolumeSoftwareAttachmentOptions.VolumeSoftwareAttachmentPatch)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "update_volume_software_attachment", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalVolumeSoftwareAttachment)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
 			return
@@ -30956,19 +31380,18 @@ func (vpc *VpcV1) ListVpcsWithContext(ctx context.Context, listVpcsOptions *List
 		return
 	}
 
-	for headerName, headerValue := range listVpcsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVpcs")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVpcs")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVpcsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 	if listVpcsOptions.Start != nil {
 		builder.AddQuery("start", fmt.Sprint(*listVpcsOptions.Start))
 	}
@@ -31043,12 +31466,12 @@ func (vpc *VpcV1) CreateVPCWithContext(ctx context.Context, createVPCOptions *Cr
 		return
 	}
 
-	for headerName, headerValue := range createVPCOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPC")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPC")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPCOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -31056,7 +31479,6 @@ func (vpc *VpcV1) CreateVPCWithContext(ctx context.Context, createVPCOptions *Cr
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	body := make(map[string]interface{})
 	if createVPCOptions.AddressPrefixManagement != nil {
@@ -31149,12 +31571,12 @@ func (vpc *VpcV1) DeleteVPCWithContext(ctx context.Context, deleteVPCOptions *De
 		return
 	}
 
-	for headerName, headerValue := range deleteVPCOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPC")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPC")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPCOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	if deleteVPCOptions.IfMatch != nil {
@@ -31163,7 +31585,6 @@ func (vpc *VpcV1) DeleteVPCWithContext(ctx context.Context, deleteVPCOptions *De
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -31215,19 +31636,18 @@ func (vpc *VpcV1) GetVPCWithContext(ctx context.Context, getVPCOptions *GetVPCOp
 		return
 	}
 
-	for headerName, headerValue := range getVPCOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPC")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPC")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -31289,12 +31709,12 @@ func (vpc *VpcV1) UpdateVPCWithContext(ctx context.Context, updateVPCOptions *Up
 		return
 	}
 
-	for headerName, headerValue := range updateVPCOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPC")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPC")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPCOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -31305,7 +31725,6 @@ func (vpc *VpcV1) UpdateVPCWithContext(ctx context.Context, updateVPCOptions *Up
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	_, err = builder.SetBodyContentJSON(updateVPCOptions.VPCPatch)
 	if err != nil {
@@ -31373,19 +31792,18 @@ func (vpc *VpcV1) GetVPCDefaultNetworkACLWithContext(ctx context.Context, getVPC
 		return
 	}
 
-	for headerName, headerValue := range getVPCDefaultNetworkACLOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCDefaultNetworkACL")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCDefaultNetworkACL")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCDefaultNetworkACLOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -31448,12 +31866,12 @@ func (vpc *VpcV1) GetVPCDefaultRoutingTableWithContext(ctx context.Context, getV
 		return
 	}
 
-	for headerName, headerValue := range getVPCDefaultRoutingTableOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCDefaultRoutingTable")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCDefaultRoutingTable")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCDefaultRoutingTableOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -31521,19 +31939,18 @@ func (vpc *VpcV1) GetVPCDefaultSecurityGroupWithContext(ctx context.Context, get
 		return
 	}
 
-	for headerName, headerValue := range getVPCDefaultSecurityGroupOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCDefaultSecurityGroup")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCDefaultSecurityGroup")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCDefaultSecurityGroupOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
 
 	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
 	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
-	builder.AddQuery("maturity", fmt.Sprint("development"))
 
 	request, err := builder.Build()
 	if err != nil {
@@ -31594,12 +32011,12 @@ func (vpc *VpcV1) ListVPCAddressPrefixesWithContext(ctx context.Context, listVPC
 		return
 	}
 
-	for headerName, headerValue := range listVPCAddressPrefixesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCAddressPrefixes")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCAddressPrefixes")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPCAddressPrefixesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -31673,12 +32090,12 @@ func (vpc *VpcV1) CreateVPCAddressPrefixWithContext(ctx context.Context, createV
 		return
 	}
 
-	for headerName, headerValue := range createVPCAddressPrefixOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCAddressPrefix")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCAddressPrefix")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPCAddressPrefixOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -31767,12 +32184,12 @@ func (vpc *VpcV1) DeleteVPCAddressPrefixWithContext(ctx context.Context, deleteV
 		return
 	}
 
-	for headerName, headerValue := range deleteVPCAddressPrefixOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCAddressPrefix")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCAddressPrefix")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPCAddressPrefixOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -31830,12 +32247,12 @@ func (vpc *VpcV1) GetVPCAddressPrefixWithContext(ctx context.Context, getVPCAddr
 		return
 	}
 
-	for headerName, headerValue := range getVPCAddressPrefixOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCAddressPrefix")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCAddressPrefix")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCAddressPrefixOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -31904,12 +32321,12 @@ func (vpc *VpcV1) UpdateVPCAddressPrefixWithContext(ctx context.Context, updateV
 		return
 	}
 
-	for headerName, headerValue := range updateVPCAddressPrefixOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCAddressPrefix")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCAddressPrefix")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPCAddressPrefixOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -31995,12 +32412,12 @@ func (vpc *VpcV1) ListVPCDnsResolutionBindingsWithContext(ctx context.Context, l
 		return
 	}
 
-	for headerName, headerValue := range listVPCDnsResolutionBindingsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCDnsResolutionBindings")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCDnsResolutionBindings")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPCDnsResolutionBindingsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32111,12 +32528,12 @@ func (vpc *VpcV1) CreateVPCDnsResolutionBindingWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range createVPCDnsResolutionBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCDnsResolutionBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCDnsResolutionBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPCDnsResolutionBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32201,12 +32618,12 @@ func (vpc *VpcV1) DeleteVPCDnsResolutionBindingWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range deleteVPCDnsResolutionBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCDnsResolutionBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCDnsResolutionBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPCDnsResolutionBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32274,12 +32691,12 @@ func (vpc *VpcV1) GetVPCDnsResolutionBindingWithContext(ctx context.Context, get
 		return
 	}
 
-	for headerName, headerValue := range getVPCDnsResolutionBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCDnsResolutionBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCDnsResolutionBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCDnsResolutionBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32349,12 +32766,12 @@ func (vpc *VpcV1) UpdateVPCDnsResolutionBindingWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range updateVPCDnsResolutionBindingOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCDnsResolutionBinding")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCDnsResolutionBinding")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPCDnsResolutionBindingOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32433,12 +32850,12 @@ func (vpc *VpcV1) ListVPCRoutesWithContext(ctx context.Context, listVPCRoutesOpt
 		return
 	}
 
-	for headerName, headerValue := range listVPCRoutesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCRoutes")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCRoutes")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPCRoutesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32519,12 +32936,12 @@ func (vpc *VpcV1) CreateVPCRouteWithContext(ctx context.Context, createVPCRouteO
 		return
 	}
 
-	for headerName, headerValue := range createVPCRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPCRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32624,12 +33041,12 @@ func (vpc *VpcV1) DeleteVPCRouteWithContext(ctx context.Context, deleteVPCRouteO
 		return
 	}
 
-	for headerName, headerValue := range deleteVPCRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPCRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -32690,12 +33107,12 @@ func (vpc *VpcV1) GetVPCRouteWithContext(ctx context.Context, getVPCRouteOptions
 		return
 	}
 
-	for headerName, headerValue := range getVPCRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32767,12 +33184,12 @@ func (vpc *VpcV1) UpdateVPCRouteWithContext(ctx context.Context, updateVPCRouteO
 		return
 	}
 
-	for headerName, headerValue := range updateVPCRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPCRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32849,12 +33266,12 @@ func (vpc *VpcV1) ListVPCRoutingTablesWithContext(ctx context.Context, listVPCRo
 		return
 	}
 
-	for headerName, headerValue := range listVPCRoutingTablesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCRoutingTables")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCRoutingTables")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPCRoutingTablesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -32934,12 +33351,12 @@ func (vpc *VpcV1) CreateVPCRoutingTableWithContext(ctx context.Context, createVP
 		return
 	}
 
-	for headerName, headerValue := range createVPCRoutingTableOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCRoutingTable")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCRoutingTable")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPCRoutingTableOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33040,12 +33457,12 @@ func (vpc *VpcV1) DeleteVPCRoutingTableWithContext(ctx context.Context, deleteVP
 		return
 	}
 
-	for headerName, headerValue := range deleteVPCRoutingTableOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCRoutingTable")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCRoutingTable")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPCRoutingTableOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	if deleteVPCRoutingTableOptions.IfMatch != nil {
@@ -33106,12 +33523,12 @@ func (vpc *VpcV1) GetVPCRoutingTableWithContext(ctx context.Context, getVPCRouti
 		return
 	}
 
-	for headerName, headerValue := range getVPCRoutingTableOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCRoutingTable")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCRoutingTable")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCRoutingTableOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33180,12 +33597,12 @@ func (vpc *VpcV1) UpdateVPCRoutingTableWithContext(ctx context.Context, updateVP
 		return
 	}
 
-	for headerName, headerValue := range updateVPCRoutingTableOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCRoutingTable")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCRoutingTable")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPCRoutingTableOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33267,12 +33684,12 @@ func (vpc *VpcV1) ListVPCRoutingTableRoutesWithContext(ctx context.Context, list
 		return
 	}
 
-	for headerName, headerValue := range listVPCRoutingTableRoutesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCRoutingTableRoutes")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPCRoutingTableRoutes")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPCRoutingTableRoutesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33347,12 +33764,12 @@ func (vpc *VpcV1) CreateVPCRoutingTableRouteWithContext(ctx context.Context, cre
 		return
 	}
 
-	for headerName, headerValue := range createVPCRoutingTableRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCRoutingTableRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPCRoutingTableRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPCRoutingTableRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33451,12 +33868,12 @@ func (vpc *VpcV1) DeleteVPCRoutingTableRouteWithContext(ctx context.Context, del
 		return
 	}
 
-	for headerName, headerValue := range deleteVPCRoutingTableRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCRoutingTableRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPCRoutingTableRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPCRoutingTableRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -33515,12 +33932,12 @@ func (vpc *VpcV1) GetVPCRoutingTableRouteWithContext(ctx context.Context, getVPC
 		return
 	}
 
-	for headerName, headerValue := range getVPCRoutingTableRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCRoutingTableRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPCRoutingTableRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPCRoutingTableRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33591,12 +34008,12 @@ func (vpc *VpcV1) UpdateVPCRoutingTableRouteWithContext(ctx context.Context, upd
 		return
 	}
 
-	for headerName, headerValue := range updateVPCRoutingTableRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCRoutingTableRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPCRoutingTableRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPCRoutingTableRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33661,12 +34078,12 @@ func (vpc *VpcV1) ListIkePoliciesWithContext(ctx context.Context, listIkePolicie
 		return
 	}
 
-	for headerName, headerValue := range listIkePoliciesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListIkePolicies")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListIkePolicies")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listIkePoliciesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33735,12 +34152,12 @@ func (vpc *VpcV1) CreateIkePolicyWithContext(ctx context.Context, createIkePolic
 		return
 	}
 
-	for headerName, headerValue := range createIkePolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateIkePolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateIkePolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createIkePolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33846,12 +34263,12 @@ func (vpc *VpcV1) DeleteIkePolicyWithContext(ctx context.Context, deleteIkePolic
 		return
 	}
 
-	for headerName, headerValue := range deleteIkePolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteIkePolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteIkePolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteIkePolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -33908,12 +34325,12 @@ func (vpc *VpcV1) GetIkePolicyWithContext(ctx context.Context, getIkePolicyOptio
 		return
 	}
 
-	for headerName, headerValue := range getIkePolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetIkePolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetIkePolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getIkePolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -33980,12 +34397,12 @@ func (vpc *VpcV1) UpdateIkePolicyWithContext(ctx context.Context, updateIkePolic
 		return
 	}
 
-	for headerName, headerValue := range updateIkePolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateIkePolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateIkePolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateIkePolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34059,12 +34476,12 @@ func (vpc *VpcV1) ListIkePolicyConnectionsWithContext(ctx context.Context, listI
 		return
 	}
 
-	for headerName, headerValue := range listIkePolicyConnectionsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListIkePolicyConnections")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListIkePolicyConnections")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listIkePolicyConnectionsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34128,12 +34545,12 @@ func (vpc *VpcV1) ListIpsecPoliciesWithContext(ctx context.Context, listIpsecPol
 		return
 	}
 
-	for headerName, headerValue := range listIpsecPoliciesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListIpsecPolicies")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListIpsecPolicies")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listIpsecPoliciesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34202,12 +34619,12 @@ func (vpc *VpcV1) CreateIpsecPolicyWithContext(ctx context.Context, createIpsecP
 		return
 	}
 
-	for headerName, headerValue := range createIpsecPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateIpsecPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateIpsecPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createIpsecPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34310,12 +34727,12 @@ func (vpc *VpcV1) DeleteIpsecPolicyWithContext(ctx context.Context, deleteIpsecP
 		return
 	}
 
-	for headerName, headerValue := range deleteIpsecPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteIpsecPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteIpsecPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteIpsecPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -34372,12 +34789,12 @@ func (vpc *VpcV1) GetIpsecPolicyWithContext(ctx context.Context, getIpsecPolicyO
 		return
 	}
 
-	for headerName, headerValue := range getIpsecPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetIpsecPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetIpsecPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getIpsecPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34444,12 +34861,12 @@ func (vpc *VpcV1) UpdateIpsecPolicyWithContext(ctx context.Context, updateIpsecP
 		return
 	}
 
-	for headerName, headerValue := range updateIpsecPolicyOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateIpsecPolicy")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateIpsecPolicy")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateIpsecPolicyOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34523,12 +34940,12 @@ func (vpc *VpcV1) ListIpsecPolicyConnectionsWithContext(ctx context.Context, lis
 		return
 	}
 
-	for headerName, headerValue := range listIpsecPolicyConnectionsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListIpsecPolicyConnections")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListIpsecPolicyConnections")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listIpsecPolicyConnectionsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34592,12 +35009,12 @@ func (vpc *VpcV1) ListVPNGatewaysWithContext(ctx context.Context, listVPNGateway
 		return
 	}
 
-	for headerName, headerValue := range listVPNGatewaysOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGateways")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGateways")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNGatewaysOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34675,12 +35092,12 @@ func (vpc *VpcV1) CreateVPNGatewayWithContext(ctx context.Context, createVPNGate
 		return
 	}
 
-	for headerName, headerValue := range createVPNGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPNGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPNGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPNGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34756,12 +35173,12 @@ func (vpc *VpcV1) DeleteVPNGatewayWithContext(ctx context.Context, deleteVPNGate
 		return
 	}
 
-	for headerName, headerValue := range deleteVPNGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPNGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -34818,12 +35235,12 @@ func (vpc *VpcV1) GetVPNGatewayWithContext(ctx context.Context, getVPNGatewayOpt
 		return
 	}
 
-	for headerName, headerValue := range getVPNGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPNGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34890,12 +35307,12 @@ func (vpc *VpcV1) UpdateVPNGatewayWithContext(ctx context.Context, updateVPNGate
 		return
 	}
 
-	for headerName, headerValue := range updateVPNGatewayOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPNGateway")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPNGateway")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPNGatewayOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -34971,12 +35388,12 @@ func (vpc *VpcV1) ListVPNGatewayAdvertisedCIDRsWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range listVPNGatewayAdvertisedCIDRsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayAdvertisedCIDRs")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayAdvertisedCIDRs")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNGatewayAdvertisedCIDRsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -35046,12 +35463,12 @@ func (vpc *VpcV1) RemoveVPNGatewayAdvertisedCIDRWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range removeVPNGatewayAdvertisedCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveVPNGatewayAdvertisedCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveVPNGatewayAdvertisedCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range removeVPNGatewayAdvertisedCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -35111,12 +35528,12 @@ func (vpc *VpcV1) CheckVPNGatewayAdvertisedCIDRWithContext(ctx context.Context, 
 		return
 	}
 
-	for headerName, headerValue := range checkVPNGatewayAdvertisedCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CheckVPNGatewayAdvertisedCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CheckVPNGatewayAdvertisedCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range checkVPNGatewayAdvertisedCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -35177,12 +35594,12 @@ func (vpc *VpcV1) AddVPNGatewayAdvertisedCIDRWithContext(ctx context.Context, ad
 		return
 	}
 
-	for headerName, headerValue := range addVPNGatewayAdvertisedCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddVPNGatewayAdvertisedCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddVPNGatewayAdvertisedCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range addVPNGatewayAdvertisedCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -35239,12 +35656,12 @@ func (vpc *VpcV1) ListVPNGatewayConnectionsWithContext(ctx context.Context, list
 		return
 	}
 
-	for headerName, headerValue := range listVPNGatewayConnectionsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayConnections")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayConnections")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNGatewayConnectionsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -35320,12 +35737,12 @@ func (vpc *VpcV1) CreateVPNGatewayConnectionWithContext(ctx context.Context, cre
 		return
 	}
 
-	for headerName, headerValue := range createVPNGatewayConnectionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPNGatewayConnection")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPNGatewayConnection")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPNGatewayConnectionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -35401,12 +35818,12 @@ func (vpc *VpcV1) DeleteVPNGatewayConnectionWithContext(ctx context.Context, del
 		return
 	}
 
-	for headerName, headerValue := range deleteVPNGatewayConnectionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNGatewayConnection")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNGatewayConnection")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPNGatewayConnectionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	if deleteVPNGatewayConnectionOptions.IfMatch != nil {
@@ -35467,12 +35884,12 @@ func (vpc *VpcV1) GetVPNGatewayConnectionWithContext(ctx context.Context, getVPN
 		return
 	}
 
-	for headerName, headerValue := range getVPNGatewayConnectionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNGatewayConnection")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNGatewayConnection")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPNGatewayConnectionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -35540,12 +35957,12 @@ func (vpc *VpcV1) UpdateVPNGatewayConnectionWithContext(ctx context.Context, upd
 		return
 	}
 
-	for headerName, headerValue := range updateVPNGatewayConnectionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPNGatewayConnection")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPNGatewayConnection")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPNGatewayConnectionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -35625,12 +36042,12 @@ func (vpc *VpcV1) ListVPNGatewayConnectionsLocalCIDRsWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range listVPNGatewayConnectionsLocalCIDRsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayConnectionsLocalCIDRs")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayConnectionsLocalCIDRs")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNGatewayConnectionsLocalCIDRsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -35701,12 +36118,12 @@ func (vpc *VpcV1) RemoveVPNGatewayConnectionsLocalCIDRWithContext(ctx context.Co
 		return
 	}
 
-	for headerName, headerValue := range removeVPNGatewayConnectionsLocalCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveVPNGatewayConnectionsLocalCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveVPNGatewayConnectionsLocalCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range removeVPNGatewayConnectionsLocalCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -35767,12 +36184,12 @@ func (vpc *VpcV1) CheckVPNGatewayConnectionsLocalCIDRWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range checkVPNGatewayConnectionsLocalCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CheckVPNGatewayConnectionsLocalCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CheckVPNGatewayConnectionsLocalCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range checkVPNGatewayConnectionsLocalCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -35834,12 +36251,12 @@ func (vpc *VpcV1) AddVPNGatewayConnectionsLocalCIDRWithContext(ctx context.Conte
 		return
 	}
 
-	for headerName, headerValue := range addVPNGatewayConnectionsLocalCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddVPNGatewayConnectionsLocalCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddVPNGatewayConnectionsLocalCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range addVPNGatewayConnectionsLocalCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -35899,12 +36316,12 @@ func (vpc *VpcV1) ListVPNGatewayConnectionsPeerCIDRsWithContext(ctx context.Cont
 		return
 	}
 
-	for headerName, headerValue := range listVPNGatewayConnectionsPeerCIDRsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayConnectionsPeerCIDRs")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayConnectionsPeerCIDRs")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNGatewayConnectionsPeerCIDRsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -35975,12 +36392,12 @@ func (vpc *VpcV1) RemoveVPNGatewayConnectionsPeerCIDRWithContext(ctx context.Con
 		return
 	}
 
-	for headerName, headerValue := range removeVPNGatewayConnectionsPeerCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveVPNGatewayConnectionsPeerCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "RemoveVPNGatewayConnectionsPeerCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range removeVPNGatewayConnectionsPeerCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -36041,12 +36458,12 @@ func (vpc *VpcV1) CheckVPNGatewayConnectionsPeerCIDRWithContext(ctx context.Cont
 		return
 	}
 
-	for headerName, headerValue := range checkVPNGatewayConnectionsPeerCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CheckVPNGatewayConnectionsPeerCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CheckVPNGatewayConnectionsPeerCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range checkVPNGatewayConnectionsPeerCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -36108,12 +36525,12 @@ func (vpc *VpcV1) AddVPNGatewayConnectionsPeerCIDRWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range addVPNGatewayConnectionsPeerCIDROptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddVPNGatewayConnectionsPeerCIDR")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "AddVPNGatewayConnectionsPeerCIDR")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range addVPNGatewayConnectionsPeerCIDROptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -36131,6 +36548,238 @@ func (vpc *VpcV1) AddVPNGatewayConnectionsPeerCIDRWithContext(ctx context.Contex
 		core.EnrichHTTPProblem(err, "add_vpn_gateway_connections_peer_cidr", getServiceComponentInfo())
 		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
 		return
+	}
+
+	return
+}
+
+// ListVPNGatewayMembers : List members of a VPN gateway
+// This request lists members of a VPN gateway.
+func (vpc *VpcV1) ListVPNGatewayMembers(listVPNGatewayMembersOptions *ListVPNGatewayMembersOptions) (result *VPNGatewayMemberCollection, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.ListVPNGatewayMembersWithContext(context.Background(), listVPNGatewayMembersOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ListVPNGatewayMembersWithContext is an alternate form of the ListVPNGatewayMembers method which supports a Context parameter
+func (vpc *VpcV1) ListVPNGatewayMembersWithContext(ctx context.Context, listVPNGatewayMembersOptions *ListVPNGatewayMembersOptions) (result *VPNGatewayMemberCollection, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(listVPNGatewayMembersOptions, "listVPNGatewayMembersOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(listVPNGatewayMembersOptions, "listVPNGatewayMembersOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"vpn_gateway_id": *listVPNGatewayMembersOptions.VPNGatewayID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/vpn_gateways/{vpn_gateway_id}/members`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayMembers")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range listVPNGatewayMembersOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "list_vpn_gateway_members", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalVPNGatewayMemberCollection)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// GetVPNGatewayMember : Retrieve a VPN gateway member
+// This request retrieves a single VPN gateway member specified by the identifier in the URL.
+func (vpc *VpcV1) GetVPNGatewayMember(getVPNGatewayMemberOptions *GetVPNGatewayMemberOptions) (result *VPNGatewayMember, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.GetVPNGatewayMemberWithContext(context.Background(), getVPNGatewayMemberOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// GetVPNGatewayMemberWithContext is an alternate form of the GetVPNGatewayMember method which supports a Context parameter
+func (vpc *VpcV1) GetVPNGatewayMemberWithContext(ctx context.Context, getVPNGatewayMemberOptions *GetVPNGatewayMemberOptions) (result *VPNGatewayMember, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(getVPNGatewayMemberOptions, "getVPNGatewayMemberOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(getVPNGatewayMemberOptions, "getVPNGatewayMemberOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"vpn_gateway_id": *getVPNGatewayMemberOptions.VPNGatewayID,
+		"id":             *getVPNGatewayMemberOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.GET)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/vpn_gateways/{vpn_gateway_id}/members/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNGatewayMember")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range getVPNGatewayMemberOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "get_vpn_gateway_member", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalVPNGatewayMember)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
+	}
+
+	return
+}
+
+// ReplaceVPNGatewayMember : Replace a VPN gateway member
+// This request sets the subnet for a VPN gateway member by moving it to a new subnet.
+//
+// The existing reserved IP for `private_ip` will be unbound and a new reserved IP will be allocated from the provided
+// subnet.
+func (vpc *VpcV1) ReplaceVPNGatewayMember(replaceVPNGatewayMemberOptions *ReplaceVPNGatewayMemberOptions) (result *VPNGatewayMember, response *core.DetailedResponse, err error) {
+	result, response, err = vpc.ReplaceVPNGatewayMemberWithContext(context.Background(), replaceVPNGatewayMemberOptions)
+	err = core.RepurposeSDKProblem(err, "")
+	return
+}
+
+// ReplaceVPNGatewayMemberWithContext is an alternate form of the ReplaceVPNGatewayMember method which supports a Context parameter
+func (vpc *VpcV1) ReplaceVPNGatewayMemberWithContext(ctx context.Context, replaceVPNGatewayMemberOptions *ReplaceVPNGatewayMemberOptions) (result *VPNGatewayMember, response *core.DetailedResponse, err error) {
+	err = core.ValidateNotNil(replaceVPNGatewayMemberOptions, "replaceVPNGatewayMemberOptions cannot be nil")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "unexpected-nil-param", common.GetComponentInfo())
+		return
+	}
+	err = core.ValidateStruct(replaceVPNGatewayMemberOptions, "replaceVPNGatewayMemberOptions")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "struct-validation-error", common.GetComponentInfo())
+		return
+	}
+
+	pathParamsMap := map[string]string{
+		"vpn_gateway_id": *replaceVPNGatewayMemberOptions.VPNGatewayID,
+		"id":             *replaceVPNGatewayMemberOptions.ID,
+	}
+
+	builder := core.NewRequestBuilder(core.PUT)
+	builder = builder.WithContext(ctx)
+	builder.EnableGzipCompression = vpc.GetEnableGzipCompression()
+	_, err = builder.ResolveRequestURL(vpc.Service.Options.URL, `/vpn_gateways/{vpn_gateway_id}/members/{id}`, pathParamsMap)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "url-resolve-error", common.GetComponentInfo())
+		return
+	}
+
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ReplaceVPNGatewayMember")
+	for headerName, headerValue := range sdkHeaders {
+		builder.AddHeader(headerName, headerValue)
+	}
+
+	for headerName, headerValue := range replaceVPNGatewayMemberOptions.Headers {
+		builder.AddHeader(headerName, headerValue)
+	}
+	builder.AddHeader("Accept", "application/json")
+	builder.AddHeader("Content-Type", "application/json")
+
+	builder.AddQuery("version", fmt.Sprint(*vpc.Version))
+	builder.AddQuery("generation", fmt.Sprint(*vpc.Generation))
+
+	body := make(map[string]interface{})
+	if replaceVPNGatewayMemberOptions.PrivateIP != nil {
+		body["private_ip"] = replaceVPNGatewayMemberOptions.PrivateIP
+	}
+	_, err = builder.SetBodyContentJSON(body)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "set-json-body-error", common.GetComponentInfo())
+		return
+	}
+
+	request, err := builder.Build()
+	if err != nil {
+		err = core.SDKErrorf(err, "", "build-error", common.GetComponentInfo())
+		return
+	}
+
+	var rawResponse map[string]json.RawMessage
+	response, err = vpc.Service.Request(request, &rawResponse)
+	if err != nil {
+		core.EnrichHTTPProblem(err, "replace_vpn_gateway_member", getServiceComponentInfo())
+		err = core.SDKErrorf(err, "", "http-request-err", common.GetComponentInfo())
+		return
+	}
+	if rawResponse != nil {
+		err = core.UnmarshalModel(rawResponse, "", &result, UnmarshalVPNGatewayMember)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-resp-error", common.GetComponentInfo())
+			return
+		}
+		response.Result = result
 	}
 
 	return
@@ -36173,12 +36822,12 @@ func (vpc *VpcV1) ListVPNGatewayServiceConnectionsWithContext(ctx context.Contex
 		return
 	}
 
-	for headerName, headerValue := range listVPNGatewayServiceConnectionsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayServiceConnections")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNGatewayServiceConnections")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNGatewayServiceConnectionsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -36252,12 +36901,12 @@ func (vpc *VpcV1) GetVPNGatewayServiceConnectionWithContext(ctx context.Context,
 		return
 	}
 
-	for headerName, headerValue := range getVPNGatewayServiceConnectionOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNGatewayServiceConnection")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNGatewayServiceConnection")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPNGatewayServiceConnectionOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -36315,12 +36964,12 @@ func (vpc *VpcV1) ListVPNServersWithContext(ctx context.Context, listVPNServersO
 		return
 	}
 
-	for headerName, headerValue := range listVPNServersOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNServers")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNServers")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNServersOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -36398,12 +37047,12 @@ func (vpc *VpcV1) CreateVPNServerWithContext(ctx context.Context, createVPNServe
 		return
 	}
 
-	for headerName, headerValue := range createVPNServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPNServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPNServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPNServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -36514,12 +37163,12 @@ func (vpc *VpcV1) DeleteVPNServerWithContext(ctx context.Context, deleteVPNServe
 		return
 	}
 
-	for headerName, headerValue := range deleteVPNServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPNServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	if deleteVPNServerOptions.IfMatch != nil {
@@ -36579,12 +37228,12 @@ func (vpc *VpcV1) GetVPNServerWithContext(ctx context.Context, getVPNServerOptio
 		return
 	}
 
-	for headerName, headerValue := range getVPNServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPNServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -36652,12 +37301,12 @@ func (vpc *VpcV1) UpdateVPNServerWithContext(ctx context.Context, updateVPNServe
 		return
 	}
 
-	for headerName, headerValue := range updateVPNServerOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPNServer")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPNServer")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPNServerOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -36735,12 +37384,12 @@ func (vpc *VpcV1) GetVPNServerClientConfigurationWithContext(ctx context.Context
 		return
 	}
 
-	for headerName, headerValue := range getVPNServerClientConfigurationOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNServerClientConfiguration")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNServerClientConfiguration")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPNServerClientConfigurationOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "text/plain")
@@ -36799,12 +37448,12 @@ func (vpc *VpcV1) ListVPNServerClientsWithContext(ctx context.Context, listVPNSe
 		return
 	}
 
-	for headerName, headerValue := range listVPNServerClientsOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNServerClients")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNServerClients")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNServerClientsOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -36883,12 +37532,12 @@ func (vpc *VpcV1) DeleteVPNServerClientWithContext(ctx context.Context, deleteVP
 		return
 	}
 
-	for headerName, headerValue := range deleteVPNServerClientOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNServerClient")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNServerClient")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPNServerClientOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -36946,12 +37595,12 @@ func (vpc *VpcV1) GetVPNServerClientWithContext(ctx context.Context, getVPNServe
 		return
 	}
 
-	for headerName, headerValue := range getVPNServerClientOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNServerClient")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNServerClient")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPNServerClientOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -37021,12 +37670,12 @@ func (vpc *VpcV1) DisconnectVPNClientWithContext(ctx context.Context, disconnect
 		return
 	}
 
-	for headerName, headerValue := range disconnectVPNClientOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DisconnectVPNClient")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DisconnectVPNClient")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range disconnectVPNClientOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -37085,12 +37734,12 @@ func (vpc *VpcV1) ListVPNServerRoutesWithContext(ctx context.Context, listVPNSer
 		return
 	}
 
-	for headerName, headerValue := range listVPNServerRoutesOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNServerRoutes")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "ListVPNServerRoutes")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range listVPNServerRoutesOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -37168,12 +37817,12 @@ func (vpc *VpcV1) CreateVPNServerRouteWithContext(ctx context.Context, createVPN
 		return
 	}
 
-	for headerName, headerValue := range createVPNServerRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPNServerRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "CreateVPNServerRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range createVPNServerRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -37258,12 +37907,12 @@ func (vpc *VpcV1) DeleteVPNServerRouteWithContext(ctx context.Context, deleteVPN
 		return
 	}
 
-	for headerName, headerValue := range deleteVPNServerRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNServerRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "DeleteVPNServerRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range deleteVPNServerRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 
@@ -37321,12 +37970,12 @@ func (vpc *VpcV1) GetVPNServerRouteWithContext(ctx context.Context, getVPNServer
 		return
 	}
 
-	for headerName, headerValue := range getVPNServerRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNServerRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "GetVPNServerRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range getVPNServerRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -37395,12 +38044,12 @@ func (vpc *VpcV1) UpdateVPNServerRouteWithContext(ctx context.Context, updateVPN
 		return
 	}
 
-	for headerName, headerValue := range updateVPNServerRouteOptions.Headers {
+	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPNServerRoute")
+	for headerName, headerValue := range sdkHeaders {
 		builder.AddHeader(headerName, headerValue)
 	}
 
-	sdkHeaders := common.GetSdkHeaders("vpc", "V1", "UpdateVPNServerRoute")
-	for headerName, headerValue := range sdkHeaders {
+	for headerName, headerValue := range updateVPNServerRouteOptions.Headers {
 		builder.AddHeader(headerName, headerValue)
 	}
 	builder.AddHeader("Accept", "application/json")
@@ -37440,7 +38089,7 @@ func (vpc *VpcV1) UpdateVPNServerRouteWithContext(ctx context.Context, updateVPN
 	return
 }
 func getServiceComponentInfo() *core.ProblemComponent {
-	return core.NewProblemComponent(DefaultServiceName, "2026-04-07")
+	return core.NewProblemComponent(DefaultServiceName, "2026-09-01")
 }
 
 // AccountIdentity : Identifies an account by a unique property.
@@ -41006,14 +41655,13 @@ func UnmarshalBareMetalServerInitializationDefaultTrustedProfilePrototype(m map[
 }
 
 // BareMetalServerInitializationPrototype : BareMetalServerInitializationPrototype struct
+// Models which "extend" this model:
+// - BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage
 type BareMetalServerInitializationPrototype struct {
 	// The default trusted profile to be used when initializing the bare metal server.
 	//
 	// If unspecified, no default trusted profile will be made available.
 	DefaultTrustedProfile *BareMetalServerInitializationDefaultTrustedProfilePrototype `json:"default_trusted_profile,omitempty"`
-
-	// The image to be used when provisioning the bare metal server.
-	Image ImageIdentityIntf `json:"image" validate:"required"`
 
 	// The public SSH keys to install on the bare metal server. Keys will be made available to the bare metal server as
 	// cloud-init vendor data. For cloud-init enabled images, these keys will also be added as SSH authorized keys for the
@@ -41027,19 +41675,17 @@ type BareMetalServerInitializationPrototype struct {
 	// The [user data](https://cloud.ibm.com/docs/vpc?topic=vpc-user-data) to make available when setting up the bare metal
 	// server.
 	UserData *string `json:"user_data,omitempty"`
+
+	// The image to be used when provisioning the bare metal server.
+	Image ImageIdentityIntf `json:"image,omitempty"`
 }
 
-// NewBareMetalServerInitializationPrototype : Instantiate BareMetalServerInitializationPrototype (Generic Model Constructor)
-func (*VpcV1) NewBareMetalServerInitializationPrototype(image ImageIdentityIntf, keys []KeyIdentityIntf) (_model *BareMetalServerInitializationPrototype, err error) {
-	_model = &BareMetalServerInitializationPrototype{
-		Image: image,
-		Keys:  keys,
-	}
-	err = core.ValidateStruct(_model, "required parameters")
-	if err != nil {
-		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
-	}
-	return
+func (*BareMetalServerInitializationPrototype) isaBareMetalServerInitializationPrototype() bool {
+	return true
+}
+
+type BareMetalServerInitializationPrototypeIntf interface {
+	isaBareMetalServerInitializationPrototype() bool
 }
 
 // UnmarshalBareMetalServerInitializationPrototype unmarshals an instance of BareMetalServerInitializationPrototype from the specified map of raw messages.
@@ -41050,9 +41696,65 @@ func UnmarshalBareMetalServerInitializationPrototype(m map[string]json.RawMessag
 		err = core.SDKErrorf(err, "", "default_trusted_profile-error", common.GetComponentInfo())
 		return
 	}
+	err = core.UnmarshalModel(m, "keys", &obj.Keys, UnmarshalKeyIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "keys-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "user_data", &obj.UserData)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "user_data-error", common.GetComponentInfo())
+		return
+	}
 	err = core.UnmarshalModel(m, "image", &obj.Image, UnmarshalImageIdentity)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "image-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// BareMetalServerInitializationReplacePrototype : BareMetalServerInitializationReplacePrototype struct
+// Models which "extend" this model:
+// - BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage
+type BareMetalServerInitializationReplacePrototype struct {
+	// The default trusted profile to be used when initializing the bare metal server.
+	//
+	// If unspecified, no default trusted profile will be made available.
+	DefaultTrustedProfile *BareMetalServerInitializationDefaultTrustedProfilePrototype `json:"default_trusted_profile,omitempty"`
+
+	// The public SSH keys to install on the bare metal server. Keys will be made available to the bare metal server as
+	// cloud-init vendor data. For cloud-init enabled images, these keys will also be added as SSH authorized keys for the
+	// [default user](https://cloud.ibm.com/docs/vpc?topic=vpc-vsi_is_connecting_linux#determining-default-user-account).
+	//
+	// For Windows images, at least one SSH key of type `rsa` must be specified. One of the provided keys is selected to
+	// encrypt the administrator password. SSH keys are optional for other images; however, if no keys are specified, the
+	// bare metal server will be inaccessible unless the selected image provides an alternative access mechanism.
+	Keys []KeyIdentityIntf `json:"keys" validate:"required"`
+
+	// The [user data](https://cloud.ibm.com/docs/vpc?topic=vpc-user-data) to make available when setting up the bare metal
+	// server.
+	UserData *string `json:"user_data,omitempty"`
+
+	// The image to be used when provisioning the bare metal server.
+	Image ImageIdentityIntf `json:"image,omitempty"`
+}
+
+func (*BareMetalServerInitializationReplacePrototype) isaBareMetalServerInitializationReplacePrototype() bool {
+	return true
+}
+
+type BareMetalServerInitializationReplacePrototypeIntf interface {
+	isaBareMetalServerInitializationReplacePrototype() bool
+}
+
+// UnmarshalBareMetalServerInitializationReplacePrototype unmarshals an instance of BareMetalServerInitializationReplacePrototype from the specified map of raw messages.
+func UnmarshalBareMetalServerInitializationReplacePrototype(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(BareMetalServerInitializationReplacePrototype)
+	err = core.UnmarshalModel(m, "default_trusted_profile", &obj.DefaultTrustedProfile, UnmarshalBareMetalServerInitializationDefaultTrustedProfilePrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "default_trusted_profile-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "keys", &obj.Keys, UnmarshalKeyIdentity)
@@ -41063,6 +41765,11 @@ func UnmarshalBareMetalServerInitializationPrototype(m map[string]json.RawMessag
 	err = core.UnmarshalPrimitive(m, "user_data", &obj.UserData)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "user_data-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "image", &obj.Image, UnmarshalImageIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "image-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -50263,8 +50970,19 @@ type CreateLoadBalancerPoolOptions struct {
 	// The load balancer identifier.
 	LoadBalancerID *string `json:"load_balancer_id" validate:"required,ne="`
 
-	// The load balancing algorithm. The `least_connections` algorithm is only supported for load balancers that have
-	// `availability` with value `subnet` in the profile.
+	// The load balancing algorithm.
+	//
+	// - `least_connections`: Routes traffic to the pool member with the least active
+	//   connections. Supported by `application` and `network` family load balancers that
+	//   have `availability` with value `subnet` in the profile.
+	// - `round_robin`: Distributes traffic sequentially across pool members. Supported by
+	//   `application` and `network` family load balancers.
+	// - `weighted_round_robin`: Distributes traffic across pool members proportionally to
+	//   configured member weights. Supported by `application` and `network`
+	//   family load balancers.
+	// - `weighted_forwarding`: Forwards the layer 4 packets across backend pools
+	//   proportionally to configured member weights. Supported by `network` family
+	//   load balancers with an `asymmetric_routing_supported` value of `true`.
 	Algorithm *string `json:"algorithm" validate:"required"`
 
 	// The health monitor of this pool.
@@ -50337,11 +51055,23 @@ type CreateLoadBalancerPoolOptions struct {
 }
 
 // Constants associated with the CreateLoadBalancerPoolOptions.Algorithm property.
-// The load balancing algorithm. The `least_connections` algorithm is only supported for load balancers that have
-// `availability` with value `subnet` in the profile.
+// The load balancing algorithm.
+//
+//   - `least_connections`: Routes traffic to the pool member with the least active
+//     connections. Supported by `application` and `network` family load balancers that
+//     have `availability` with value `subnet` in the profile.
+//   - `round_robin`: Distributes traffic sequentially across pool members. Supported by
+//     `application` and `network` family load balancers.
+//   - `weighted_round_robin`: Distributes traffic across pool members proportionally to
+//     configured member weights. Supported by `application` and `network`
+//     family load balancers.
+//   - `weighted_forwarding`: Forwards the layer 4 packets across backend pools
+//     proportionally to configured member weights. Supported by `network` family
+//     load balancers with an `asymmetric_routing_supported` value of `true`.
 const (
 	CreateLoadBalancerPoolOptionsAlgorithmLeastConnectionsConst   = "least_connections"
 	CreateLoadBalancerPoolOptionsAlgorithmRoundRobinConst         = "round_robin"
+	CreateLoadBalancerPoolOptionsAlgorithmWeightedForwardingConst = "weighted_forwarding"
 	CreateLoadBalancerPoolOptionsAlgorithmWeightedRoundRobinConst = "weighted_round_robin"
 )
 
@@ -59650,7 +60380,7 @@ func (floatingIPPatch *FloatingIPPatch) AsPatch() (_patch map[string]interface{}
 	return
 }
 
-// FloatingIPProfile : FloatingIPProfile struct
+// FloatingIPProfile : A profile specifying the characteristics of a floating IP.
 type FloatingIPProfile struct {
 	// The product family this floating IP profile belongs to.
 	// - `provider`: The floating IP with this profile is owned by the provider.
@@ -59661,7 +60391,7 @@ type FloatingIPProfile struct {
 	Family *string `json:"family" validate:"required"`
 
 	// The URL for this floating IP profile.
-	Href *string `json:"href" validate:"required"`
+	Href *string `json:"href,omitempty"`
 
 	// The IP version for floating IPs with this profile:
 	// - `ipv4`: An IPv4 floating IP.
@@ -59806,7 +60536,7 @@ func (resp *FloatingIPProfileCollection) GetNextStart() (*string, error) {
 // FloatingIPProfileReference : FloatingIPProfileReference struct
 type FloatingIPProfileReference struct {
 	// The URL for this floating IP profile.
-	Href *string `json:"href" validate:"required"`
+	Href *string `json:"href,omitempty"`
 
 	// The globally unique name for this floating IP profile.
 	Name *string `json:"name" validate:"required"`
@@ -60042,14 +60772,23 @@ type FloatingIPTargetPatch struct {
 	// If this bare metal server has network attachments, this network interface is a
 	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
 	// corresponding network attachment and its attached virtual network interface, and the identifier is that of the
-	// corresponding network attachment.
+	// corresponding network attachment or the unique identifier for this instance network interface.
+	//
+	// If this instance has network attachments, this network interface is a
+	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
+	// corresponding network attachment and its attached virtual network interface, and the identifier is that of the
+	// corresponding network attachment or the unique identifier for this virtual network interface.
 	ID *string `json:"id,omitempty"`
 
 	// The URL for this bare metal server network interface.
 	//
 	// If this bare metal server has network attachments, this network interface is a
 	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
-	// corresponding network attachment.
+	// corresponding network attachment or the URL for this instance network interface.
+	//
+	// If this instance has network attachments, this network interface is a
+	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
+	// corresponding network attachment or the URL for this virtual network interface.
 	Href *string `json:"href,omitempty"`
 
 	// The CRN for this virtual network interface.
@@ -60128,14 +60867,23 @@ type FloatingIPTargetPrototype struct {
 	// If this bare metal server has network attachments, this network interface is a
 	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
 	// corresponding network attachment and its attached virtual network interface, and the identifier is that of the
-	// corresponding network attachment.
+	// corresponding network attachment or the unique identifier for this instance network interface.
+	//
+	// If this instance has network attachments, this network interface is a
+	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
+	// corresponding network attachment and its attached virtual network interface, and the identifier is that of the
+	// corresponding network attachment or the unique identifier for this virtual network interface.
 	ID *string `json:"id,omitempty"`
 
 	// The URL for this bare metal server network interface.
 	//
 	// If this bare metal server has network attachments, this network interface is a
 	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
-	// corresponding network attachment.
+	// corresponding network attachment or the URL for this instance network interface.
+	//
+	// If this instance has network attachments, this network interface is a
+	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
+	// corresponding network attachment or the URL for this virtual network interface.
 	Href *string `json:"href,omitempty"`
 
 	// The CRN for this virtual network interface.
@@ -60471,7 +61219,8 @@ type FlowLogCollectorTarget struct {
 	//
 	// If this instance has network attachments, this network interface is a
 	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
-	// corresponding network attachment.
+	// corresponding network attachment or the URL for this virtual server instance or the URL for this subnet or the URL
+	// for this VPC or the URL for this instance network attachment or the URL for this virtual network interface.
 	Href *string `json:"href,omitempty"`
 
 	// The unique identifier for this instance network interface.
@@ -60479,21 +61228,28 @@ type FlowLogCollectorTarget struct {
 	// If this instance has network attachments, this network interface is a
 	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
 	// corresponding network attachment and its attached virtual network interface, and the identifier is that of the
-	// corresponding network attachment.
+	// corresponding network attachment or the unique identifier for this virtual server instance or the unique identifier
+	// for this subnet or the unique identifier for this VPC or the unique identifier for this instance network attachment
+	// or the unique identifier for this virtual network interface.
 	ID *string `json:"id,omitempty"`
 
-	// The name for this instance network interface.
+	// The name for this instance network interface or the name for this virtual server instance. The name is unique across
+	// all virtual server instances in the region or the name for this subnet. The name is unique across all subnets in the
+	// VPC or the name for this VPC. The name is unique across all VPCs in the region or the name for this instance network
+	// attachment. The name is unique across all network attachments for the instance or the name for this virtual network
+	// interface. The name is unique across all virtual network interfaces in the VPC.
 	Name *string `json:"name,omitempty"`
 
-	// The resource type.
+	// The resource type or the resource type or the resource type or the resource type or the resource type.
 	ResourceType *string `json:"resource_type,omitempty"`
 
-	// The CRN for this virtual server instance.
+	// The CRN for this virtual server instance or the CRN for this subnet or the CRN for this VPC or the CRN for this
+	// virtual network interface.
 	CRN *string `json:"crn,omitempty"`
 }
 
 // Constants associated with the FlowLogCollectorTarget.ResourceType property.
-// The resource type.
+// The resource type or the resource type or the resource type or the resource type or the resource type.
 const (
 	FlowLogCollectorTargetResourceTypeNetworkInterfaceConst = "network_interface"
 )
@@ -60567,17 +61323,21 @@ type FlowLogCollectorTargetPrototype struct {
 	// If this instance has network attachments, this network interface is a
 	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
 	// corresponding network attachment and its attached virtual network interface, and the identifier is that of the
-	// corresponding network attachment.
+	// corresponding network attachment or the unique identifier for this virtual server instance or the unique identifier
+	// for this subnet or the unique identifier for this VPC or the unique identifier for this virtual network interface or
+	// the unique identifier for this instance network attachment.
 	ID *string `json:"id,omitempty"`
 
 	// The URL for this instance network interface.
 	//
 	// If this instance has network attachments, this network interface is a
 	// [read-only representation](https://cloud.ibm.com/docs/vpc?topic=vpc-vni-about#vni-old-api-clients) of its
-	// corresponding network attachment.
+	// corresponding network attachment or the URL for this virtual server instance or the URL for this subnet or the URL
+	// for this VPC or the URL for this virtual network interface or the URL for this instance network attachment.
 	Href *string `json:"href,omitempty"`
 
-	// The CRN for this virtual server instance.
+	// The CRN for this virtual server instance or the CRN for this subnet or the CRN for this VPC or the CRN for this
+	// virtual network interface.
 	CRN *string `json:"crn,omitempty"`
 }
 
@@ -63503,6 +64263,44 @@ func (options *GetSnapshotOptions) SetHeaders(param map[string]string) *GetSnaps
 	return options
 }
 
+// GetSnapshotSoftwareAttachmentOptions : The GetSnapshotSoftwareAttachment options.
+type GetSnapshotSoftwareAttachmentOptions struct {
+	// The snapshot identifier.
+	SnapshotID *string `json:"snapshot_id" validate:"required,ne="`
+
+	// The snapshot software attachment identifier.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewGetSnapshotSoftwareAttachmentOptions : Instantiate GetSnapshotSoftwareAttachmentOptions
+func (*VpcV1) NewGetSnapshotSoftwareAttachmentOptions(snapshotID string, id string) *GetSnapshotSoftwareAttachmentOptions {
+	return &GetSnapshotSoftwareAttachmentOptions{
+		SnapshotID: core.StringPtr(snapshotID),
+		ID:         core.StringPtr(id),
+	}
+}
+
+// SetSnapshotID : Allow user to set SnapshotID
+func (_options *GetSnapshotSoftwareAttachmentOptions) SetSnapshotID(snapshotID string) *GetSnapshotSoftwareAttachmentOptions {
+	_options.SnapshotID = core.StringPtr(snapshotID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *GetSnapshotSoftwareAttachmentOptions) SetID(id string) *GetSnapshotSoftwareAttachmentOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *GetSnapshotSoftwareAttachmentOptions) SetHeaders(param map[string]string) *GetSnapshotSoftwareAttachmentOptions {
+	options.Headers = param
+	return options
+}
+
 // GetSubnetNetworkACLOptions : The GetSubnetNetworkACL options.
 type GetSubnetNetworkACLOptions struct {
 	// The subnet identifier.
@@ -63993,6 +64791,44 @@ func (options *GetVolumeProfileOptions) SetHeaders(param map[string]string) *Get
 	return options
 }
 
+// GetVolumeSoftwareAttachmentOptions : The GetVolumeSoftwareAttachment options.
+type GetVolumeSoftwareAttachmentOptions struct {
+	// The volume identifier.
+	VolumeID *string `json:"volume_id" validate:"required,ne="`
+
+	// The volume software attachment identifier.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewGetVolumeSoftwareAttachmentOptions : Instantiate GetVolumeSoftwareAttachmentOptions
+func (*VpcV1) NewGetVolumeSoftwareAttachmentOptions(volumeID string, id string) *GetVolumeSoftwareAttachmentOptions {
+	return &GetVolumeSoftwareAttachmentOptions{
+		VolumeID: core.StringPtr(volumeID),
+		ID:       core.StringPtr(id),
+	}
+}
+
+// SetVolumeID : Allow user to set VolumeID
+func (_options *GetVolumeSoftwareAttachmentOptions) SetVolumeID(volumeID string) *GetVolumeSoftwareAttachmentOptions {
+	_options.VolumeID = core.StringPtr(volumeID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *GetVolumeSoftwareAttachmentOptions) SetID(id string) *GetVolumeSoftwareAttachmentOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *GetVolumeSoftwareAttachmentOptions) SetHeaders(param map[string]string) *GetVolumeSoftwareAttachmentOptions {
+	options.Headers = param
+	return options
+}
+
 // GetVPCAddressPrefixOptions : The GetVPCAddressPrefix options.
 type GetVPCAddressPrefixOptions struct {
 	// The VPC identifier.
@@ -64339,6 +65175,44 @@ func (_options *GetVPNGatewayConnectionOptions) SetID(id string) *GetVPNGatewayC
 
 // SetHeaders : Allow user to set Headers
 func (options *GetVPNGatewayConnectionOptions) SetHeaders(param map[string]string) *GetVPNGatewayConnectionOptions {
+	options.Headers = param
+	return options
+}
+
+// GetVPNGatewayMemberOptions : The GetVPNGatewayMember options.
+type GetVPNGatewayMemberOptions struct {
+	// The VPN gateway identifier.
+	VPNGatewayID *string `json:"vpn_gateway_id" validate:"required,ne="`
+
+	// The VPN gateway member identifier.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewGetVPNGatewayMemberOptions : Instantiate GetVPNGatewayMemberOptions
+func (*VpcV1) NewGetVPNGatewayMemberOptions(vpnGatewayID string, id string) *GetVPNGatewayMemberOptions {
+	return &GetVPNGatewayMemberOptions{
+		VPNGatewayID: core.StringPtr(vpnGatewayID),
+		ID:           core.StringPtr(id),
+	}
+}
+
+// SetVPNGatewayID : Allow user to set VPNGatewayID
+func (_options *GetVPNGatewayMemberOptions) SetVPNGatewayID(vpnGatewayID string) *GetVPNGatewayMemberOptions {
+	_options.VPNGatewayID = core.StringPtr(vpnGatewayID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *GetVPNGatewayMemberOptions) SetID(id string) *GetVPNGatewayMemberOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *GetVPNGatewayMemberOptions) SetHeaders(param map[string]string) *GetVPNGatewayMemberOptions {
 	options.Headers = param
 	return options
 }
@@ -72892,13 +73766,13 @@ func UnmarshalInstancePlacementTarget(m map[string]json.RawMessage, result inter
 // - InstancePlacementTargetPatchDedicatedHostIdentity
 // - InstancePlacementTargetPatchDedicatedHostGroupIdentity
 type InstancePlacementTargetPatch struct {
-	// The unique identifier for this dedicated host.
+	// The unique identifier for this dedicated host or the unique identifier for this dedicated host group.
 	ID *string `json:"id,omitempty"`
 
-	// The CRN for this dedicated host.
+	// The CRN for this dedicated host or the CRN for this dedicated host group.
 	CRN *string `json:"crn,omitempty"`
 
-	// The URL for this dedicated host.
+	// The URL for this dedicated host or the URL for this dedicated host group.
 	Href *string `json:"href,omitempty"`
 }
 
@@ -72958,13 +73832,14 @@ func (instancePlacementTargetPatch *InstancePlacementTargetPatch) asPatch() (_pa
 // - InstancePlacementTargetPrototypeDedicatedHostGroupIdentity
 // - InstancePlacementTargetPrototypePlacementGroupIdentity
 type InstancePlacementTargetPrototype struct {
-	// The unique identifier for this dedicated host.
+	// The unique identifier for this dedicated host or the unique identifier for this dedicated host group or the unique
+	// identifier for this placement group.
 	ID *string `json:"id,omitempty"`
 
-	// The CRN for this dedicated host.
+	// The CRN for this dedicated host or the CRN for this dedicated host group or the CRN for this placement group.
 	CRN *string `json:"crn,omitempty"`
 
-	// The URL for this dedicated host.
+	// The URL for this dedicated host or the URL for this dedicated host group or the URL for this placement group.
 	Href *string `json:"href,omitempty"`
 }
 
@@ -81408,6 +82283,9 @@ type ListPublicAddressRangeAuthorizedCIDRsOptions struct {
 	// Filters the collection to resources with an `availability_mode` property matching the exact specified value.
 	AvailabilityMode *string `json:"availability_mode,omitempty"`
 
+	// Filters the collection to resources with an `origin` property matching the exact specified value.
+	Origin *string `json:"origin,omitempty"`
+
 	// Allows users to set headers on API requests.
 	Headers map[string]string
 }
@@ -81424,6 +82302,14 @@ const (
 const (
 	ListPublicAddressRangeAuthorizedCIDRsOptionsAvailabilityModeRegionalConst = "regional"
 	ListPublicAddressRangeAuthorizedCIDRsOptionsAvailabilityModeZonalConst    = "zonal"
+)
+
+// Constants associated with the ListPublicAddressRangeAuthorizedCIDRsOptions.Origin property.
+// Filters the collection to resources with an `origin` property matching the exact specified value.
+const (
+	ListPublicAddressRangeAuthorizedCIDRsOptionsOriginProviderMigratedConst = "provider_migrated"
+	ListPublicAddressRangeAuthorizedCIDRsOptionsOriginProviderVPCConst      = "provider_vpc"
+	ListPublicAddressRangeAuthorizedCIDRsOptionsOriginUserOnboardedConst    = "user_onboarded"
 )
 
 // NewListPublicAddressRangeAuthorizedCIDRsOptions : Instantiate ListPublicAddressRangeAuthorizedCIDRsOptions
@@ -81452,6 +82338,12 @@ func (_options *ListPublicAddressRangeAuthorizedCIDRsOptions) SetAllocationProfi
 // SetAvailabilityMode : Allow user to set AvailabilityMode
 func (_options *ListPublicAddressRangeAuthorizedCIDRsOptions) SetAvailabilityMode(availabilityMode string) *ListPublicAddressRangeAuthorizedCIDRsOptions {
 	_options.AvailabilityMode = core.StringPtr(availabilityMode)
+	return _options
+}
+
+// SetOrigin : Allow user to set Origin
+func (_options *ListPublicAddressRangeAuthorizedCIDRsOptions) SetOrigin(origin string) *ListPublicAddressRangeAuthorizedCIDRsOptions {
+	_options.Origin = core.StringPtr(origin)
 	return _options
 }
 
@@ -82369,6 +83261,34 @@ func (options *ListSnapshotInstanceProfilesOptions) SetHeaders(param map[string]
 	return options
 }
 
+// ListSnapshotSoftwareAttachmentsOptions : The ListSnapshotSoftwareAttachments options.
+type ListSnapshotSoftwareAttachmentsOptions struct {
+	// The snapshot identifier.
+	SnapshotID *string `json:"snapshot_id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewListSnapshotSoftwareAttachmentsOptions : Instantiate ListSnapshotSoftwareAttachmentsOptions
+func (*VpcV1) NewListSnapshotSoftwareAttachmentsOptions(snapshotID string) *ListSnapshotSoftwareAttachmentsOptions {
+	return &ListSnapshotSoftwareAttachmentsOptions{
+		SnapshotID: core.StringPtr(snapshotID),
+	}
+}
+
+// SetSnapshotID : Allow user to set SnapshotID
+func (_options *ListSnapshotSoftwareAttachmentsOptions) SetSnapshotID(snapshotID string) *ListSnapshotSoftwareAttachmentsOptions {
+	_options.SnapshotID = core.StringPtr(snapshotID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ListSnapshotSoftwareAttachmentsOptions) SetHeaders(param map[string]string) *ListSnapshotSoftwareAttachmentsOptions {
+	options.Headers = param
+	return options
+}
+
 // ListSnapshotsOptions : The ListSnapshots options.
 type ListSnapshotsOptions struct {
 	// A server-provided token determining what resource to start the page on.
@@ -83052,6 +83972,34 @@ func (options *ListVolumeProfilesOptions) SetHeaders(param map[string]string) *L
 	return options
 }
 
+// ListVolumeSoftwareAttachmentsOptions : The ListVolumeSoftwareAttachments options.
+type ListVolumeSoftwareAttachmentsOptions struct {
+	// The volume identifier.
+	VolumeID *string `json:"volume_id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewListVolumeSoftwareAttachmentsOptions : Instantiate ListVolumeSoftwareAttachmentsOptions
+func (*VpcV1) NewListVolumeSoftwareAttachmentsOptions(volumeID string) *ListVolumeSoftwareAttachmentsOptions {
+	return &ListVolumeSoftwareAttachmentsOptions{
+		VolumeID: core.StringPtr(volumeID),
+	}
+}
+
+// SetVolumeID : Allow user to set VolumeID
+func (_options *ListVolumeSoftwareAttachmentsOptions) SetVolumeID(volumeID string) *ListVolumeSoftwareAttachmentsOptions {
+	_options.VolumeID = core.StringPtr(volumeID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ListVolumeSoftwareAttachmentsOptions) SetHeaders(param map[string]string) *ListVolumeSoftwareAttachmentsOptions {
+	options.Headers = param
+	return options
+}
+
 // ListVolumesOptions : The ListVolumes options.
 type ListVolumesOptions struct {
 	// A server-provided token determining what resource to start the page on.
@@ -83716,6 +84664,34 @@ func (options *ListVPNGatewayConnectionsPeerCIDRsOptions) SetHeaders(param map[s
 	return options
 }
 
+// ListVPNGatewayMembersOptions : The ListVPNGatewayMembers options.
+type ListVPNGatewayMembersOptions struct {
+	// The VPN gateway identifier.
+	VPNGatewayID *string `json:"vpn_gateway_id" validate:"required,ne="`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewListVPNGatewayMembersOptions : Instantiate ListVPNGatewayMembersOptions
+func (*VpcV1) NewListVPNGatewayMembersOptions(vpnGatewayID string) *ListVPNGatewayMembersOptions {
+	return &ListVPNGatewayMembersOptions{
+		VPNGatewayID: core.StringPtr(vpnGatewayID),
+	}
+}
+
+// SetVPNGatewayID : Allow user to set VPNGatewayID
+func (_options *ListVPNGatewayMembersOptions) SetVPNGatewayID(vpnGatewayID string) *ListVPNGatewayMembersOptions {
+	_options.VPNGatewayID = core.StringPtr(vpnGatewayID)
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ListVPNGatewayMembersOptions) SetHeaders(param map[string]string) *ListVPNGatewayMembersOptions {
+	options.Headers = param
+	return options
+}
+
 // ListVPNGatewayServiceConnectionsOptions : The ListVPNGatewayServiceConnections options.
 type ListVPNGatewayServiceConnectionsOptions struct {
 	// The VPN gateway identifier.
@@ -84060,6 +85036,9 @@ type LoadBalancer struct {
 	// Indicates whether this load balancer supports advanced health checks.
 	AdvancedHealthChecksSupported *bool `json:"advanced_health_checks_supported" validate:"required"`
 
+	// Indicates whether this load balancer supports asymmetric routing.
+	AsymmetricRoutingSupported *bool `json:"asymmetric_routing_supported" validate:"required"`
+
 	// The load balancer pool members attached to this load balancer.
 	AttachedLoadBalancerPoolMembers []LoadBalancerPoolMemberReference `json:"attached_load_balancer_pool_members" validate:"required"`
 
@@ -84285,6 +85264,11 @@ func UnmarshalLoadBalancer(m map[string]json.RawMessage, result interface{}) (er
 	err = core.UnmarshalPrimitive(m, "advanced_health_checks_supported", &obj.AdvancedHealthChecksSupported)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "advanced_health_checks_supported-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "asymmetric_routing_supported", &obj.AsymmetricRoutingSupported)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "asymmetric_routing_supported-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "attached_load_balancer_pool_members", &obj.AttachedLoadBalancerPoolMembers, UnmarshalLoadBalancerPoolMemberReference)
@@ -86414,13 +87398,13 @@ func UnmarshalLoadBalancerListenerPolicyTarget(m map[string]json.RawMessage, res
 // - LoadBalancerListenerPolicyTargetPatchLoadBalancerListenerPolicyRedirectURLPatch
 // - LoadBalancerListenerPolicyTargetPatchLoadBalancerListenerIdentity
 type LoadBalancerListenerPolicyTargetPatch struct {
-	// The unique identifier for this load balancer pool.
+	// The unique identifier for this load balancer pool or the unique identifier for this load balancer listener.
 	ID *string `json:"id,omitempty"`
 
-	// The URL for this load balancer pool.
+	// The URL for this load balancer pool or the URL for this load balancer listener.
 	Href *string `json:"href,omitempty"`
 
-	// The HTTP status code for this redirect.
+	// The HTTP status code for this redirect or the HTTP status code for this redirect.
 	HTTPStatusCode *int64 `json:"http_status_code,omitempty"`
 
 	// The target listener.
@@ -86540,13 +87524,13 @@ func (loadBalancerListenerPolicyTargetPatch *LoadBalancerListenerPolicyTargetPat
 // - LoadBalancerListenerPolicyTargetPrototypeLoadBalancerListenerPolicyHTTPSRedirectPrototype
 // - LoadBalancerListenerPolicyTargetPrototypeLoadBalancerListenerPolicyRedirectURLPrototype
 type LoadBalancerListenerPolicyTargetPrototype struct {
-	// The unique identifier for this load balancer pool.
+	// The unique identifier for this load balancer pool or the unique identifier for this load balancer listener.
 	ID *string `json:"id,omitempty"`
 
-	// The URL for this load balancer pool.
+	// The URL for this load balancer pool or the URL for this load balancer listener.
 	Href *string `json:"href,omitempty"`
 
-	// The HTTP status code for this redirect.
+	// The HTTP status code for this redirect or the HTTP status code for this redirect.
 	HTTPStatusCode *int64 `json:"http_status_code,omitempty"`
 
 	// The target listener.
@@ -87148,6 +88132,7 @@ type LoadBalancerPool struct {
 const (
 	LoadBalancerPoolAlgorithmLeastConnectionsConst   = "least_connections"
 	LoadBalancerPoolAlgorithmRoundRobinConst         = "round_robin"
+	LoadBalancerPoolAlgorithmWeightedForwardingConst = "weighted_forwarding"
 	LoadBalancerPoolAlgorithmWeightedRoundRobinConst = "weighted_round_robin"
 )
 
@@ -88871,13 +89856,14 @@ func UnmarshalLoadBalancerPoolMemberTarget(m map[string]json.RawMessage, result 
 // - LoadBalancerPoolMemberTargetPrototypeLoadBalancerIdentity
 // - LoadBalancerPoolMemberTargetPrototypeFqdn
 type LoadBalancerPoolMemberTargetPrototype struct {
-	// The unique identifier for this virtual server instance.
+	// The unique identifier for this virtual server instance or the unique identifier for this reserved IP or the unique
+	// identifier for this load balancer.
 	ID *string `json:"id,omitempty"`
 
-	// The CRN for this virtual server instance.
+	// The CRN for this virtual server instance or the CRN for this load balancer.
 	CRN *string `json:"crn,omitempty"`
 
-	// The URL for this virtual server instance.
+	// The URL for this virtual server instance or the URL for this reserved IP or the URL for this load balancer.
 	Href *string `json:"href,omitempty"`
 
 	// The IP address.
@@ -88955,8 +89941,19 @@ func (loadBalancerPoolMemberTargetPrototype *LoadBalancerPoolMemberTargetPrototy
 
 // LoadBalancerPoolPatch : LoadBalancerPoolPatch struct
 type LoadBalancerPoolPatch struct {
-	// The load balancing algorithm. The `least_connections` algorithm is only supported for load balancers that have
-	// `availability` with value `subnet` in the profile.
+	// The load balancing algorithm.
+	//
+	// - `least_connections`: Routes traffic to the pool member with the least active
+	//   connections. Supported by `application` and `network` family load balancers that
+	//   have `availability` with value `subnet` in the profile.
+	// - `round_robin`: Distributes traffic sequentially across pool members. Supported by
+	//   `application` and `network` family load balancers.
+	// - `weighted_round_robin`: Distributes traffic across pool members proportionally to
+	//   configured member weights. Supported by `application` and `network`
+	//   family load balancers.
+	// - `weighted_forwarding`: Forwards the layer 4 packets across backend pools
+	//   proportionally to configured member weights. Supported by `network` family
+	//   load balancers with an `asymmetric_routing_supported` value of `true`.
 	Algorithm *string `json:"algorithm,omitempty"`
 
 	// The client authentication to use for this pool.
@@ -89021,11 +90018,23 @@ type LoadBalancerPoolPatch struct {
 }
 
 // Constants associated with the LoadBalancerPoolPatch.Algorithm property.
-// The load balancing algorithm. The `least_connections` algorithm is only supported for load balancers that have
-// `availability` with value `subnet` in the profile.
+// The load balancing algorithm.
+//
+//   - `least_connections`: Routes traffic to the pool member with the least active
+//     connections. Supported by `application` and `network` family load balancers that
+//     have `availability` with value `subnet` in the profile.
+//   - `round_robin`: Distributes traffic sequentially across pool members. Supported by
+//     `application` and `network` family load balancers.
+//   - `weighted_round_robin`: Distributes traffic across pool members proportionally to
+//     configured member weights. Supported by `application` and `network`
+//     family load balancers.
+//   - `weighted_forwarding`: Forwards the layer 4 packets across backend pools
+//     proportionally to configured member weights. Supported by `network` family
+//     load balancers with an `asymmetric_routing_supported` value of `true`.
 const (
 	LoadBalancerPoolPatchAlgorithmLeastConnectionsConst   = "least_connections"
 	LoadBalancerPoolPatchAlgorithmRoundRobinConst         = "round_robin"
+	LoadBalancerPoolPatchAlgorithmWeightedForwardingConst = "weighted_forwarding"
 	LoadBalancerPoolPatchAlgorithmWeightedRoundRobinConst = "weighted_round_robin"
 )
 
@@ -89147,8 +90156,19 @@ func (loadBalancerPoolPatch *LoadBalancerPoolPatch) AsPatch() (_patch map[string
 
 // LoadBalancerPoolPrototypeLoadBalancerContext : LoadBalancerPoolPrototypeLoadBalancerContext struct
 type LoadBalancerPoolPrototypeLoadBalancerContext struct {
-	// The load balancing algorithm. The `least_connections` algorithm is only supported for load balancers that have
-	// `availability` with value `subnet` in the profile.
+	// The load balancing algorithm.
+	//
+	// - `least_connections`: Routes traffic to the pool member with the least active
+	//   connections. Supported by `application` and `network` family load balancers that
+	//   have `availability` with value `subnet` in the profile.
+	// - `round_robin`: Distributes traffic sequentially across pool members. Supported by
+	//   `application` and `network` family load balancers.
+	// - `weighted_round_robin`: Distributes traffic across pool members proportionally to
+	//   configured member weights. Supported by `application` and `network`
+	//   family load balancers.
+	// - `weighted_forwarding`: Forwards the layer 4 packets across backend pools
+	//   proportionally to configured member weights. Supported by `network` family
+	//   load balancers with an `asymmetric_routing_supported` value of `true`.
 	Algorithm *string `json:"algorithm" validate:"required"`
 
 	// The client authentication to use for this pool.
@@ -89213,11 +90233,23 @@ type LoadBalancerPoolPrototypeLoadBalancerContext struct {
 }
 
 // Constants associated with the LoadBalancerPoolPrototypeLoadBalancerContext.Algorithm property.
-// The load balancing algorithm. The `least_connections` algorithm is only supported for load balancers that have
-// `availability` with value `subnet` in the profile.
+// The load balancing algorithm.
+//
+//   - `least_connections`: Routes traffic to the pool member with the least active
+//     connections. Supported by `application` and `network` family load balancers that
+//     have `availability` with value `subnet` in the profile.
+//   - `round_robin`: Distributes traffic sequentially across pool members. Supported by
+//     `application` and `network` family load balancers.
+//   - `weighted_round_robin`: Distributes traffic across pool members proportionally to
+//     configured member weights. Supported by `application` and `network`
+//     family load balancers.
+//   - `weighted_forwarding`: Forwards the layer 4 packets across backend pools
+//     proportionally to configured member weights. Supported by `network` family
+//     load balancers with an `asymmetric_routing_supported` value of `true`.
 const (
 	LoadBalancerPoolPrototypeLoadBalancerContextAlgorithmLeastConnectionsConst   = "least_connections"
 	LoadBalancerPoolPrototypeLoadBalancerContextAlgorithmRoundRobinConst         = "round_robin"
+	LoadBalancerPoolPrototypeLoadBalancerContextAlgorithmWeightedForwardingConst = "weighted_forwarding"
 	LoadBalancerPoolPrototypeLoadBalancerContextAlgorithmWeightedRoundRobinConst = "weighted_round_robin"
 )
 
@@ -89635,6 +90667,8 @@ type LoadBalancerProfile struct {
 
 	AdvancedHealthChecksSupported LoadBalancerProfileAdvancedHealthCheckSupportedIntf `json:"advanced_health_checks_supported" validate:"required"`
 
+	AsymmetricRoutingSupported LoadBalancerProfileAsymmetricRoutingSupportedIntf `json:"asymmetric_routing_supported" validate:"required"`
+
 	Availability LoadBalancerProfileAvailabilityIntf `json:"availability" validate:"required"`
 
 	FailsafePolicyActions LoadBalancerProfileFailsafePolicyActionsIntf `json:"failsafe_policy_actions" validate:"required"`
@@ -89695,6 +90729,11 @@ func UnmarshalLoadBalancerProfile(m map[string]json.RawMessage, result interface
 	err = core.UnmarshalModel(m, "advanced_health_checks_supported", &obj.AdvancedHealthChecksSupported, UnmarshalLoadBalancerProfileAdvancedHealthCheckSupported)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "advanced_health_checks_supported-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "asymmetric_routing_supported", &obj.AsymmetricRoutingSupported, UnmarshalLoadBalancerProfileAsymmetricRoutingSupported)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "asymmetric_routing_supported-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "availability", &obj.Availability, UnmarshalLoadBalancerProfileAvailability)
@@ -89851,6 +90890,49 @@ type LoadBalancerProfileAdvancedHealthCheckSupportedIntf interface {
 // UnmarshalLoadBalancerProfileAdvancedHealthCheckSupported unmarshals an instance of LoadBalancerProfileAdvancedHealthCheckSupported from the specified map of raw messages.
 func UnmarshalLoadBalancerProfileAdvancedHealthCheckSupported(m map[string]json.RawMessage, result interface{}) (err error) {
 	obj := new(LoadBalancerProfileAdvancedHealthCheckSupported)
+	err = core.UnmarshalPrimitive(m, "type", &obj.Type)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "value", &obj.Value)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "value-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// LoadBalancerProfileAsymmetricRoutingSupported : LoadBalancerProfileAsymmetricRoutingSupported struct
+// Models which "extend" this model:
+// - LoadBalancerProfileAsymmetricRoutingSupportedFixed
+// - LoadBalancerProfileAsymmetricRoutingSupportedDependent
+type LoadBalancerProfileAsymmetricRoutingSupported struct {
+	// The type for this profile field.
+	Type *string `json:"type,omitempty"`
+
+	// The value for this profile field.
+	Value *bool `json:"value,omitempty"`
+}
+
+// Constants associated with the LoadBalancerProfileAsymmetricRoutingSupported.Type property.
+// The type for this profile field.
+const (
+	LoadBalancerProfileAsymmetricRoutingSupportedTypeFixedConst = "fixed"
+)
+
+func (*LoadBalancerProfileAsymmetricRoutingSupported) isaLoadBalancerProfileAsymmetricRoutingSupported() bool {
+	return true
+}
+
+type LoadBalancerProfileAsymmetricRoutingSupportedIntf interface {
+	isaLoadBalancerProfileAsymmetricRoutingSupported() bool
+}
+
+// UnmarshalLoadBalancerProfileAsymmetricRoutingSupported unmarshals an instance of LoadBalancerProfileAsymmetricRoutingSupported from the specified map of raw messages.
+func UnmarshalLoadBalancerProfileAsymmetricRoutingSupported(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(LoadBalancerProfileAsymmetricRoutingSupported)
 	err = core.UnmarshalPrimitive(m, "type", &obj.Type)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "type-error", common.GetComponentInfo())
@@ -91107,6 +92189,7 @@ const (
 	NetworkACLRuleProtocolIpv6NoNextConst   = "ipv6_no_next"
 	NetworkACLRuleProtocolIpv6RouteConst    = "ipv6_route"
 	NetworkACLRuleProtocolL2tpConst         = "l2tp"
+	NetworkACLRuleProtocolNumber0Const      = "number_0"
 	NetworkACLRuleProtocolNumber10Const     = "number_10"
 	NetworkACLRuleProtocolNumber100Const    = "number_100"
 	NetworkACLRuleProtocolNumber101Const    = "number_101"
@@ -91143,6 +92226,7 @@ const (
 	NetworkACLRuleProtocolNumber131Const    = "number_131"
 	NetworkACLRuleProtocolNumber133Const    = "number_133"
 	NetworkACLRuleProtocolNumber134Const    = "number_134"
+	NetworkACLRuleProtocolNumber135Const    = "number_135"
 	NetworkACLRuleProtocolNumber136Const    = "number_136"
 	NetworkACLRuleProtocolNumber137Const    = "number_137"
 	NetworkACLRuleProtocolNumber138Const    = "number_138"
@@ -91293,6 +92377,8 @@ const (
 	NetworkACLRuleProtocolNumber40Const     = "number_40"
 	NetworkACLRuleProtocolNumber41Const     = "number_41"
 	NetworkACLRuleProtocolNumber42Const     = "number_42"
+	NetworkACLRuleProtocolNumber43Const     = "number_43"
+	NetworkACLRuleProtocolNumber44Const     = "number_44"
 	NetworkACLRuleProtocolNumber45Const     = "number_45"
 	NetworkACLRuleProtocolNumber48Const     = "number_48"
 	NetworkACLRuleProtocolNumber49Const     = "number_49"
@@ -91303,6 +92389,9 @@ const (
 	NetworkACLRuleProtocolNumber55Const     = "number_55"
 	NetworkACLRuleProtocolNumber56Const     = "number_56"
 	NetworkACLRuleProtocolNumber57Const     = "number_57"
+	NetworkACLRuleProtocolNumber58Const     = "number_58"
+	NetworkACLRuleProtocolNumber59Const     = "number_59"
+	NetworkACLRuleProtocolNumber60Const     = "number_60"
 	NetworkACLRuleProtocolNumber61Const     = "number_61"
 	NetworkACLRuleProtocolNumber62Const     = "number_62"
 	NetworkACLRuleProtocolNumber63Const     = "number_63"
@@ -91445,6 +92534,11 @@ func UnmarshalNetworkACLRule(m map[string]json.RawMessage, result interface{}) (
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividualIPv6-error", common.GetComponentInfo())
 		}
 	} else if discValue == "l2tp" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_0" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -91625,6 +92719,11 @@ func UnmarshalNetworkACLRule(m map[string]json.RawMessage, result interface{}) (
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
 	} else if discValue == "number_134" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_135" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -92379,6 +93478,16 @@ func UnmarshalNetworkACLRule(m map[string]json.RawMessage, result interface{}) (
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
+	} else if discValue == "number_43" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_44" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
 	} else if discValue == "number_45" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
 		if err != nil {
@@ -92425,6 +93534,21 @@ func UnmarshalNetworkACLRule(m map[string]json.RawMessage, result interface{}) (
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
 	} else if discValue == "number_57" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_58" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_59" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_60" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleNetworkACLRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -92943,6 +94067,7 @@ const (
 	NetworkACLRuleItemProtocolIpv6NoNextConst   = "ipv6_no_next"
 	NetworkACLRuleItemProtocolIpv6RouteConst    = "ipv6_route"
 	NetworkACLRuleItemProtocolL2tpConst         = "l2tp"
+	NetworkACLRuleItemProtocolNumber0Const      = "number_0"
 	NetworkACLRuleItemProtocolNumber10Const     = "number_10"
 	NetworkACLRuleItemProtocolNumber100Const    = "number_100"
 	NetworkACLRuleItemProtocolNumber101Const    = "number_101"
@@ -92979,6 +94104,7 @@ const (
 	NetworkACLRuleItemProtocolNumber131Const    = "number_131"
 	NetworkACLRuleItemProtocolNumber133Const    = "number_133"
 	NetworkACLRuleItemProtocolNumber134Const    = "number_134"
+	NetworkACLRuleItemProtocolNumber135Const    = "number_135"
 	NetworkACLRuleItemProtocolNumber136Const    = "number_136"
 	NetworkACLRuleItemProtocolNumber137Const    = "number_137"
 	NetworkACLRuleItemProtocolNumber138Const    = "number_138"
@@ -93129,6 +94255,8 @@ const (
 	NetworkACLRuleItemProtocolNumber40Const     = "number_40"
 	NetworkACLRuleItemProtocolNumber41Const     = "number_41"
 	NetworkACLRuleItemProtocolNumber42Const     = "number_42"
+	NetworkACLRuleItemProtocolNumber43Const     = "number_43"
+	NetworkACLRuleItemProtocolNumber44Const     = "number_44"
 	NetworkACLRuleItemProtocolNumber45Const     = "number_45"
 	NetworkACLRuleItemProtocolNumber48Const     = "number_48"
 	NetworkACLRuleItemProtocolNumber49Const     = "number_49"
@@ -93139,6 +94267,9 @@ const (
 	NetworkACLRuleItemProtocolNumber55Const     = "number_55"
 	NetworkACLRuleItemProtocolNumber56Const     = "number_56"
 	NetworkACLRuleItemProtocolNumber57Const     = "number_57"
+	NetworkACLRuleItemProtocolNumber58Const     = "number_58"
+	NetworkACLRuleItemProtocolNumber59Const     = "number_59"
+	NetworkACLRuleItemProtocolNumber60Const     = "number_60"
 	NetworkACLRuleItemProtocolNumber61Const     = "number_61"
 	NetworkACLRuleItemProtocolNumber62Const     = "number_62"
 	NetworkACLRuleItemProtocolNumber63Const     = "number_63"
@@ -93281,6 +94412,11 @@ func UnmarshalNetworkACLRuleItem(m map[string]json.RawMessage, result interface{
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividualIPv6-error", common.GetComponentInfo())
 		}
 	} else if discValue == "l2tp" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_0" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -93461,6 +94597,11 @@ func UnmarshalNetworkACLRuleItem(m map[string]json.RawMessage, result interface{
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
 	} else if discValue == "number_134" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_135" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -94215,6 +95356,16 @@ func UnmarshalNetworkACLRuleItem(m map[string]json.RawMessage, result interface{
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
+	} else if discValue == "number_43" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_44" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
 	} else if discValue == "number_45" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
 		if err != nil {
@@ -94261,6 +95412,21 @@ func UnmarshalNetworkACLRuleItem(m map[string]json.RawMessage, result interface{
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
 	} else if discValue == "number_57" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_58" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_59" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_60" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalNetworkACLRuleItemNetworkACLRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-NetworkACLRuleItemNetworkACLRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -94807,6 +95973,7 @@ const (
 	NetworkACLRulePrototypeProtocolIpv6NoNextConst   = "ipv6_no_next"
 	NetworkACLRulePrototypeProtocolIpv6RouteConst    = "ipv6_route"
 	NetworkACLRulePrototypeProtocolL2tpConst         = "l2tp"
+	NetworkACLRulePrototypeProtocolNumber0Const      = "number_0"
 	NetworkACLRulePrototypeProtocolNumber10Const     = "number_10"
 	NetworkACLRulePrototypeProtocolNumber100Const    = "number_100"
 	NetworkACLRulePrototypeProtocolNumber101Const    = "number_101"
@@ -94843,6 +96010,7 @@ const (
 	NetworkACLRulePrototypeProtocolNumber131Const    = "number_131"
 	NetworkACLRulePrototypeProtocolNumber133Const    = "number_133"
 	NetworkACLRulePrototypeProtocolNumber134Const    = "number_134"
+	NetworkACLRulePrototypeProtocolNumber135Const    = "number_135"
 	NetworkACLRulePrototypeProtocolNumber136Const    = "number_136"
 	NetworkACLRulePrototypeProtocolNumber137Const    = "number_137"
 	NetworkACLRulePrototypeProtocolNumber138Const    = "number_138"
@@ -94993,6 +96161,8 @@ const (
 	NetworkACLRulePrototypeProtocolNumber40Const     = "number_40"
 	NetworkACLRulePrototypeProtocolNumber41Const     = "number_41"
 	NetworkACLRulePrototypeProtocolNumber42Const     = "number_42"
+	NetworkACLRulePrototypeProtocolNumber43Const     = "number_43"
+	NetworkACLRulePrototypeProtocolNumber44Const     = "number_44"
 	NetworkACLRulePrototypeProtocolNumber45Const     = "number_45"
 	NetworkACLRulePrototypeProtocolNumber48Const     = "number_48"
 	NetworkACLRulePrototypeProtocolNumber49Const     = "number_49"
@@ -95003,6 +96173,9 @@ const (
 	NetworkACLRulePrototypeProtocolNumber55Const     = "number_55"
 	NetworkACLRulePrototypeProtocolNumber56Const     = "number_56"
 	NetworkACLRulePrototypeProtocolNumber57Const     = "number_57"
+	NetworkACLRulePrototypeProtocolNumber58Const     = "number_58"
+	NetworkACLRulePrototypeProtocolNumber59Const     = "number_59"
+	NetworkACLRulePrototypeProtocolNumber60Const     = "number_60"
 	NetworkACLRulePrototypeProtocolNumber61Const     = "number_61"
 	NetworkACLRulePrototypeProtocolNumber62Const     = "number_62"
 	NetworkACLRulePrototypeProtocolNumber63Const     = "number_63"
@@ -95249,6 +96422,7 @@ const (
 	NetworkACLRulePrototypeNetworkACLContextProtocolIpv6NoNextConst   = "ipv6_no_next"
 	NetworkACLRulePrototypeNetworkACLContextProtocolIpv6RouteConst    = "ipv6_route"
 	NetworkACLRulePrototypeNetworkACLContextProtocolL2tpConst         = "l2tp"
+	NetworkACLRulePrototypeNetworkACLContextProtocolNumber0Const      = "number_0"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber10Const     = "number_10"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber100Const    = "number_100"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber101Const    = "number_101"
@@ -95285,6 +96459,7 @@ const (
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber131Const    = "number_131"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber133Const    = "number_133"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber134Const    = "number_134"
+	NetworkACLRulePrototypeNetworkACLContextProtocolNumber135Const    = "number_135"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber136Const    = "number_136"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber137Const    = "number_137"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber138Const    = "number_138"
@@ -95435,6 +96610,8 @@ const (
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber40Const     = "number_40"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber41Const     = "number_41"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber42Const     = "number_42"
+	NetworkACLRulePrototypeNetworkACLContextProtocolNumber43Const     = "number_43"
+	NetworkACLRulePrototypeNetworkACLContextProtocolNumber44Const     = "number_44"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber45Const     = "number_45"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber48Const     = "number_48"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber49Const     = "number_49"
@@ -95445,6 +96622,9 @@ const (
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber55Const     = "number_55"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber56Const     = "number_56"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber57Const     = "number_57"
+	NetworkACLRulePrototypeNetworkACLContextProtocolNumber58Const     = "number_58"
+	NetworkACLRulePrototypeNetworkACLContextProtocolNumber59Const     = "number_59"
+	NetworkACLRulePrototypeNetworkACLContextProtocolNumber60Const     = "number_60"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber61Const     = "number_61"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber62Const     = "number_62"
 	NetworkACLRulePrototypeNetworkACLContextProtocolNumber63Const     = "number_63"
@@ -97623,6 +98803,8 @@ func UnmarshalPublicAddressRange(m map[string]json.RawMessage, result interface{
 
 // PublicAddressRangeAuthorizedCIDR : PublicAddressRangeAuthorizedCIDR struct
 type PublicAddressRangeAuthorizedCIDR struct {
+	// The allocation information for resources allocated from this public address range authorized
+	// CIDR.
 	Allocation *PublicAddressRangeAuthorizedCIDRAllocation `json:"allocation" validate:"required"`
 
 	// The availability mode of the public address range authorized CIDR:
@@ -97668,6 +98850,17 @@ type PublicAddressRangeAuthorizedCIDR struct {
 	// The network prefix length for this public address range authorized CIDR.
 	NetworkPrefixLength *int64 `json:"network_prefix_length" validate:"required"`
 
+	// The origin of this public address range authorized CIDR:
+	// - `user_onboarded`: An externally procured CIDR range onboarded by the user into the
+	//   VPC infrastructure.
+	// - `provider_migrated`: A provider-managed CIDR range migrated from Classic
+	//   infrastructure to the VPC infrastructure.
+	// - `provider_vpc`: A provider-managed CIDR range allocated from the VPC infrastructure.
+	//
+	// The enumerated values for this property may
+	// [expand](https://cloud.ibm.com/apidocs/vpc#property-value-expansion) in the future.
+	Origin *string `json:"origin" validate:"required"`
+
 	// The resource_group for this public address range authorized CIDR.
 	ResourceGroup *ResourceGroupReference `json:"resource_group,omitempty"`
 
@@ -97712,6 +98905,22 @@ const (
 	PublicAddressRangeAuthorizedCIDRLifecycleStateSuspendedConst = "suspended"
 	PublicAddressRangeAuthorizedCIDRLifecycleStateUpdatingConst  = "updating"
 	PublicAddressRangeAuthorizedCIDRLifecycleStateWaitingConst   = "waiting"
+)
+
+// Constants associated with the PublicAddressRangeAuthorizedCIDR.Origin property.
+// The origin of this public address range authorized CIDR:
+//   - `user_onboarded`: An externally procured CIDR range onboarded by the user into the
+//     VPC infrastructure.
+//   - `provider_migrated`: A provider-managed CIDR range migrated from Classic
+//     infrastructure to the VPC infrastructure.
+//   - `provider_vpc`: A provider-managed CIDR range allocated from the VPC infrastructure.
+//
+// The enumerated values for this property may
+// [expand](https://cloud.ibm.com/apidocs/vpc#property-value-expansion) in the future.
+const (
+	PublicAddressRangeAuthorizedCIDROriginProviderMigratedConst = "provider_migrated"
+	PublicAddressRangeAuthorizedCIDROriginProviderVPCConst      = "provider_vpc"
+	PublicAddressRangeAuthorizedCIDROriginUserOnboardedConst    = "user_onboarded"
 )
 
 // Constants associated with the PublicAddressRangeAuthorizedCIDR.ResourceType property.
@@ -97783,6 +98992,11 @@ func UnmarshalPublicAddressRangeAuthorizedCIDR(m map[string]json.RawMessage, res
 		err = core.SDKErrorf(err, "", "network_prefix_length-error", common.GetComponentInfo())
 		return
 	}
+	err = core.UnmarshalPrimitive(m, "origin", &obj.Origin)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "origin-error", common.GetComponentInfo())
+		return
+	}
 	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupReference)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
@@ -97802,7 +99016,7 @@ func UnmarshalPublicAddressRangeAuthorizedCIDR(m map[string]json.RawMessage, res
 	return
 }
 
-// PublicAddressRangeAuthorizedCIDRAllocation : PublicAddressRangeAuthorizedCIDRAllocation struct
+// PublicAddressRangeAuthorizedCIDRAllocation : The allocation information for resources allocated from this public address range authorized CIDR.
 type PublicAddressRangeAuthorizedCIDRAllocation struct {
 	// The number of resources allocated from this public address range authorized CIDR.
 	Count *int64 `json:"count" validate:"required"`
@@ -98179,7 +99393,7 @@ func UnmarshalPublicAddressRangeAuthorizedCIDRLifecycleReason(m map[string]json.
 	return
 }
 
-// PublicAddressRangeAuthorizedCIDRPatch : PublicAddressRangeAuthorizedCIDRPatch struct
+// PublicAddressRangeAuthorizedCIDRPatch : The patch to apply to a public address range authorized CIDR.
 type PublicAddressRangeAuthorizedCIDRPatch struct {
 	// The name for this public address range authorized CIDR. The name must not be used by another public address range
 	// authorized CIDR in the region. Names beginning with
@@ -98553,7 +99767,7 @@ func (publicAddressRangePatch *PublicAddressRangePatch) AsPatch() (_patch map[st
 	return
 }
 
-// PublicAddressRangeProfile : PublicAddressRangeProfile struct
+// PublicAddressRangeProfile : A profile specifying the characteristics of a public address range.
 type PublicAddressRangeProfile struct {
 	// The product family this public address range profile belongs to.
 	// - `provider`: The public IP addresses in the public address range with this profile are
@@ -98566,7 +99780,7 @@ type PublicAddressRangeProfile struct {
 	Family *string `json:"family" validate:"required"`
 
 	// The URL for this public address range profile.
-	Href *string `json:"href" validate:"required"`
+	Href *string `json:"href,omitempty"`
 
 	// The IP version for public address ranges with this profile:
 	// - `ipv4`: An IPv4 public address range.
@@ -98579,6 +99793,7 @@ type PublicAddressRangeProfile struct {
 	// The resource type.
 	ResourceType *string `json:"resource_type" validate:"required"`
 
+	// The resource types that public address ranges with this profile can target.
 	TargetableResourceTypes *PublicAddressRangeProfileTargetableResourceTypes `json:"targetable_resource_types" validate:"required"`
 }
 
@@ -98717,7 +99932,7 @@ func (resp *PublicAddressRangeProfileCollection) GetNextStart() (*string, error)
 // PublicAddressRangeProfileReference : PublicAddressRangeProfileReference struct
 type PublicAddressRangeProfileReference struct {
 	// The URL for this public address range profile.
-	Href *string `json:"href" validate:"required"`
+	Href *string `json:"href,omitempty"`
 
 	// The globally unique name for this public address range profile.
 	Name *string `json:"name" validate:"required"`
@@ -98754,7 +99969,7 @@ func UnmarshalPublicAddressRangeProfileReference(m map[string]json.RawMessage, r
 	return
 }
 
-// PublicAddressRangeProfileTargetableResourceTypes : PublicAddressRangeProfileTargetableResourceTypes struct
+// PublicAddressRangeProfileTargetableResourceTypes : The resource types that public address ranges with this profile can target.
 type PublicAddressRangeProfileTargetableResourceTypes struct {
 	// The type for this profile field.
 	Type *string `json:"type" validate:"required"`
@@ -100306,6 +101521,57 @@ func (options *ReplaceSubnetRoutingTableOptions) SetHeaders(param map[string]str
 	return options
 }
 
+// ReplaceVPNGatewayMemberOptions : The ReplaceVPNGatewayMember options.
+type ReplaceVPNGatewayMemberOptions struct {
+	// The VPN gateway identifier.
+	VPNGatewayID *string `json:"vpn_gateway_id" validate:"required,ne="`
+
+	// The VPN gateway member identifier.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// The identity of the subnet to which the VPN Gateway member will be relocated.
+	//
+	// A reserved IP will be allocated from the specified `subnet` and assigned to the VPN
+	// gateway member.
+	PrivateIP VPNGatewayMemberPrivateIPPrototypeIntf `json:"private_ip" validate:"required"`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewReplaceVPNGatewayMemberOptions : Instantiate ReplaceVPNGatewayMemberOptions
+func (*VpcV1) NewReplaceVPNGatewayMemberOptions(vpnGatewayID string, id string, privateIP VPNGatewayMemberPrivateIPPrototypeIntf) *ReplaceVPNGatewayMemberOptions {
+	return &ReplaceVPNGatewayMemberOptions{
+		VPNGatewayID: core.StringPtr(vpnGatewayID),
+		ID:           core.StringPtr(id),
+		PrivateIP:    privateIP,
+	}
+}
+
+// SetVPNGatewayID : Allow user to set VPNGatewayID
+func (_options *ReplaceVPNGatewayMemberOptions) SetVPNGatewayID(vpnGatewayID string) *ReplaceVPNGatewayMemberOptions {
+	_options.VPNGatewayID = core.StringPtr(vpnGatewayID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *ReplaceVPNGatewayMemberOptions) SetID(id string) *ReplaceVPNGatewayMemberOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetPrivateIP : Allow user to set PrivateIP
+func (_options *ReplaceVPNGatewayMemberOptions) SetPrivateIP(privateIP VPNGatewayMemberPrivateIPPrototypeIntf) *ReplaceVPNGatewayMemberOptions {
+	_options.PrivateIP = privateIP
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *ReplaceVPNGatewayMemberOptions) SetHeaders(param map[string]string) *ReplaceVPNGatewayMemberOptions {
+	options.Headers = param
+	return options
+}
+
 // Reservation : Reservation struct
 type Reservation struct {
 	// The affinity policy to use for this reservation:
@@ -101849,6 +103115,83 @@ func UnmarshalReservedIPReference(m map[string]json.RawMessage, result interface
 	return
 }
 
+// ReservedIPReferenceVPNGatewayMemberContext : ReservedIPReferenceVPNGatewayMemberContext struct
+type ReservedIPReferenceVPNGatewayMemberContext struct {
+	// The IP address.
+	//
+	// If the address has not yet been selected, the value will be `0.0.0.0`.
+	//
+	// This property may [expand](https://cloud.ibm.com/apidocs/vpc#property-value-expansion) to support IPv6 addresses in
+	// the future.
+	Address *string `json:"address" validate:"required"`
+
+	// If present, this property indicates the referenced resource has been deleted, and provides
+	// some supplementary information.
+	Deleted *Deleted `json:"deleted,omitempty"`
+
+	// The URL for this reserved IP.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this reserved IP.
+	ID *string `json:"id" validate:"required"`
+
+	// The name for this reserved IP. The name is unique across all reserved IPs in a subnet.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+
+	Subnet *SubnetReference `json:"subnet" validate:"required"`
+}
+
+// Constants associated with the ReservedIPReferenceVPNGatewayMemberContext.ResourceType property.
+// The resource type.
+const (
+	ReservedIPReferenceVPNGatewayMemberContextResourceTypeSubnetReservedIPConst = "subnet_reserved_ip"
+)
+
+// UnmarshalReservedIPReferenceVPNGatewayMemberContext unmarshals an instance of ReservedIPReferenceVPNGatewayMemberContext from the specified map of raw messages.
+func UnmarshalReservedIPReferenceVPNGatewayMemberContext(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(ReservedIPReferenceVPNGatewayMemberContext)
+	err = core.UnmarshalPrimitive(m, "address", &obj.Address)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "address-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "deleted", &obj.Deleted, UnmarshalDeleted)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "deleted-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
 // ReservedIPTarget : The target this reserved IP is bound to.
 //
 // If absent, this reserved IP is provider-owned or unbound.
@@ -101947,13 +103290,13 @@ func UnmarshalReservedIPTarget(m map[string]json.RawMessage, result interface{})
 // - ReservedIPTargetPrototypeEndpointGatewayIdentity
 // - ReservedIPTargetPrototypeVirtualNetworkInterfaceIdentity
 type ReservedIPTargetPrototype struct {
-	// The unique identifier for this endpoint gateway.
+	// The unique identifier for this endpoint gateway or the unique identifier for this virtual network interface.
 	ID *string `json:"id,omitempty"`
 
-	// The CRN for this endpoint gateway.
+	// The CRN for this endpoint gateway or the CRN for this virtual network interface.
 	CRN *string `json:"crn,omitempty"`
 
-	// The URL for this endpoint gateway.
+	// The URL for this endpoint gateway or the URL for this virtual network interface.
 	Href *string `json:"href,omitempty"`
 }
 
@@ -103902,6 +105245,7 @@ const (
 	SecurityGroupRuleProtocolIpv6NoNextConst   = "ipv6_no_next"
 	SecurityGroupRuleProtocolIpv6RouteConst    = "ipv6_route"
 	SecurityGroupRuleProtocolL2tpConst         = "l2tp"
+	SecurityGroupRuleProtocolNumber0Const      = "number_0"
 	SecurityGroupRuleProtocolNumber10Const     = "number_10"
 	SecurityGroupRuleProtocolNumber100Const    = "number_100"
 	SecurityGroupRuleProtocolNumber101Const    = "number_101"
@@ -103938,6 +105282,7 @@ const (
 	SecurityGroupRuleProtocolNumber131Const    = "number_131"
 	SecurityGroupRuleProtocolNumber133Const    = "number_133"
 	SecurityGroupRuleProtocolNumber134Const    = "number_134"
+	SecurityGroupRuleProtocolNumber135Const    = "number_135"
 	SecurityGroupRuleProtocolNumber136Const    = "number_136"
 	SecurityGroupRuleProtocolNumber137Const    = "number_137"
 	SecurityGroupRuleProtocolNumber138Const    = "number_138"
@@ -104088,6 +105433,8 @@ const (
 	SecurityGroupRuleProtocolNumber40Const     = "number_40"
 	SecurityGroupRuleProtocolNumber41Const     = "number_41"
 	SecurityGroupRuleProtocolNumber42Const     = "number_42"
+	SecurityGroupRuleProtocolNumber43Const     = "number_43"
+	SecurityGroupRuleProtocolNumber44Const     = "number_44"
 	SecurityGroupRuleProtocolNumber45Const     = "number_45"
 	SecurityGroupRuleProtocolNumber48Const     = "number_48"
 	SecurityGroupRuleProtocolNumber49Const     = "number_49"
@@ -104098,6 +105445,9 @@ const (
 	SecurityGroupRuleProtocolNumber55Const     = "number_55"
 	SecurityGroupRuleProtocolNumber56Const     = "number_56"
 	SecurityGroupRuleProtocolNumber57Const     = "number_57"
+	SecurityGroupRuleProtocolNumber58Const     = "number_58"
+	SecurityGroupRuleProtocolNumber59Const     = "number_59"
+	SecurityGroupRuleProtocolNumber60Const     = "number_60"
 	SecurityGroupRuleProtocolNumber61Const     = "number_61"
 	SecurityGroupRuleProtocolNumber62Const     = "number_62"
 	SecurityGroupRuleProtocolNumber63Const     = "number_63"
@@ -104246,6 +105596,11 @@ func UnmarshalSecurityGroupRule(m map[string]json.RawMessage, result interface{}
 			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividualIPv6-error", common.GetComponentInfo())
 		}
 	} else if discValue == "l2tp" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_0" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -104426,6 +105781,11 @@ func UnmarshalSecurityGroupRule(m map[string]json.RawMessage, result interface{}
 			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
 	} else if discValue == "number_134" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_135" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -105180,6 +106540,16 @@ func UnmarshalSecurityGroupRule(m map[string]json.RawMessage, result interface{}
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
+	} else if discValue == "number_43" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_44" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
 	} else if discValue == "number_45" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
 		if err != nil {
@@ -105226,6 +106596,21 @@ func UnmarshalSecurityGroupRule(m map[string]json.RawMessage, result interface{}
 			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
 		}
 	} else if discValue == "number_57" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_58" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_59" {
+		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
+		if err != nil {
+			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
+		}
+	} else if discValue == "number_60" {
 		err = core.UnmarshalModel(m, "", result, UnmarshalSecurityGroupRuleProtocolIndividual)
 		if err != nil {
 			err = core.SDKErrorf(err, "", "unmarshal-SecurityGroupRuleProtocolIndividual-error", common.GetComponentInfo())
@@ -105636,8 +107021,9 @@ type SecurityGroupRulePatch struct {
 	// The direction of traffic to allow.
 	Direction *string `json:"direction,omitempty"`
 
-	// The IP version to allow. The format of `local.address`, `remote.address`,
-	// `local.cidr_block` or `remote.cidr_block` must match this property, if they are used.
+	// The IP version to allow. If specified, `ip_version` must match the current address version, and `ip_version` cannot
+	// change. The format of `local.address`,
+	// `remote.address`, `local.cidr_block` or `remote.cidr_block` must match this property, if they are used.
 	//
 	// If `remote` references a security group, then this rule will only apply to IP addresses in that group matching this
 	// IP version.
@@ -105688,8 +107074,9 @@ const (
 )
 
 // Constants associated with the SecurityGroupRulePatch.IPVersion property.
-// The IP version to allow. The format of `local.address`, `remote.address`,
-// `local.cidr_block` or `remote.cidr_block` must match this property, if they are used.
+// The IP version to allow. If specified, `ip_version` must match the current address version, and `ip_version` cannot
+// change. The format of `local.address`,
+// `remote.address`, `local.cidr_block` or `remote.cidr_block` must match this property, if they are used.
 //
 // If `remote` references a security group, then this rule will only apply to IP addresses in that group matching this
 // IP version.
@@ -105797,8 +107184,9 @@ type SecurityGroupRulePrototype struct {
 	// The direction of traffic to allow.
 	Direction *string `json:"direction" validate:"required"`
 
-	// The IP version to allow. The format of `local.address`, `remote.address`,
-	// `local.cidr_block` or `remote.cidr_block` must match this property, if they are used.
+	// The IP version to allow. If specified, `ip_version` must match the current address version, and `ip_version` cannot
+	// change. The format of `local.address`,
+	// `remote.address`, `local.cidr_block` or `remote.cidr_block` must match this property, if they are used.
 	//
 	// If `remote` references a security group, then this rule will only apply to IP addresses in that group matching this
 	// IP version.
@@ -105858,8 +107246,9 @@ const (
 )
 
 // Constants associated with the SecurityGroupRulePrototype.IPVersion property.
-// The IP version to allow. The format of `local.address`, `remote.address`,
-// `local.cidr_block` or `remote.cidr_block` must match this property, if they are used.
+// The IP version to allow. If specified, `ip_version` must match the current address version, and `ip_version` cannot
+// change. The format of `local.address`,
+// `remote.address`, `local.cidr_block` or `remote.cidr_block` must match this property, if they are used.
 //
 // If `remote` references a security group, then this rule will only apply to IP addresses in that group matching this
 // IP version.
@@ -105886,6 +107275,7 @@ const (
 	SecurityGroupRulePrototypeProtocolIpv6NoNextConst   = "ipv6_no_next"
 	SecurityGroupRulePrototypeProtocolIpv6RouteConst    = "ipv6_route"
 	SecurityGroupRulePrototypeProtocolL2tpConst         = "l2tp"
+	SecurityGroupRulePrototypeProtocolNumber0Const      = "number_0"
 	SecurityGroupRulePrototypeProtocolNumber10Const     = "number_10"
 	SecurityGroupRulePrototypeProtocolNumber100Const    = "number_100"
 	SecurityGroupRulePrototypeProtocolNumber101Const    = "number_101"
@@ -105922,6 +107312,7 @@ const (
 	SecurityGroupRulePrototypeProtocolNumber131Const    = "number_131"
 	SecurityGroupRulePrototypeProtocolNumber133Const    = "number_133"
 	SecurityGroupRulePrototypeProtocolNumber134Const    = "number_134"
+	SecurityGroupRulePrototypeProtocolNumber135Const    = "number_135"
 	SecurityGroupRulePrototypeProtocolNumber136Const    = "number_136"
 	SecurityGroupRulePrototypeProtocolNumber137Const    = "number_137"
 	SecurityGroupRulePrototypeProtocolNumber138Const    = "number_138"
@@ -106072,6 +107463,8 @@ const (
 	SecurityGroupRulePrototypeProtocolNumber40Const     = "number_40"
 	SecurityGroupRulePrototypeProtocolNumber41Const     = "number_41"
 	SecurityGroupRulePrototypeProtocolNumber42Const     = "number_42"
+	SecurityGroupRulePrototypeProtocolNumber43Const     = "number_43"
+	SecurityGroupRulePrototypeProtocolNumber44Const     = "number_44"
 	SecurityGroupRulePrototypeProtocolNumber45Const     = "number_45"
 	SecurityGroupRulePrototypeProtocolNumber48Const     = "number_48"
 	SecurityGroupRulePrototypeProtocolNumber49Const     = "number_49"
@@ -106082,6 +107475,9 @@ const (
 	SecurityGroupRulePrototypeProtocolNumber55Const     = "number_55"
 	SecurityGroupRulePrototypeProtocolNumber56Const     = "number_56"
 	SecurityGroupRulePrototypeProtocolNumber57Const     = "number_57"
+	SecurityGroupRulePrototypeProtocolNumber58Const     = "number_58"
+	SecurityGroupRulePrototypeProtocolNumber59Const     = "number_59"
+	SecurityGroupRulePrototypeProtocolNumber60Const     = "number_60"
 	SecurityGroupRulePrototypeProtocolNumber61Const     = "number_61"
 	SecurityGroupRulePrototypeProtocolNumber62Const     = "number_62"
 	SecurityGroupRulePrototypeProtocolNumber63Const     = "number_63"
@@ -106507,8 +107903,8 @@ func (resp *SecurityGroupTargetCollection) GetNextStart() (*string, error) {
 // - SecurityGroupTargetReferenceEndpointGatewayReference
 // - SecurityGroupTargetReferenceLoadBalancerReference
 // - SecurityGroupTargetReferenceNetworkInterfaceReferenceTargetContext
-// - SecurityGroupTargetReferenceVirtualNetworkInterfaceReference
 // - SecurityGroupTargetReferenceVPNServerReference
+// - SecurityGroupTargetReferenceVirtualNetworkInterfaceReference
 type SecurityGroupTargetReference struct {
 	// If present, this property indicates the referenced resource has been deleted, and provides
 	// some supplementary information.
@@ -110607,6 +112003,9 @@ type Snapshot struct {
 	// If present, the snapshot consistency group which created this snapshot.
 	SnapshotConsistencyGroup *SnapshotConsistencyGroupReference `json:"snapshot_consistency_group,omitempty"`
 
+	// The software attachments for this snapshot.
+	SoftwareAttachments []SnapshotSoftwareAttachmentReference `json:"software_attachments" validate:"required"`
+
 	// If present, the image from which the data on this snapshot was most directly
 	// provisioned.
 	SourceImage *ImageReference `json:"source_image,omitempty"`
@@ -110778,6 +112177,11 @@ func UnmarshalSnapshot(m map[string]json.RawMessage, result interface{}) (err er
 	err = core.UnmarshalModel(m, "snapshot_consistency_group", &obj.SnapshotConsistencyGroup, UnmarshalSnapshotConsistencyGroupReference)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "snapshot_consistency_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "software_attachments", &obj.SoftwareAttachments, UnmarshalSnapshotSoftwareAttachmentReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "software_attachments-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "source_image", &obj.SourceImage, UnmarshalImageReference)
@@ -112026,6 +113430,277 @@ func UnmarshalSnapshotRemote(m map[string]json.RawMessage, result interface{}) (
 	err = core.UnmarshalModel(m, "region", &obj.Region, UnmarshalRegionReference)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "region-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SnapshotSoftwareAttachment : SnapshotSoftwareAttachment struct
+type SnapshotSoftwareAttachment struct {
+	// The [catalog](https://cloud.ibm.com/docs/account?topic=account-restrict-by-user)
+	// offering for this snapshot software attachment. May be absent if
+	// `software_attachment.lifecycle_state` is not `stable`.
+	CatalogOffering *SnapshotSoftwareAttachmentCatalogOffering `json:"catalog_offering,omitempty"`
+
+	// The date and time that the snapshot software attachment was created.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// The entitlement for the snapshot software attachment's licensable software.
+	Entitlement *SnapshotSoftwareAttachmentEntitlement `json:"entitlement,omitempty"`
+
+	// The URL for this snapshot software attachment.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this snapshot software attachment.
+	ID *string `json:"id" validate:"required"`
+
+	// The name for this snapshot software attachment. The name is unique across all software attachments for the snapshot.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+}
+
+// Constants associated with the SnapshotSoftwareAttachment.ResourceType property.
+// The resource type.
+const (
+	SnapshotSoftwareAttachmentResourceTypeSnapshotSoftwareAttachmentConst = "snapshot_software_attachment"
+)
+
+// UnmarshalSnapshotSoftwareAttachment unmarshals an instance of SnapshotSoftwareAttachment from the specified map of raw messages.
+func UnmarshalSnapshotSoftwareAttachment(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SnapshotSoftwareAttachment)
+	err = core.UnmarshalModel(m, "catalog_offering", &obj.CatalogOffering, UnmarshalSnapshotSoftwareAttachmentCatalogOffering)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "catalog_offering-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "entitlement", &obj.Entitlement, UnmarshalSnapshotSoftwareAttachmentEntitlement)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "entitlement-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SnapshotSoftwareAttachmentCatalogOffering : The [catalog](https://cloud.ibm.com/docs/account?topic=account-restrict-by-user) offering for this snapshot software
+// attachment. May be absent if
+// `software_attachment.lifecycle_state` is not `stable`.
+type SnapshotSoftwareAttachmentCatalogOffering struct {
+	// The billing plan for the catalog offering version associated with this snapshot software
+	// attachment.
+	//
+	// If absent, no billing plan is associated with the catalog offering version (free).
+	Plan *CatalogOfferingVersionPlanReference `json:"plan,omitempty"`
+
+	// The catalog offering version associated with this snapshot software attachment.
+	Version *CatalogOfferingVersionReference `json:"version" validate:"required"`
+}
+
+// UnmarshalSnapshotSoftwareAttachmentCatalogOffering unmarshals an instance of SnapshotSoftwareAttachmentCatalogOffering from the specified map of raw messages.
+func UnmarshalSnapshotSoftwareAttachmentCatalogOffering(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SnapshotSoftwareAttachmentCatalogOffering)
+	err = core.UnmarshalModel(m, "plan", &obj.Plan, UnmarshalCatalogOfferingVersionPlanReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "plan-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "version", &obj.Version, UnmarshalCatalogOfferingVersionReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "version-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SnapshotSoftwareAttachmentCollection : SnapshotSoftwareAttachmentCollection struct
+type SnapshotSoftwareAttachmentCollection struct {
+	// The software attachments for the snapshot.
+	SoftwareAttachments []SnapshotSoftwareAttachment `json:"software_attachments" validate:"required"`
+}
+
+// UnmarshalSnapshotSoftwareAttachmentCollection unmarshals an instance of SnapshotSoftwareAttachmentCollection from the specified map of raw messages.
+func UnmarshalSnapshotSoftwareAttachmentCollection(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SnapshotSoftwareAttachmentCollection)
+	err = core.UnmarshalModel(m, "software_attachments", &obj.SoftwareAttachments, UnmarshalSnapshotSoftwareAttachment)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "software_attachments-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SnapshotSoftwareAttachmentEntitlement : The entitlement for the snapshot software attachment's licensable software.
+type SnapshotSoftwareAttachmentEntitlement struct {
+	// The licensable software for this snapshot software attachment entitlement. The software will be licensed when an
+	// instance is provisioned from this snapshot.
+	LicensableSoftware []SnapshotSoftwareAttachmentEntitlementLicensableSoftware `json:"licensable_software" validate:"required"`
+}
+
+// UnmarshalSnapshotSoftwareAttachmentEntitlement unmarshals an instance of SnapshotSoftwareAttachmentEntitlement from the specified map of raw messages.
+func UnmarshalSnapshotSoftwareAttachmentEntitlement(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SnapshotSoftwareAttachmentEntitlement)
+	err = core.UnmarshalModel(m, "licensable_software", &obj.LicensableSoftware, UnmarshalSnapshotSoftwareAttachmentEntitlementLicensableSoftware)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "licensable_software-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SnapshotSoftwareAttachmentEntitlementLicensableSoftware : The licensable software for this snapshot software attachment's entitlement.
+type SnapshotSoftwareAttachmentEntitlementLicensableSoftware struct {
+	// The SKU for this licensable software.
+	Sku *string `json:"sku" validate:"required"`
+
+	Vendor *SnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor `json:"vendor" validate:"required"`
+}
+
+// UnmarshalSnapshotSoftwareAttachmentEntitlementLicensableSoftware unmarshals an instance of SnapshotSoftwareAttachmentEntitlementLicensableSoftware from the specified map of raw messages.
+func UnmarshalSnapshotSoftwareAttachmentEntitlementLicensableSoftware(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SnapshotSoftwareAttachmentEntitlementLicensableSoftware)
+	err = core.UnmarshalPrimitive(m, "sku", &obj.Sku)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "sku-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "vendor", &obj.Vendor, UnmarshalSnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "vendor-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor : SnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor struct
+type SnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor struct {
+	// The name of the vendor providing this licensable software.
+	Name *string `json:"name" validate:"required"`
+}
+
+// UnmarshalSnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor unmarshals an instance of SnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor from the specified map of raw messages.
+func UnmarshalSnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SnapshotSoftwareAttachmentEntitlementLicensableSoftwareVendor)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// SnapshotSoftwareAttachmentPatch : SnapshotSoftwareAttachmentPatch struct
+type SnapshotSoftwareAttachmentPatch struct {
+	// The name for this snapshot software attachment. The name must not be used by another software attachment for this
+	// snapshot.
+	Name *string `json:"name,omitempty"`
+}
+
+// UnmarshalSnapshotSoftwareAttachmentPatch unmarshals an instance of SnapshotSoftwareAttachmentPatch from the specified map of raw messages.
+func UnmarshalSnapshotSoftwareAttachmentPatch(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SnapshotSoftwareAttachmentPatch)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// AsPatch returns a generic map representation of the SnapshotSoftwareAttachmentPatch
+func (snapshotSoftwareAttachmentPatch *SnapshotSoftwareAttachmentPatch) AsPatch() (_patch map[string]interface{}, err error) {
+	_patch = map[string]interface{}{}
+	if !core.IsNil(snapshotSoftwareAttachmentPatch.Name) {
+		_patch["name"] = snapshotSoftwareAttachmentPatch.Name
+	}
+
+	return
+}
+
+// SnapshotSoftwareAttachmentReference : SnapshotSoftwareAttachmentReference struct
+type SnapshotSoftwareAttachmentReference struct {
+	// If present, this property indicates the referenced resource has been deleted, and provides
+	// some supplementary information.
+	Deleted *Deleted `json:"deleted,omitempty"`
+
+	// The URL for this snapshot software attachment.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this snapshot software attachment.
+	ID *string `json:"id" validate:"required"`
+
+	// The name for this snapshot software attachment. The name is unique across all software attachments for the snapshot.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+}
+
+// Constants associated with the SnapshotSoftwareAttachmentReference.ResourceType property.
+// The resource type.
+const (
+	SnapshotSoftwareAttachmentReferenceResourceTypeSnapshotSoftwareAttachmentConst = "snapshot_software_attachment"
+)
+
+// UnmarshalSnapshotSoftwareAttachmentReference unmarshals an instance of SnapshotSoftwareAttachmentReference from the specified map of raw messages.
+func UnmarshalSnapshotSoftwareAttachmentReference(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(SnapshotSoftwareAttachmentReference)
+	err = core.UnmarshalModel(m, "deleted", &obj.Deleted, UnmarshalDeleted)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "deleted-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -115634,6 +117309,54 @@ func (options *UpdateSnapshotOptions) SetHeaders(param map[string]string) *Updat
 	return options
 }
 
+// UpdateSnapshotSoftwareAttachmentOptions : The UpdateSnapshotSoftwareAttachment options.
+type UpdateSnapshotSoftwareAttachmentOptions struct {
+	// The snapshot identifier.
+	SnapshotID *string `json:"snapshot_id" validate:"required,ne="`
+
+	// The snapshot software attachment identifier.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// The snapshot software attachment patch.
+	SnapshotSoftwareAttachmentPatch map[string]interface{} `json:"SnapshotSoftwareAttachment_patch" validate:"required"`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewUpdateSnapshotSoftwareAttachmentOptions : Instantiate UpdateSnapshotSoftwareAttachmentOptions
+func (*VpcV1) NewUpdateSnapshotSoftwareAttachmentOptions(snapshotID string, id string, snapshotSoftwareAttachmentPatch map[string]interface{}) *UpdateSnapshotSoftwareAttachmentOptions {
+	return &UpdateSnapshotSoftwareAttachmentOptions{
+		SnapshotID:                      core.StringPtr(snapshotID),
+		ID:                              core.StringPtr(id),
+		SnapshotSoftwareAttachmentPatch: snapshotSoftwareAttachmentPatch,
+	}
+}
+
+// SetSnapshotID : Allow user to set SnapshotID
+func (_options *UpdateSnapshotSoftwareAttachmentOptions) SetSnapshotID(snapshotID string) *UpdateSnapshotSoftwareAttachmentOptions {
+	_options.SnapshotID = core.StringPtr(snapshotID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *UpdateSnapshotSoftwareAttachmentOptions) SetID(id string) *UpdateSnapshotSoftwareAttachmentOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetSnapshotSoftwareAttachmentPatch : Allow user to set SnapshotSoftwareAttachmentPatch
+func (_options *UpdateSnapshotSoftwareAttachmentOptions) SetSnapshotSoftwareAttachmentPatch(snapshotSoftwareAttachmentPatch map[string]interface{}) *UpdateSnapshotSoftwareAttachmentOptions {
+	_options.SnapshotSoftwareAttachmentPatch = snapshotSoftwareAttachmentPatch
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *UpdateSnapshotSoftwareAttachmentOptions) SetHeaders(param map[string]string) *UpdateSnapshotSoftwareAttachmentOptions {
+	options.Headers = param
+	return options
+}
+
 // UpdateSubnetOptions : The UpdateSubnet options.
 type UpdateSubnetOptions struct {
 	// The subnet identifier.
@@ -116040,6 +117763,54 @@ func (_options *UpdateVolumeOptions) SetIfMatch(ifMatch string) *UpdateVolumeOpt
 
 // SetHeaders : Allow user to set Headers
 func (options *UpdateVolumeOptions) SetHeaders(param map[string]string) *UpdateVolumeOptions {
+	options.Headers = param
+	return options
+}
+
+// UpdateVolumeSoftwareAttachmentOptions : The UpdateVolumeSoftwareAttachment options.
+type UpdateVolumeSoftwareAttachmentOptions struct {
+	// The volume identifier.
+	VolumeID *string `json:"volume_id" validate:"required,ne="`
+
+	// The volume software attachment identifier.
+	ID *string `json:"id" validate:"required,ne="`
+
+	// The volume software attachment patch.
+	VolumeSoftwareAttachmentPatch map[string]interface{} `json:"VolumeSoftwareAttachment_patch" validate:"required"`
+
+	// Allows users to set headers on API requests.
+	Headers map[string]string
+}
+
+// NewUpdateVolumeSoftwareAttachmentOptions : Instantiate UpdateVolumeSoftwareAttachmentOptions
+func (*VpcV1) NewUpdateVolumeSoftwareAttachmentOptions(volumeID string, id string, volumeSoftwareAttachmentPatch map[string]interface{}) *UpdateVolumeSoftwareAttachmentOptions {
+	return &UpdateVolumeSoftwareAttachmentOptions{
+		VolumeID:                      core.StringPtr(volumeID),
+		ID:                            core.StringPtr(id),
+		VolumeSoftwareAttachmentPatch: volumeSoftwareAttachmentPatch,
+	}
+}
+
+// SetVolumeID : Allow user to set VolumeID
+func (_options *UpdateVolumeSoftwareAttachmentOptions) SetVolumeID(volumeID string) *UpdateVolumeSoftwareAttachmentOptions {
+	_options.VolumeID = core.StringPtr(volumeID)
+	return _options
+}
+
+// SetID : Allow user to set ID
+func (_options *UpdateVolumeSoftwareAttachmentOptions) SetID(id string) *UpdateVolumeSoftwareAttachmentOptions {
+	_options.ID = core.StringPtr(id)
+	return _options
+}
+
+// SetVolumeSoftwareAttachmentPatch : Allow user to set VolumeSoftwareAttachmentPatch
+func (_options *UpdateVolumeSoftwareAttachmentOptions) SetVolumeSoftwareAttachmentPatch(volumeSoftwareAttachmentPatch map[string]interface{}) *UpdateVolumeSoftwareAttachmentOptions {
+	_options.VolumeSoftwareAttachmentPatch = volumeSoftwareAttachmentPatch
+	return _options
+}
+
+// SetHeaders : Allow user to set Headers
+func (options *UpdateVolumeSoftwareAttachmentOptions) SetHeaders(param map[string]string) *UpdateVolumeSoftwareAttachmentOptions {
 	options.Headers = param
 	return options
 }
@@ -118035,8 +119806,8 @@ func UnmarshalVPCRemote(m map[string]json.RawMessage, result interface{}) (err e
 
 // VPNGateway : VPNGateway struct
 // Models which "extend" this model:
-// - VPNGatewayPolicyMode
-// - VPNGatewayRouteMode
+// - VPNGatewayRegionalAvailabilityMode
+// - VPNGatewayZonalAvailabilityMode
 type VPNGateway struct {
 	// The connections for this VPN gateway.
 	Connections []VPNGatewayConnectionReference `json:"connections" validate:"required"`
@@ -118083,13 +119854,15 @@ type VPNGateway struct {
 	// The resource type.
 	ResourceType *string `json:"resource_type" validate:"required"`
 
-	Subnet *SubnetReference `json:"subnet" validate:"required"`
+	Subnet *SubnetReference `json:"subnet,omitempty"`
 
 	// The VPC this VPN gateway resides in.
 	VPC *VPCReference `json:"vpc" validate:"required"`
 
-	// The mode for this VPN gateway.
-	Mode *string `json:"mode,omitempty"`
+	// The availability mode of the VPN gateway:
+	// - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+	//   provides zone-level redundancy.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
 
 	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
 	// advertise routes with these CIDRs as route destinations.
@@ -118097,6 +119870,9 @@ type VPNGateway struct {
 
 	// The local autonomous system number (ASN) for this VPN gateway and its connections.
 	LocalAsn *int64 `json:"local_asn,omitempty"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode,omitempty"`
 }
 
 // Constants associated with the VPNGateway.HealthState property.
@@ -118132,10 +119908,18 @@ const (
 	VPNGatewayResourceTypeVPNGatewayConst = "vpn_gateway"
 )
 
+// Constants associated with the VPNGateway.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+//     provides zone-level redundancy.
+const (
+	VPNGatewayAvailabilityModeRegionalConst = "regional"
+)
+
 // Constants associated with the VPNGateway.Mode property.
 // The mode for this VPN gateway.
 const (
-	VPNGatewayModePolicyConst = "policy"
+	VPNGatewayModeRouteConst = "route"
 )
 
 func (*VPNGateway) isaVPNGateway() bool {
@@ -118224,9 +120008,9 @@ func UnmarshalVPNGateway(m map[string]json.RawMessage, result interface{}) (err 
 		err = core.SDKErrorf(err, "", "vpc-error", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
 	if err != nil {
-		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
@@ -118237,6 +120021,11 @@ func UnmarshalVPNGateway(m map[string]json.RawMessage, result interface{}) (err 
 	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -118393,8 +120182,13 @@ type VPNGatewayConnection struct {
 	StatusReasons []VPNGatewayConnectionStatusReason `json:"status_reasons" validate:"required"`
 
 	// Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-	// route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-	// `public_ip` address.
+	// route's next hop is a VPN connection.
+	//
+	// For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower `public_ip`
+	// address.
+	//
+	// For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+	// only the first member of the VPN gateway handles all the traffic (deterministic mode).
 	DistributeTraffic *bool `json:"distribute_traffic,omitempty"`
 
 	Local *VPNGatewayConnectionStaticRouteModeLocal `json:"local,omitempty"`
@@ -119281,8 +121075,15 @@ type VPNGatewayConnectionPatch struct {
 	DeadPeerDetection *VPNGatewayConnectionDpdPatch `json:"dead_peer_detection,omitempty"`
 
 	// Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-	// route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-	// `public_ip` address. Before enabling it on VPN connections to on-prem private networks, review
+	// route's next hop is a VPN connection.
+	//
+	// For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower `public_ip`
+	// address.
+	//
+	// For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+	// only the first member of the VPN gateway handles all the traffic (deterministic mode).
+	//
+	// Before enabling it on VPN connections to on-prem private networks, review
 	// [distributing traffic
 	// restrictions](https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-limitations#distributing-traffic-restrictions).
 	//
@@ -119459,10 +121260,11 @@ func (vpnGatewayConnectionPatch *VPNGatewayConnectionPatch) AsPatch() (_patch ma
 // - VPNGatewayConnectionPeerPatchVPNGatewayConnectionPolicyModePeerPatch
 // - VPNGatewayConnectionPeerPatchVPNGatewayConnectionDynamicRouteModePeerPatch
 type VPNGatewayConnectionPeerPatch struct {
-	// The IP address of the peer VPN gateway for this connection.
+	// The IP address of the peer VPN gateway for this connection or the IP address of the peer VPN gateway for this
+	// connection.
 	Address *string `json:"address,omitempty"`
 
-	// The FQDN of the peer VPN gateway for this connection.
+	// The FQDN of the peer VPN gateway for this connection or the FQDN of the peer VPN gateway for this connection.
 	Fqdn *string `json:"fqdn,omitempty"`
 
 	// The peer autonomous system number (ASN) for this VPN gateway connection. The ASN values in the
@@ -119755,8 +121557,15 @@ type VPNGatewayConnectionPrototype struct {
 	Psk *string `json:"psk" validate:"required"`
 
 	// Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-	// route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-	// `public_ip` address. Before enabling it on VPN connections to on-prem private networks, review
+	// route's next hop is a VPN connection.
+	//
+	// For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower `public_ip`
+	// address.
+	//
+	// For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+	// only the first member of the VPN gateway handles all the traffic (deterministic mode).
+	//
+	// Before enabling it on VPN connections to on-prem private networks, review
 	// [distributing traffic
 	// restrictions](https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-limitations#distributing-traffic-restrictions).
 	DistributeTraffic *bool `json:"distribute_traffic,omitempty"`
@@ -120468,6 +122277,12 @@ type VPNGatewayMember struct {
 	//    health state of `inapplicable`. A `pending` resource may also have this state.
 	HealthState *string `json:"health_state" validate:"required"`
 
+	// The URL for this VPN gateway member.
+	Href *string `json:"href,omitempty"`
+
+	// The unique identifier for this VPN gateway member.
+	ID *string `json:"id,omitempty"`
+
 	// The reasons for the current `lifecycle_state` (if any).
 	LifecycleReasons []VPNGatewayMemberLifecycleReason `json:"lifecycle_reasons" validate:"required"`
 
@@ -120477,7 +122292,7 @@ type VPNGatewayMember struct {
 	// The reserved IP address assigned to the VPN gateway member.
 	//
 	// This property will be present only when the VPN gateway status is `available`.
-	PrivateIP *ReservedIPReference `json:"private_ip" validate:"required"`
+	PrivateIP *ReservedIPReferenceVPNGatewayMemberContext `json:"private_ip" validate:"required"`
 
 	// The public IP address assigned to the VPN gateway member.
 	PublicIP *IP `json:"public_ip" validate:"required"`
@@ -120539,6 +122354,16 @@ func UnmarshalVPNGatewayMember(m map[string]json.RawMessage, result interface{})
 		err = core.SDKErrorf(err, "", "health_state-error", common.GetComponentInfo())
 		return
 	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
 	err = core.UnmarshalModel(m, "lifecycle_reasons", &obj.LifecycleReasons, UnmarshalVPNGatewayMemberLifecycleReason)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "lifecycle_reasons-error", common.GetComponentInfo())
@@ -120549,7 +122374,7 @@ func UnmarshalVPNGatewayMember(m map[string]json.RawMessage, result interface{})
 		err = core.SDKErrorf(err, "", "lifecycle_state-error", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(m, "private_ip", &obj.PrivateIP, UnmarshalReservedIPReference)
+	err = core.UnmarshalModel(m, "private_ip", &obj.PrivateIP, UnmarshalReservedIPReferenceVPNGatewayMemberContext)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "private_ip-error", common.GetComponentInfo())
 		return
@@ -120562,6 +122387,57 @@ func UnmarshalVPNGatewayMember(m map[string]json.RawMessage, result interface{})
 	err = core.UnmarshalPrimitive(m, "role", &obj.Role)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "role-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayMemberCollection : VPNGatewayMemberCollection struct
+type VPNGatewayMemberCollection struct {
+	// A link to the first page of resources.
+	First *PageLink `json:"first" validate:"required"`
+
+	// The maximum number of resources that can be returned by the request.
+	Limit *int64 `json:"limit" validate:"required"`
+
+	// The members for the VPN gateway.
+	Members []VPNGatewayMember `json:"members" validate:"required"`
+
+	// A link to the next page of resources. This property is present for all pages
+	// except the last page.
+	Next *PageLink `json:"next,omitempty"`
+
+	// The total number of resources across all pages.
+	TotalCount *int64 `json:"total_count" validate:"required"`
+}
+
+// UnmarshalVPNGatewayMemberCollection unmarshals an instance of VPNGatewayMemberCollection from the specified map of raw messages.
+func UnmarshalVPNGatewayMemberCollection(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayMemberCollection)
+	err = core.UnmarshalModel(m, "first", &obj.First, UnmarshalPageLink)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "first-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "limit", &obj.Limit)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "limit-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMember)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "next", &obj.Next, UnmarshalPageLink)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "next-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "total_count", &obj.TotalCount)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "total_count-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -120674,8 +122550,73 @@ func UnmarshalVPNGatewayMemberLifecycleReason(m map[string]json.RawMessage, resu
 	return
 }
 
+// VPNGatewayMemberPrivateIPPrototype : VPNGatewayMemberPrivateIPPrototype struct
+// Models which "extend" this model:
+// - VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext
+type VPNGatewayMemberPrivateIPPrototype struct {
+	// Identifies a subnet by a unique property.
+	Subnet SubnetIdentityIntf `json:"subnet,omitempty"`
+}
+
+func (*VPNGatewayMemberPrivateIPPrototype) isaVPNGatewayMemberPrivateIPPrototype() bool {
+	return true
+}
+
+type VPNGatewayMemberPrivateIPPrototypeIntf interface {
+	isaVPNGatewayMemberPrivateIPPrototype() bool
+}
+
+// UnmarshalVPNGatewayMemberPrivateIPPrototype unmarshals an instance of VPNGatewayMemberPrivateIPPrototype from the specified map of raw messages.
+func UnmarshalVPNGatewayMemberPrivateIPPrototype(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayMemberPrivateIPPrototype)
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayMemberPrototype : VPNGatewayMemberPrototype struct
+type VPNGatewayMemberPrototype struct {
+	// The identity of the subnet the VPN Gateway member will reside in.
+	//
+	// A reserved IP will be allocated from the specified `subnet` and assigned to the VPN
+	// gateway member.
+	PrivateIP VPNGatewayMemberPrivateIPPrototypeIntf `json:"private_ip" validate:"required"`
+}
+
+// NewVPNGatewayMemberPrototype : Instantiate VPNGatewayMemberPrototype (Generic Model Constructor)
+func (*VpcV1) NewVPNGatewayMemberPrototype(privateIP VPNGatewayMemberPrivateIPPrototypeIntf) (_model *VPNGatewayMemberPrototype, err error) {
+	_model = &VPNGatewayMemberPrototype{
+		PrivateIP: privateIP,
+	}
+	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
+	return
+}
+
+// UnmarshalVPNGatewayMemberPrototype unmarshals an instance of VPNGatewayMemberPrototype from the specified map of raw messages.
+func UnmarshalVPNGatewayMemberPrototype(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayMemberPrototype)
+	err = core.UnmarshalModel(m, "private_ip", &obj.PrivateIP, UnmarshalVPNGatewayMemberPrivateIPPrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "private_ip-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
 // VPNGatewayPatch : VPNGatewayPatch struct
 type VPNGatewayPatch struct {
+	// The VPN gateway availability mode. Supported by route mode VPN gateways. Cannot be updated to `zonal`.
+	// - `regional`: The VPN gateway will allow members in multiple zones in the region.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
+
 	// The local autonomous system number (ASN) for this VPN gateway and its connections. The ASN values in the
 	// [restricted ASN list](
 	// https://cloud.ibm.com/docs/vpc?topic=vpc-planning-considerations-vpn#dynamic-route-based-considerations) are
@@ -120686,9 +122627,21 @@ type VPNGatewayPatch struct {
 	Name *string `json:"name,omitempty"`
 }
 
+// Constants associated with the VPNGatewayPatch.AvailabilityMode property.
+// The VPN gateway availability mode. Supported by route mode VPN gateways. Cannot be updated to `zonal`.
+// - `regional`: The VPN gateway will allow members in multiple zones in the region.
+const (
+	VPNGatewayPatchAvailabilityModeRegionalConst = "regional"
+)
+
 // UnmarshalVPNGatewayPatch unmarshals an instance of VPNGatewayPatch from the specified map of raw messages.
 func UnmarshalVPNGatewayPatch(m map[string]json.RawMessage, result interface{}) (err error) {
 	obj := new(VPNGatewayPatch)
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
 	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
@@ -120706,6 +122659,9 @@ func UnmarshalVPNGatewayPatch(m map[string]json.RawMessage, result interface{}) 
 // AsPatch returns a generic map representation of the VPNGatewayPatch
 func (vpnGatewayPatch *VPNGatewayPatch) AsPatch() (_patch map[string]interface{}, err error) {
 	_patch = map[string]interface{}{}
+	if !core.IsNil(vpnGatewayPatch.AvailabilityMode) {
+		_patch["availability_mode"] = vpnGatewayPatch.AvailabilityMode
+	}
 	if !core.IsNil(vpnGatewayPatch.LocalAsn) {
 		_patch["local_asn"] = vpnGatewayPatch.LocalAsn
 	}
@@ -120718,9 +122674,17 @@ func (vpnGatewayPatch *VPNGatewayPatch) AsPatch() (_patch map[string]interface{}
 
 // VPNGatewayPrototype : VPNGatewayPrototype struct
 // Models which "extend" this model:
-// - VPNGatewayPrototypeVPNGatewayRouteModePrototype
-// - VPNGatewayPrototypeVPNGatewayPolicyModePrototype
+// - VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember
+// - VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet
+// - VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember
 type VPNGatewayPrototype struct {
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	// - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+	//   provides zone-level redundancy.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
+
 	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
 	// will be a hyphenated list of randomly-selected words.
 	Name *string `json:"name,omitempty"`
@@ -120729,8 +122693,8 @@ type VPNGatewayPrototype struct {
 	// group](https://cloud.ibm.com/apidocs/resource-manager#introduction) will be used.
 	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
 
-	// Identifies a subnet by a unique property.
-	Subnet SubnetIdentityIntf `json:"subnet" validate:"required"`
+	// The members to use for the VPN gateway.
+	Members []VPNGatewayMemberPrototype `json:"members,omitempty"`
 
 	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
 	// advertise routes with these CIDRs as route destinations.
@@ -120744,7 +122708,21 @@ type VPNGatewayPrototype struct {
 
 	// The mode for this VPN gateway.
 	Mode *string `json:"mode,omitempty"`
+
+	// Identifies a subnet by a unique property.
+	Subnet SubnetIdentityIntf `json:"subnet,omitempty"`
 }
+
+// Constants associated with the VPNGatewayPrototype.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+//   - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+//     provides zone-level redundancy.
+const (
+	VPNGatewayPrototypeAvailabilityModeRegionalConst = "regional"
+	VPNGatewayPrototypeAvailabilityModeZonalConst    = "zonal"
+)
 
 // Constants associated with the VPNGatewayPrototype.Mode property.
 // The mode for this VPN gateway.
@@ -120763,6 +122741,11 @@ type VPNGatewayPrototypeIntf interface {
 // UnmarshalVPNGatewayPrototype unmarshals an instance of VPNGatewayPrototype from the specified map of raw messages.
 func UnmarshalVPNGatewayPrototype(m map[string]json.RawMessage, result interface{}) (err error) {
 	obj := new(VPNGatewayPrototype)
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
@@ -120773,9 +122756,9 @@ func UnmarshalVPNGatewayPrototype(m map[string]json.RawMessage, result interface
 		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetIdentity)
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMemberPrototype)
 	if err != nil {
-		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
@@ -120791,6 +122774,11 @@ func UnmarshalVPNGatewayPrototype(m map[string]json.RawMessage, result interface
 	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -123406,6 +125394,9 @@ type Volume struct {
 	// The resource type.
 	ResourceType *string `json:"resource_type" validate:"required"`
 
+	// The software attachments for this volume.
+	SoftwareAttachments []VolumeSoftwareAttachmentReference `json:"software_attachments" validate:"required"`
+
 	// The image from which this volume was created (this may be
 	// [deleted](https://cloud.ibm.com/apidocs/vpc#deleted-resources)).
 	// If absent, this volume was not created from an image.
@@ -123633,6 +125624,11 @@ func UnmarshalVolume(m map[string]json.RawMessage, result interface{}) (err erro
 	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "software_attachments", &obj.SoftwareAttachments, UnmarshalVolumeSoftwareAttachmentReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "software_attachments-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "source_image", &obj.SourceImage, UnmarshalImageReference)
@@ -124301,10 +126297,16 @@ type VolumeAttachmentPrototypeVolume struct {
 	UserTags []string `json:"user_tags,omitempty"`
 
 	// The capacity to use for the volume (in gigabytes). The specified value must be within the `capacity` range of the
-	// volume's profile.
+	// volume's profile or the capacity to use for the volume (in gigabytes). The specified value must be at least the
+	// snapshot's `minimum_capacity`, and must be within the `capacity` range of the volume's profile.
+	//
+	// If unspecified, the capacity will be the source snapshot's `minimum_capacity`.
 	Capacity *int64 `json:"capacity,omitempty"`
 
 	// The root key to use to wrap the data encryption key for the volume.
+	//
+	// If unspecified, the `encryption` type for the volume will be `provider_managed` or the root key to use to wrap the
+	// data encryption key for the volume.
 	//
 	// If unspecified, the `encryption` type for the volume will be `provider_managed`.
 	EncryptionKey EncryptionKeyIdentityIntf `json:"encryption_key,omitempty"`
@@ -126106,10 +128108,16 @@ type VolumePrototype struct {
 	Zone ZoneIdentityIntf `json:"zone" validate:"required"`
 
 	// The capacity to use for the volume (in gigabytes). The specified value must be within the `capacity` range of the
-	// volume's profile.
+	// volume's profile or the capacity to use for the volume (in gigabytes). The specified value must be at least the
+	// snapshot's `minimum_capacity`, and must be within the `capacity` range of the volume's profile.
+	//
+	// If unspecified, the capacity will be the source snapshot's `minimum_capacity`.
 	Capacity *int64 `json:"capacity,omitempty"`
 
 	// The root key to use to wrap the data encryption key for the volume.
+	//
+	// If unspecified, the `encryption` type for the volume will be `provider_managed` or the root key to use to wrap the
+	// data encryption key for the volume.
 	//
 	// If unspecified, the `encryption` type for the volume will be `provider_managed`.
 	EncryptionKey EncryptionKeyIdentityIntf `json:"encryption_key,omitempty"`
@@ -126608,6 +128616,277 @@ func UnmarshalVolumeRemote(m map[string]json.RawMessage, result interface{}) (er
 	err = core.UnmarshalModel(m, "region", &obj.Region, UnmarshalRegionReference)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "region-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VolumeSoftwareAttachment : VolumeSoftwareAttachment struct
+type VolumeSoftwareAttachment struct {
+	// The [catalog](https://cloud.ibm.com/docs/account?topic=account-restrict-by-user)
+	// offering for this volume software attachment. May be absent if
+	// `software_attachment.lifecycle_state` is not `stable`.
+	CatalogOffering *VolumeSoftwareAttachmentCatalogOffering `json:"catalog_offering,omitempty"`
+
+	// The date and time that the volume software attachment was created.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// The entitlement for the volume software attachment's licensable software.
+	Entitlement *VolumeSoftwareAttachmentEntitlement `json:"entitlement,omitempty"`
+
+	// The URL for this volume software attachment.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this volume software attachment.
+	ID *string `json:"id" validate:"required"`
+
+	// The name for this volume software attachment. The name is unique across all software attachments for the volume.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+}
+
+// Constants associated with the VolumeSoftwareAttachment.ResourceType property.
+// The resource type.
+const (
+	VolumeSoftwareAttachmentResourceTypeVolumeSoftwareAttachmentConst = "volume_software_attachment"
+)
+
+// UnmarshalVolumeSoftwareAttachment unmarshals an instance of VolumeSoftwareAttachment from the specified map of raw messages.
+func UnmarshalVolumeSoftwareAttachment(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VolumeSoftwareAttachment)
+	err = core.UnmarshalModel(m, "catalog_offering", &obj.CatalogOffering, UnmarshalVolumeSoftwareAttachmentCatalogOffering)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "catalog_offering-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "entitlement", &obj.Entitlement, UnmarshalVolumeSoftwareAttachmentEntitlement)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "entitlement-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VolumeSoftwareAttachmentCatalogOffering : The [catalog](https://cloud.ibm.com/docs/account?topic=account-restrict-by-user) offering for this volume software
+// attachment. May be absent if
+// `software_attachment.lifecycle_state` is not `stable`.
+type VolumeSoftwareAttachmentCatalogOffering struct {
+	// The billing plan for the catalog offering version associated with this volume software
+	// attachment.
+	//
+	// If absent, no billing plan is associated with the catalog offering version (free).
+	Plan *CatalogOfferingVersionPlanReference `json:"plan,omitempty"`
+
+	// The catalog offering version associated with this volume software attachment.
+	Version *CatalogOfferingVersionReference `json:"version" validate:"required"`
+}
+
+// UnmarshalVolumeSoftwareAttachmentCatalogOffering unmarshals an instance of VolumeSoftwareAttachmentCatalogOffering from the specified map of raw messages.
+func UnmarshalVolumeSoftwareAttachmentCatalogOffering(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VolumeSoftwareAttachmentCatalogOffering)
+	err = core.UnmarshalModel(m, "plan", &obj.Plan, UnmarshalCatalogOfferingVersionPlanReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "plan-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "version", &obj.Version, UnmarshalCatalogOfferingVersionReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "version-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VolumeSoftwareAttachmentCollection : VolumeSoftwareAttachmentCollection struct
+type VolumeSoftwareAttachmentCollection struct {
+	// The software attachments for the volume.
+	SoftwareAttachments []VolumeSoftwareAttachment `json:"software_attachments" validate:"required"`
+}
+
+// UnmarshalVolumeSoftwareAttachmentCollection unmarshals an instance of VolumeSoftwareAttachmentCollection from the specified map of raw messages.
+func UnmarshalVolumeSoftwareAttachmentCollection(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VolumeSoftwareAttachmentCollection)
+	err = core.UnmarshalModel(m, "software_attachments", &obj.SoftwareAttachments, UnmarshalVolumeSoftwareAttachment)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "software_attachments-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VolumeSoftwareAttachmentEntitlement : The entitlement for the volume software attachment's licensable software.
+type VolumeSoftwareAttachmentEntitlement struct {
+	// The licensable software for this volume software attachment entitlement. The software will be licensed when an
+	// instance is provisioned from this volume.
+	LicensableSoftware []VolumeSoftwareAttachmentEntitlementLicensableSoftware `json:"licensable_software" validate:"required"`
+}
+
+// UnmarshalVolumeSoftwareAttachmentEntitlement unmarshals an instance of VolumeSoftwareAttachmentEntitlement from the specified map of raw messages.
+func UnmarshalVolumeSoftwareAttachmentEntitlement(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VolumeSoftwareAttachmentEntitlement)
+	err = core.UnmarshalModel(m, "licensable_software", &obj.LicensableSoftware, UnmarshalVolumeSoftwareAttachmentEntitlementLicensableSoftware)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "licensable_software-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VolumeSoftwareAttachmentEntitlementLicensableSoftware : VolumeSoftwareAttachmentEntitlementLicensableSoftware struct
+type VolumeSoftwareAttachmentEntitlementLicensableSoftware struct {
+	// The SKU for this licensable software.
+	Sku *string `json:"sku" validate:"required"`
+
+	Vendor *VolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor `json:"vendor" validate:"required"`
+}
+
+// UnmarshalVolumeSoftwareAttachmentEntitlementLicensableSoftware unmarshals an instance of VolumeSoftwareAttachmentEntitlementLicensableSoftware from the specified map of raw messages.
+func UnmarshalVolumeSoftwareAttachmentEntitlementLicensableSoftware(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VolumeSoftwareAttachmentEntitlementLicensableSoftware)
+	err = core.UnmarshalPrimitive(m, "sku", &obj.Sku)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "sku-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "vendor", &obj.Vendor, UnmarshalVolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "vendor-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor : VolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor struct
+type VolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor struct {
+	// The name of the vendor providing this licensable software.
+	Name *string `json:"name" validate:"required"`
+}
+
+// UnmarshalVolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor unmarshals an instance of VolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor from the specified map of raw messages.
+func UnmarshalVolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VolumeSoftwareAttachmentEntitlementLicensableSoftwareVendor)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VolumeSoftwareAttachmentPatch : VolumeSoftwareAttachmentPatch struct
+type VolumeSoftwareAttachmentPatch struct {
+	// The name for this volume software attachment. The name must not be used by another software attachment for this
+	// volume.
+	Name *string `json:"name,omitempty"`
+}
+
+// UnmarshalVolumeSoftwareAttachmentPatch unmarshals an instance of VolumeSoftwareAttachmentPatch from the specified map of raw messages.
+func UnmarshalVolumeSoftwareAttachmentPatch(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VolumeSoftwareAttachmentPatch)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// AsPatch returns a generic map representation of the VolumeSoftwareAttachmentPatch
+func (volumeSoftwareAttachmentPatch *VolumeSoftwareAttachmentPatch) AsPatch() (_patch map[string]interface{}, err error) {
+	_patch = map[string]interface{}{}
+	if !core.IsNil(volumeSoftwareAttachmentPatch.Name) {
+		_patch["name"] = volumeSoftwareAttachmentPatch.Name
+	}
+
+	return
+}
+
+// VolumeSoftwareAttachmentReference : VolumeSoftwareAttachmentReference struct
+type VolumeSoftwareAttachmentReference struct {
+	// If present, this property indicates the referenced resource has been deleted, and provides
+	// some supplementary information.
+	Deleted *Deleted `json:"deleted,omitempty"`
+
+	// The URL for this volume software attachment.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this volume software attachment.
+	ID *string `json:"id" validate:"required"`
+
+	// The name for this volume software attachment. The name is unique across all software attachments for the volume.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+}
+
+// Constants associated with the VolumeSoftwareAttachmentReference.ResourceType property.
+// The resource type.
+const (
+	VolumeSoftwareAttachmentReferenceResourceTypeVolumeSoftwareAttachmentConst = "volume_software_attachment"
+)
+
+// UnmarshalVolumeSoftwareAttachmentReference unmarshals an instance of VolumeSoftwareAttachmentReference from the specified map of raw messages.
+func UnmarshalVolumeSoftwareAttachmentReference(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VolumeSoftwareAttachmentReference)
+	err = core.UnmarshalModel(m, "deleted", &obj.Deleted, UnmarshalDeleted)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "deleted-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -128278,6 +130557,144 @@ func UnmarshalBareMetalServerBootTargetBareMetalServerDiskReference(m map[string
 	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage : Initialize a bare metal server by using an image.
+// This model "extends" BareMetalServerInitializationPrototype
+type BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage struct {
+	// The default trusted profile to be used when initializing the bare metal server.
+	//
+	// If unspecified, no default trusted profile will be made available.
+	DefaultTrustedProfile *BareMetalServerInitializationDefaultTrustedProfilePrototype `json:"default_trusted_profile,omitempty"`
+
+	// The public SSH keys to install on the bare metal server. Keys will be made available to the bare metal server as
+	// cloud-init vendor data. For cloud-init enabled images, these keys will also be added as SSH authorized keys for the
+	// [default user](https://cloud.ibm.com/docs/vpc?topic=vpc-vsi_is_connecting_linux#determining-default-user-account).
+	//
+	// For Windows images, at least one SSH key of type `rsa` must be specified. One of the provided keys is selected to
+	// encrypt the administrator password. SSH keys are optional for other images; however, if no keys are specified, the
+	// bare metal server will be inaccessible unless the selected image provides an alternative access mechanism.
+	Keys []KeyIdentityIntf `json:"keys" validate:"required"`
+
+	// The [user data](https://cloud.ibm.com/docs/vpc?topic=vpc-user-data) to make available when setting up the bare metal
+	// server.
+	UserData *string `json:"user_data,omitempty"`
+
+	// The image to be used when provisioning the bare metal server.
+	Image ImageIdentityIntf `json:"image" validate:"required"`
+}
+
+// NewBareMetalServerInitializationPrototypeBareMetalServerInitializationByImage : Instantiate BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage (Generic Model Constructor)
+func (*VpcV1) NewBareMetalServerInitializationPrototypeBareMetalServerInitializationByImage(keys []KeyIdentityIntf, image ImageIdentityIntf) (_model *BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage, err error) {
+	_model = &BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage{
+		Keys:  keys,
+		Image: image,
+	}
+	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
+	return
+}
+
+func (*BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage) isaBareMetalServerInitializationPrototype() bool {
+	return true
+}
+
+// UnmarshalBareMetalServerInitializationPrototypeBareMetalServerInitializationByImage unmarshals an instance of BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage from the specified map of raw messages.
+func UnmarshalBareMetalServerInitializationPrototypeBareMetalServerInitializationByImage(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(BareMetalServerInitializationPrototypeBareMetalServerInitializationByImage)
+	err = core.UnmarshalModel(m, "default_trusted_profile", &obj.DefaultTrustedProfile, UnmarshalBareMetalServerInitializationDefaultTrustedProfilePrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "default_trusted_profile-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "keys", &obj.Keys, UnmarshalKeyIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "keys-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "user_data", &obj.UserData)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "user_data-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "image", &obj.Image, UnmarshalImageIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "image-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage : Initialize a bare metal server by using an image.
+// This model "extends" BareMetalServerInitializationReplacePrototype
+type BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage struct {
+	// The default trusted profile to be used when initializing the bare metal server.
+	//
+	// If unspecified, no default trusted profile will be made available.
+	DefaultTrustedProfile *BareMetalServerInitializationDefaultTrustedProfilePrototype `json:"default_trusted_profile,omitempty"`
+
+	// The public SSH keys to install on the bare metal server. Keys will be made available to the bare metal server as
+	// cloud-init vendor data. For cloud-init enabled images, these keys will also be added as SSH authorized keys for the
+	// [default user](https://cloud.ibm.com/docs/vpc?topic=vpc-vsi_is_connecting_linux#determining-default-user-account).
+	//
+	// For Windows images, at least one SSH key of type `rsa` must be specified. One of the provided keys is selected to
+	// encrypt the administrator password. SSH keys are optional for other images; however, if no keys are specified, the
+	// bare metal server will be inaccessible unless the selected image provides an alternative access mechanism.
+	Keys []KeyIdentityIntf `json:"keys" validate:"required"`
+
+	// The [user data](https://cloud.ibm.com/docs/vpc?topic=vpc-user-data) to make available when setting up the bare metal
+	// server.
+	UserData *string `json:"user_data,omitempty"`
+
+	// The image to be used when provisioning the bare metal server.
+	Image ImageIdentityIntf `json:"image" validate:"required"`
+}
+
+// NewBareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage : Instantiate BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage (Generic Model Constructor)
+func (*VpcV1) NewBareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage(keys []KeyIdentityIntf, image ImageIdentityIntf) (_model *BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage, err error) {
+	_model = &BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage{
+		Keys:  keys,
+		Image: image,
+	}
+	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
+	return
+}
+
+func (*BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage) isaBareMetalServerInitializationReplacePrototype() bool {
+	return true
+}
+
+// UnmarshalBareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage unmarshals an instance of BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage from the specified map of raw messages.
+func UnmarshalBareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(BareMetalServerInitializationReplacePrototypeBareMetalServerInitializationByImage)
+	err = core.UnmarshalModel(m, "default_trusted_profile", &obj.DefaultTrustedProfile, UnmarshalBareMetalServerInitializationDefaultTrustedProfilePrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "default_trusted_profile-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "keys", &obj.Keys, UnmarshalKeyIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "keys-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "user_data", &obj.UserData)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "user_data-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "image", &obj.Image, UnmarshalImageIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "image-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -131516,7 +133933,7 @@ type BareMetalServerPrototypeBareMetalServerByNetworkAttachment struct {
 	// boot.
 	EnableSecureBoot *bool `json:"enable_secure_boot,omitempty"`
 
-	Initialization *BareMetalServerInitializationPrototype `json:"initialization" validate:"required"`
+	Initialization BareMetalServerInitializationPrototypeIntf `json:"initialization" validate:"required"`
 
 	MetadataService *BareMetalServerMetadataServicePrototype `json:"metadata_service,omitempty"`
 
@@ -131553,7 +133970,7 @@ type BareMetalServerPrototypeBareMetalServerByNetworkAttachment struct {
 }
 
 // NewBareMetalServerPrototypeBareMetalServerByNetworkAttachment : Instantiate BareMetalServerPrototypeBareMetalServerByNetworkAttachment (Generic Model Constructor)
-func (*VpcV1) NewBareMetalServerPrototypeBareMetalServerByNetworkAttachment(initialization *BareMetalServerInitializationPrototype, profile BareMetalServerProfileIdentityIntf, zone ZoneIdentityIntf, primaryNetworkAttachment BareMetalServerPrimaryNetworkAttachmentPrototypeIntf) (_model *BareMetalServerPrototypeBareMetalServerByNetworkAttachment, err error) {
+func (*VpcV1) NewBareMetalServerPrototypeBareMetalServerByNetworkAttachment(initialization BareMetalServerInitializationPrototypeIntf, profile BareMetalServerProfileIdentityIntf, zone ZoneIdentityIntf, primaryNetworkAttachment BareMetalServerPrimaryNetworkAttachmentPrototypeIntf) (_model *BareMetalServerPrototypeBareMetalServerByNetworkAttachment, err error) {
 	_model = &BareMetalServerPrototypeBareMetalServerByNetworkAttachment{
 		Initialization:           initialization,
 		Profile:                  profile,
@@ -131655,7 +134072,7 @@ type BareMetalServerPrototypeBareMetalServerByNetworkInterface struct {
 	// boot.
 	EnableSecureBoot *bool `json:"enable_secure_boot,omitempty"`
 
-	Initialization *BareMetalServerInitializationPrototype `json:"initialization" validate:"required"`
+	Initialization BareMetalServerInitializationPrototypeIntf `json:"initialization" validate:"required"`
 
 	MetadataService *BareMetalServerMetadataServicePrototype `json:"metadata_service,omitempty"`
 
@@ -131692,7 +134109,7 @@ type BareMetalServerPrototypeBareMetalServerByNetworkInterface struct {
 }
 
 // NewBareMetalServerPrototypeBareMetalServerByNetworkInterface : Instantiate BareMetalServerPrototypeBareMetalServerByNetworkInterface (Generic Model Constructor)
-func (*VpcV1) NewBareMetalServerPrototypeBareMetalServerByNetworkInterface(initialization *BareMetalServerInitializationPrototype, profile BareMetalServerProfileIdentityIntf, zone ZoneIdentityIntf, primaryNetworkInterface *BareMetalServerPrimaryNetworkInterfacePrototype) (_model *BareMetalServerPrototypeBareMetalServerByNetworkInterface, err error) {
+func (*VpcV1) NewBareMetalServerPrototypeBareMetalServerByNetworkInterface(initialization BareMetalServerInitializationPrototypeIntf, profile BareMetalServerProfileIdentityIntf, zone ZoneIdentityIntf, primaryNetworkInterface *BareMetalServerPrimaryNetworkInterfacePrototype) (_model *BareMetalServerPrototypeBareMetalServerByNetworkInterface, err error) {
 	_model = &BareMetalServerPrototypeBareMetalServerByNetworkInterface{
 		Initialization:          initialization,
 		Profile:                 profile,
@@ -146333,6 +148750,72 @@ func UnmarshalLoadBalancerProfileAdvancedHealthCheckSupportedFixed(m map[string]
 	return
 }
 
+// LoadBalancerProfileAsymmetricRoutingSupportedDependent : The asymmetric routing support for a load balancer with this profile depends on its configuration.
+// This model "extends" LoadBalancerProfileAsymmetricRoutingSupported
+type LoadBalancerProfileAsymmetricRoutingSupportedDependent struct {
+	// The type for this profile field.
+	Type *string `json:"type" validate:"required"`
+}
+
+// Constants associated with the LoadBalancerProfileAsymmetricRoutingSupportedDependent.Type property.
+// The type for this profile field.
+const (
+	LoadBalancerProfileAsymmetricRoutingSupportedDependentTypeDependentConst = "dependent"
+)
+
+func (*LoadBalancerProfileAsymmetricRoutingSupportedDependent) isaLoadBalancerProfileAsymmetricRoutingSupported() bool {
+	return true
+}
+
+// UnmarshalLoadBalancerProfileAsymmetricRoutingSupportedDependent unmarshals an instance of LoadBalancerProfileAsymmetricRoutingSupportedDependent from the specified map of raw messages.
+func UnmarshalLoadBalancerProfileAsymmetricRoutingSupportedDependent(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(LoadBalancerProfileAsymmetricRoutingSupportedDependent)
+	err = core.UnmarshalPrimitive(m, "type", &obj.Type)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "type-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// LoadBalancerProfileAsymmetricRoutingSupportedFixed : The asymmetric routing support for a load balancer with this profile.
+// This model "extends" LoadBalancerProfileAsymmetricRoutingSupported
+type LoadBalancerProfileAsymmetricRoutingSupportedFixed struct {
+	// The type for this profile field.
+	Type *string `json:"type" validate:"required"`
+
+	// The value for this profile field.
+	Value *bool `json:"value" validate:"required"`
+}
+
+// Constants associated with the LoadBalancerProfileAsymmetricRoutingSupportedFixed.Type property.
+// The type for this profile field.
+const (
+	LoadBalancerProfileAsymmetricRoutingSupportedFixedTypeFixedConst = "fixed"
+)
+
+func (*LoadBalancerProfileAsymmetricRoutingSupportedFixed) isaLoadBalancerProfileAsymmetricRoutingSupported() bool {
+	return true
+}
+
+// UnmarshalLoadBalancerProfileAsymmetricRoutingSupportedFixed unmarshals an instance of LoadBalancerProfileAsymmetricRoutingSupportedFixed from the specified map of raw messages.
+func UnmarshalLoadBalancerProfileAsymmetricRoutingSupportedFixed(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(LoadBalancerProfileAsymmetricRoutingSupportedFixed)
+	err = core.UnmarshalPrimitive(m, "type", &obj.Type)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "value", &obj.Value)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "value-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
 // LoadBalancerProfileAvailabilityDependent : The availability mode for a load balancer with this profile depends on its configuration.
 // This model "extends" LoadBalancerProfileAvailability
 type LoadBalancerProfileAvailabilityDependent struct {
@@ -148094,6 +150577,7 @@ const (
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolGreConst       = "gre"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolIPInIPConst    = "ip_in_ip"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolL2tpConst      = "l2tp"
+	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber0Const   = "number_0"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber10Const  = "number_10"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber100Const = "number_100"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber101Const = "number_101"
@@ -148130,6 +150614,7 @@ const (
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber131Const = "number_131"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber133Const = "number_133"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber134Const = "number_134"
+	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber135Const = "number_135"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber136Const = "number_136"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber137Const = "number_137"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber138Const = "number_138"
@@ -148280,6 +150765,8 @@ const (
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber40Const  = "number_40"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber41Const  = "number_41"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber42Const  = "number_42"
+	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber43Const  = "number_43"
+	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber44Const  = "number_44"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber45Const  = "number_45"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber48Const  = "number_48"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber49Const  = "number_49"
@@ -148290,6 +150777,9 @@ const (
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber55Const  = "number_55"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber56Const  = "number_56"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber57Const  = "number_57"
+	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber58Const  = "number_58"
+	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber59Const  = "number_59"
+	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber60Const  = "number_60"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber61Const  = "number_61"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber62Const  = "number_62"
 	NetworkACLRuleItemNetworkACLRuleProtocolIndividualProtocolNumber63Const  = "number_63"
@@ -149455,6 +151945,7 @@ const (
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolGreConst       = "gre"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolIPInIPConst    = "ip_in_ip"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolL2tpConst      = "l2tp"
+	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber0Const   = "number_0"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber10Const  = "number_10"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber100Const = "number_100"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber101Const = "number_101"
@@ -149491,6 +151982,7 @@ const (
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber131Const = "number_131"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber133Const = "number_133"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber134Const = "number_134"
+	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber135Const = "number_135"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber136Const = "number_136"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber137Const = "number_137"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber138Const = "number_138"
@@ -149641,6 +152133,8 @@ const (
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber40Const  = "number_40"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber41Const  = "number_41"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber42Const  = "number_42"
+	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber43Const  = "number_43"
+	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber44Const  = "number_44"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber45Const  = "number_45"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber48Const  = "number_48"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber49Const  = "number_49"
@@ -149651,6 +152145,9 @@ const (
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber55Const  = "number_55"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber56Const  = "number_56"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber57Const  = "number_57"
+	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber58Const  = "number_58"
+	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber59Const  = "number_59"
+	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber60Const  = "number_60"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber61Const  = "number_61"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber62Const  = "number_62"
 	NetworkACLRulePrototypeNetworkACLContextNetworkACLRuleProtocolIndividualPrototypeProtocolNumber63Const  = "number_63"
@@ -150702,6 +153199,7 @@ const (
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolGreConst       = "gre"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolIPInIPConst    = "ip_in_ip"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolL2tpConst      = "l2tp"
+	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber0Const   = "number_0"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber10Const  = "number_10"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber100Const = "number_100"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber101Const = "number_101"
@@ -150738,6 +153236,7 @@ const (
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber131Const = "number_131"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber133Const = "number_133"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber134Const = "number_134"
+	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber135Const = "number_135"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber136Const = "number_136"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber137Const = "number_137"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber138Const = "number_138"
@@ -150888,6 +153387,8 @@ const (
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber40Const  = "number_40"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber41Const  = "number_41"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber42Const  = "number_42"
+	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber43Const  = "number_43"
+	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber44Const  = "number_44"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber45Const  = "number_45"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber48Const  = "number_48"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber49Const  = "number_49"
@@ -150898,6 +153399,9 @@ const (
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber55Const  = "number_55"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber56Const  = "number_56"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber57Const  = "number_57"
+	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber58Const  = "number_58"
+	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber59Const  = "number_59"
+	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber60Const  = "number_60"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber61Const  = "number_61"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber62Const  = "number_62"
 	NetworkACLRulePrototypeNetworkACLRuleProtocolIndividualPrototypeProtocolNumber63Const  = "number_63"
@@ -151806,6 +154310,7 @@ const (
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolGreConst       = "gre"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolIPInIPConst    = "ip_in_ip"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolL2tpConst      = "l2tp"
+	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber0Const   = "number_0"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber10Const  = "number_10"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber100Const = "number_100"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber101Const = "number_101"
@@ -151842,6 +154347,7 @@ const (
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber131Const = "number_131"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber133Const = "number_133"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber134Const = "number_134"
+	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber135Const = "number_135"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber136Const = "number_136"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber137Const = "number_137"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber138Const = "number_138"
@@ -151992,6 +154498,8 @@ const (
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber40Const  = "number_40"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber41Const  = "number_41"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber42Const  = "number_42"
+	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber43Const  = "number_43"
+	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber44Const  = "number_44"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber45Const  = "number_45"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber48Const  = "number_48"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber49Const  = "number_49"
@@ -152002,6 +154510,9 @@ const (
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber55Const  = "number_55"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber56Const  = "number_56"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber57Const  = "number_57"
+	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber58Const  = "number_58"
+	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber59Const  = "number_59"
+	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber60Const  = "number_60"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber61Const  = "number_61"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber62Const  = "number_62"
 	NetworkACLRuleNetworkACLRuleProtocolIndividualProtocolNumber63Const  = "number_63"
@@ -155719,6 +158230,7 @@ const (
 	SecurityGroupRuleProtocolIndividualProtocolGreConst       = "gre"
 	SecurityGroupRuleProtocolIndividualProtocolIPInIPConst    = "ip_in_ip"
 	SecurityGroupRuleProtocolIndividualProtocolL2tpConst      = "l2tp"
+	SecurityGroupRuleProtocolIndividualProtocolNumber0Const   = "number_0"
 	SecurityGroupRuleProtocolIndividualProtocolNumber10Const  = "number_10"
 	SecurityGroupRuleProtocolIndividualProtocolNumber100Const = "number_100"
 	SecurityGroupRuleProtocolIndividualProtocolNumber101Const = "number_101"
@@ -155755,6 +158267,7 @@ const (
 	SecurityGroupRuleProtocolIndividualProtocolNumber131Const = "number_131"
 	SecurityGroupRuleProtocolIndividualProtocolNumber133Const = "number_133"
 	SecurityGroupRuleProtocolIndividualProtocolNumber134Const = "number_134"
+	SecurityGroupRuleProtocolIndividualProtocolNumber135Const = "number_135"
 	SecurityGroupRuleProtocolIndividualProtocolNumber136Const = "number_136"
 	SecurityGroupRuleProtocolIndividualProtocolNumber137Const = "number_137"
 	SecurityGroupRuleProtocolIndividualProtocolNumber138Const = "number_138"
@@ -155905,6 +158418,8 @@ const (
 	SecurityGroupRuleProtocolIndividualProtocolNumber40Const  = "number_40"
 	SecurityGroupRuleProtocolIndividualProtocolNumber41Const  = "number_41"
 	SecurityGroupRuleProtocolIndividualProtocolNumber42Const  = "number_42"
+	SecurityGroupRuleProtocolIndividualProtocolNumber43Const  = "number_43"
+	SecurityGroupRuleProtocolIndividualProtocolNumber44Const  = "number_44"
 	SecurityGroupRuleProtocolIndividualProtocolNumber45Const  = "number_45"
 	SecurityGroupRuleProtocolIndividualProtocolNumber48Const  = "number_48"
 	SecurityGroupRuleProtocolIndividualProtocolNumber49Const  = "number_49"
@@ -155915,6 +158430,9 @@ const (
 	SecurityGroupRuleProtocolIndividualProtocolNumber55Const  = "number_55"
 	SecurityGroupRuleProtocolIndividualProtocolNumber56Const  = "number_56"
 	SecurityGroupRuleProtocolIndividualProtocolNumber57Const  = "number_57"
+	SecurityGroupRuleProtocolIndividualProtocolNumber58Const  = "number_58"
+	SecurityGroupRuleProtocolIndividualProtocolNumber59Const  = "number_59"
+	SecurityGroupRuleProtocolIndividualProtocolNumber60Const  = "number_60"
 	SecurityGroupRuleProtocolIndividualProtocolNumber61Const  = "number_61"
 	SecurityGroupRuleProtocolIndividualProtocolNumber62Const  = "number_62"
 	SecurityGroupRuleProtocolIndividualProtocolNumber63Const  = "number_63"
@@ -156852,6 +159370,7 @@ const (
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolGreConst       = "gre"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolIPInIPConst    = "ip_in_ip"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolL2tpConst      = "l2tp"
+	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber0Const   = "number_0"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber10Const  = "number_10"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber100Const = "number_100"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber101Const = "number_101"
@@ -156888,6 +159407,7 @@ const (
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber131Const = "number_131"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber133Const = "number_133"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber134Const = "number_134"
+	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber135Const = "number_135"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber136Const = "number_136"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber137Const = "number_137"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber138Const = "number_138"
@@ -157038,6 +159558,8 @@ const (
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber40Const  = "number_40"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber41Const  = "number_41"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber42Const  = "number_42"
+	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber43Const  = "number_43"
+	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber44Const  = "number_44"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber45Const  = "number_45"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber48Const  = "number_48"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber49Const  = "number_49"
@@ -157048,6 +159570,9 @@ const (
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber55Const  = "number_55"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber56Const  = "number_56"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber57Const  = "number_57"
+	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber58Const  = "number_58"
+	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber59Const  = "number_59"
+	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber60Const  = "number_60"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber61Const  = "number_61"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber62Const  = "number_62"
 	SecurityGroupRulePrototypeSecurityGroupRuleProtocolIndividualPrototypeProtocolNumber63Const  = "number_63"
@@ -163675,8 +166200,15 @@ type VPNGatewayConnectionPrototypeVPNGatewayConnectionDynamicRouteModePrototype 
 	Psk *string `json:"psk" validate:"required"`
 
 	// Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-	// route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-	// `public_ip` address. Before enabling it on VPN connections to on-prem private networks, review
+	// route's next hop is a VPN connection.
+	//
+	// For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower `public_ip`
+	// address.
+	//
+	// For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+	// only the first member of the VPN gateway handles all the traffic (deterministic mode).
+	//
+	// Before enabling it on VPN connections to on-prem private networks, review
 	// [distributing traffic
 	// restrictions](https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-limitations#distributing-traffic-restrictions).
 	DistributeTraffic *bool `json:"distribute_traffic,omitempty"`
@@ -163943,8 +166475,15 @@ type VPNGatewayConnectionPrototypeVPNGatewayConnectionStaticRouteModePrototype s
 	Psk *string `json:"psk" validate:"required"`
 
 	// Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-	// route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-	// `public_ip` address. Before enabling it on VPN connections to on-prem private networks, review
+	// route's next hop is a VPN connection.
+	//
+	// For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower `public_ip`
+	// address.
+	//
+	// For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+	// only the first member of the VPN gateway handles all the traffic (deterministic mode).
+	//
+	// Before enabling it on VPN connections to on-prem private networks, review
 	// [distributing traffic
 	// restrictions](https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-limitations#distributing-traffic-restrictions).
 	DistributeTraffic *bool `json:"distribute_traffic,omitempty"`
@@ -164120,8 +166659,13 @@ type VPNGatewayConnectionRouteMode struct {
 	StatusReasons []VPNGatewayConnectionStatusReason `json:"status_reasons" validate:"required"`
 
 	// Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-	// route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-	// `public_ip` address.
+	// route's next hop is a VPN connection.
+	//
+	// For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower `public_ip`
+	// address.
+	//
+	// For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+	// only the first member of the VPN gateway handles all the traffic (deterministic mode).
 	DistributeTraffic *bool `json:"distribute_traffic,omitempty"`
 
 	Local *VPNGatewayConnectionStaticRouteModeLocal `json:"local,omitempty"`
@@ -164416,219 +166960,17 @@ func UnmarshalVPNGatewayConnectionStaticRouteModePeerVPNGatewayConnectionPeerByF
 	return
 }
 
-// VPNGatewayPolicyMode : VPNGatewayPolicyMode struct
-// This model "extends" VPNGateway
-type VPNGatewayPolicyMode struct {
-	// The connections for this VPN gateway.
-	Connections []VPNGatewayConnectionReference `json:"connections" validate:"required"`
-
-	// The date and time that this VPN gateway was created.
-	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
-
-	// The CRN for this VPN gateway.
-	CRN *string `json:"crn" validate:"required"`
-
-	// The reasons for the current `health_state` (if any).
-	HealthReasons []VPNGatewayHealthReason `json:"health_reasons" validate:"required"`
-
-	// The health of this resource:
-	// - `ok`: No abnormal behavior detected
-	// - `degraded`: Experiencing compromised performance, capacity, or connectivity
-	// - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
-	// - `inapplicable`: The health state does not apply because of the current lifecycle
-	//    state. A resource with a lifecycle state of `failed` or `deleting` will have a
-	//    health state of `inapplicable`. A `pending` resource may also have this state.
-	HealthState *string `json:"health_state" validate:"required"`
-
-	// The URL for this VPN gateway.
-	Href *string `json:"href" validate:"required"`
-
-	// The unique identifier for this VPN gateway.
-	ID *string `json:"id" validate:"required"`
-
-	// The reasons for the current `lifecycle_state` (if any).
-	LifecycleReasons []VPNGatewayLifecycleReason `json:"lifecycle_reasons" validate:"required"`
-
-	// The lifecycle state of the VPN gateway.
-	LifecycleState *string `json:"lifecycle_state" validate:"required"`
-
-	// The members for the VPN gateway.
-	Members []VPNGatewayMember `json:"members" validate:"required"`
-
-	// The name for this VPN gateway. The name is unique across all VPN gateways in the VPC.
-	Name *string `json:"name" validate:"required"`
-
-	// The resource group for this VPN gateway.
-	ResourceGroup *ResourceGroupReference `json:"resource_group" validate:"required"`
-
-	// The resource type.
-	ResourceType *string `json:"resource_type" validate:"required"`
-
-	Subnet *SubnetReference `json:"subnet" validate:"required"`
-
-	// The VPC this VPN gateway resides in.
-	VPC *VPCReference `json:"vpc" validate:"required"`
-
-	// The mode for this VPN gateway.
-	Mode *string `json:"mode" validate:"required"`
-}
-
-// Constants associated with the VPNGatewayPolicyMode.HealthState property.
-// The health of this resource:
-//   - `ok`: No abnormal behavior detected
-//   - `degraded`: Experiencing compromised performance, capacity, or connectivity
-//   - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
-//   - `inapplicable`: The health state does not apply because of the current lifecycle
-//     state. A resource with a lifecycle state of `failed` or `deleting` will have a
-//     health state of `inapplicable`. A `pending` resource may also have this state.
-const (
-	VPNGatewayPolicyModeHealthStateDegradedConst     = "degraded"
-	VPNGatewayPolicyModeHealthStateFaultedConst      = "faulted"
-	VPNGatewayPolicyModeHealthStateInapplicableConst = "inapplicable"
-	VPNGatewayPolicyModeHealthStateOkConst           = "ok"
-)
-
-// Constants associated with the VPNGatewayPolicyMode.LifecycleState property.
-// The lifecycle state of the VPN gateway.
-const (
-	VPNGatewayPolicyModeLifecycleStateDeletingConst  = "deleting"
-	VPNGatewayPolicyModeLifecycleStateFailedConst    = "failed"
-	VPNGatewayPolicyModeLifecycleStatePendingConst   = "pending"
-	VPNGatewayPolicyModeLifecycleStateStableConst    = "stable"
-	VPNGatewayPolicyModeLifecycleStateSuspendedConst = "suspended"
-	VPNGatewayPolicyModeLifecycleStateUpdatingConst  = "updating"
-	VPNGatewayPolicyModeLifecycleStateWaitingConst   = "waiting"
-)
-
-// Constants associated with the VPNGatewayPolicyMode.ResourceType property.
-// The resource type.
-const (
-	VPNGatewayPolicyModeResourceTypeVPNGatewayConst = "vpn_gateway"
-)
-
-// Constants associated with the VPNGatewayPolicyMode.Mode property.
-// The mode for this VPN gateway.
-const (
-	VPNGatewayPolicyModeModePolicyConst = "policy"
-)
-
-func (*VPNGatewayPolicyMode) isaVPNGateway() bool {
-	return true
-}
-
-// UnmarshalVPNGatewayPolicyMode unmarshals an instance of VPNGatewayPolicyMode from the specified map of raw messages.
-func UnmarshalVPNGatewayPolicyMode(m map[string]json.RawMessage, result interface{}) (err error) {
-	obj := new(VPNGatewayPolicyMode)
-	err = core.UnmarshalModel(m, "connections", &obj.Connections, UnmarshalVPNGatewayConnectionReference)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "connections-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "crn", &obj.CRN)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "crn-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalModel(m, "health_reasons", &obj.HealthReasons, UnmarshalVPNGatewayHealthReason)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "health_reasons-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "health_state", &obj.HealthState)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "health_state-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalModel(m, "lifecycle_reasons", &obj.LifecycleReasons, UnmarshalVPNGatewayLifecycleReason)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "lifecycle_reasons-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "lifecycle_state", &obj.LifecycleState)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "lifecycle_state-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMember)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupReference)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetReference)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalModel(m, "vpc", &obj.VPC, UnmarshalVPCReference)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "vpc-error", common.GetComponentInfo())
-		return
-	}
-	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
-	if err != nil {
-		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
-		return
-	}
-	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
-	return
-}
-
-// VPNGatewayPrototypeVPNGatewayPolicyModePrototype : VPNGatewayPrototypeVPNGatewayPolicyModePrototype struct
-// This model "extends" VPNGatewayPrototype
-type VPNGatewayPrototypeVPNGatewayPolicyModePrototype struct {
-	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
-	// will be a hyphenated list of randomly-selected words.
-	Name *string `json:"name,omitempty"`
-
-	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
-
+// VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext : VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext struct
+// This model "extends" VPNGatewayMemberPrivateIPPrototype
+type VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext struct {
+	// Identifies a subnet by a unique property.
 	Subnet SubnetIdentityIntf `json:"subnet" validate:"required"`
-
-	// The mode for this VPN gateway.
-	Mode *string `json:"mode" validate:"required"`
 }
 
-// Constants associated with the VPNGatewayPrototypeVPNGatewayPolicyModePrototype.Mode property.
-// The mode for this VPN gateway.
-const (
-	VPNGatewayPrototypeVPNGatewayPolicyModePrototypeModePolicyConst = "policy"
-)
-
-// NewVPNGatewayPrototypeVPNGatewayPolicyModePrototype : Instantiate VPNGatewayPrototypeVPNGatewayPolicyModePrototype (Generic Model Constructor)
-func (*VpcV1) NewVPNGatewayPrototypeVPNGatewayPolicyModePrototype(subnet SubnetIdentityIntf, mode string) (_model *VPNGatewayPrototypeVPNGatewayPolicyModePrototype, err error) {
-	_model = &VPNGatewayPrototypeVPNGatewayPolicyModePrototype{
+// NewVPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext : Instantiate VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext (Generic Model Constructor)
+func (*VpcV1) NewVPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext(subnet SubnetIdentityIntf) (_model *VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext, err error) {
+	_model = &VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext{
 		Subnet: subnet,
-		Mode:   core.StringPtr(mode),
 	}
 	err = core.ValidateStruct(_model, "required parameters")
 	if err != nil {
@@ -164637,13 +166979,85 @@ func (*VpcV1) NewVPNGatewayPrototypeVPNGatewayPolicyModePrototype(subnet SubnetI
 	return
 }
 
-func (*VPNGatewayPrototypeVPNGatewayPolicyModePrototype) isaVPNGatewayPrototype() bool {
+func (*VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext) isaVPNGatewayMemberPrivateIPPrototype() bool {
 	return true
 }
 
-// UnmarshalVPNGatewayPrototypeVPNGatewayPolicyModePrototype unmarshals an instance of VPNGatewayPrototypeVPNGatewayPolicyModePrototype from the specified map of raw messages.
-func UnmarshalVPNGatewayPrototypeVPNGatewayPolicyModePrototype(m map[string]json.RawMessage, result interface{}) (err error) {
-	obj := new(VPNGatewayPrototypeVPNGatewayPolicyModePrototype)
+// UnmarshalVPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext unmarshals an instance of VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext from the specified map of raw messages.
+func UnmarshalVPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayMemberPrivateIPPrototypeReservedIPPrototypeVPNGatewayContext)
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember : VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember struct
+// Models which "extend" this model:
+// - VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype
+// This model "extends" VPNGatewayPrototype
+type VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember struct {
+	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
+	// will be a hyphenated list of randomly-selected words.
+	Name *string `json:"name,omitempty"`
+
+	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
+
+	// The availability mode of the VPN gateway:
+	// - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+	//   provides zone-level redundancy.
+	AvailabilityMode *string `json:"availability_mode" validate:"required"`
+
+	// The members to use for the VPN gateway.
+	Members []VPNGatewayMemberPrototype `json:"members" validate:"required"`
+
+	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
+	// advertise routes with these CIDRs as route destinations.
+	AdvertisedCIDRs []string `json:"advertised_cidrs,omitempty"`
+
+	// The local autonomous system number (ASN) for this VPN gateway and its connections. The ASN values in the
+	// [restricted ASN list](
+	// https://cloud.ibm.com/docs/vpc?topic=vpc-planning-considerations-vpn#dynamic-route-based-considerations) are
+	// reserved and unavailable.
+	LocalAsn *int64 `json:"local_asn,omitempty"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode,omitempty"`
+}
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+//     provides zone-level redundancy.
+const (
+	VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberAvailabilityModeRegionalConst = "regional"
+)
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberModeRouteConst = "route"
+)
+
+func (*VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember) isaVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember() bool {
+	return true
+}
+
+type VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberIntf interface {
+	VPNGatewayPrototypeIntf
+	isaVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember() bool
+}
+
+func (*VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember) isaVPNGatewayPrototype() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember unmarshals an instance of VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember from the specified map of raw messages.
+func UnmarshalVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember)
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
@@ -164654,9 +167068,24 @@ func UnmarshalVPNGatewayPrototypeVPNGatewayPolicyModePrototype(m map[string]json
 		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
 		return
 	}
-	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetIdentity)
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
 	if err != nil {
-		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMemberPrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "advertised_cidrs-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
@@ -164668,15 +167097,127 @@ func UnmarshalVPNGatewayPrototypeVPNGatewayPolicyModePrototype(m map[string]json
 	return
 }
 
-// VPNGatewayPrototypeVPNGatewayRouteModePrototype : VPNGatewayPrototypeVPNGatewayRouteModePrototype struct
+// VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember : VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember struct
+// Models which "extend" this model:
+// - VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype
+// - VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype
 // This model "extends" VPNGatewayPrototype
-type VPNGatewayPrototypeVPNGatewayRouteModePrototype struct {
+type VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember struct {
 	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
 	// will be a hyphenated list of randomly-selected words.
 	Name *string `json:"name,omitempty"`
 
 	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
 
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
+
+	// The members to use for the VPN gateway. All members must reside in the same subnet.
+	Members []VPNGatewayMemberPrototype `json:"members" validate:"required"`
+
+	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
+	// advertise routes with these CIDRs as route destinations.
+	AdvertisedCIDRs []string `json:"advertised_cidrs,omitempty"`
+
+	// The local autonomous system number (ASN) for this VPN gateway and its connections. The ASN values in the
+	// [restricted ASN list](
+	// https://cloud.ibm.com/docs/vpc?topic=vpc-planning-considerations-vpn#dynamic-route-based-considerations) are
+	// reserved and unavailable.
+	LocalAsn *int64 `json:"local_asn,omitempty"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode,omitempty"`
+}
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberAvailabilityModeZonalConst = "zonal"
+)
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberModeRouteConst = "route"
+)
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember) isaVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember() bool {
+	return true
+}
+
+type VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberIntf interface {
+	VPNGatewayPrototypeIntf
+	isaVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember() bool
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember) isaVPNGatewayPrototype() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember unmarshals an instance of VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember from the specified map of raw messages.
+func UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMemberPrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "advertised_cidrs-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet : VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet struct
+// Models which "extend" this model:
+// - VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype
+// - VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype
+// This model "extends" VPNGatewayPrototype
+type VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet struct {
+	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
+	// will be a hyphenated list of randomly-selected words.
+	Name *string `json:"name,omitempty"`
+
+	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
+
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
+
+	// Identifies a subnet by a unique property.
 	Subnet SubnetIdentityIntf `json:"subnet" validate:"required"`
 
 	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
@@ -164693,31 +167234,36 @@ type VPNGatewayPrototypeVPNGatewayRouteModePrototype struct {
 	Mode *string `json:"mode,omitempty"`
 }
 
-// Constants associated with the VPNGatewayPrototypeVPNGatewayRouteModePrototype.Mode property.
-// The mode for this VPN gateway.
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
 const (
-	VPNGatewayPrototypeVPNGatewayRouteModePrototypeModeRouteConst = "route"
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetAvailabilityModeZonalConst = "zonal"
 )
 
-// NewVPNGatewayPrototypeVPNGatewayRouteModePrototype : Instantiate VPNGatewayPrototypeVPNGatewayRouteModePrototype (Generic Model Constructor)
-func (*VpcV1) NewVPNGatewayPrototypeVPNGatewayRouteModePrototype(subnet SubnetIdentityIntf) (_model *VPNGatewayPrototypeVPNGatewayRouteModePrototype, err error) {
-	_model = &VPNGatewayPrototypeVPNGatewayRouteModePrototype{
-		Subnet: subnet,
-	}
-	err = core.ValidateStruct(_model, "required parameters")
-	if err != nil {
-		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
-	}
-	return
-}
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetModeRouteConst = "route"
+)
 
-func (*VPNGatewayPrototypeVPNGatewayRouteModePrototype) isaVPNGatewayPrototype() bool {
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet) isaVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet() bool {
 	return true
 }
 
-// UnmarshalVPNGatewayPrototypeVPNGatewayRouteModePrototype unmarshals an instance of VPNGatewayPrototypeVPNGatewayRouteModePrototype from the specified map of raw messages.
-func UnmarshalVPNGatewayPrototypeVPNGatewayRouteModePrototype(m map[string]json.RawMessage, result interface{}) (err error) {
-	obj := new(VPNGatewayPrototypeVPNGatewayRouteModePrototype)
+type VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetIntf interface {
+	VPNGatewayPrototypeIntf
+	isaVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet() bool
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet) isaVPNGatewayPrototype() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet unmarshals an instance of VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet from the specified map of raw messages.
+func UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet)
 	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
@@ -164726,6 +167272,11 @@ func UnmarshalVPNGatewayPrototypeVPNGatewayRouteModePrototype(m map[string]json.
 	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupIdentity)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetIdentity)
@@ -164752,9 +167303,11 @@ func UnmarshalVPNGatewayPrototypeVPNGatewayRouteModePrototype(m map[string]json.
 	return
 }
 
-// VPNGatewayRouteMode : VPNGatewayRouteMode struct
+// VPNGatewayRegionalAvailabilityMode : VPNGatewayRegionalAvailabilityMode struct
+// Models which "extend" this model:
+// - VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode
 // This model "extends" VPNGateway
-type VPNGatewayRouteMode struct {
+type VPNGatewayRegionalAvailabilityMode struct {
 	// The connections for this VPN gateway.
 	Connections []VPNGatewayConnectionReference `json:"connections" validate:"required"`
 
@@ -164800,23 +167353,28 @@ type VPNGatewayRouteMode struct {
 	// The resource type.
 	ResourceType *string `json:"resource_type" validate:"required"`
 
-	Subnet *SubnetReference `json:"subnet" validate:"required"`
+	Subnet *SubnetReference `json:"subnet,omitempty"`
 
 	// The VPC this VPN gateway resides in.
 	VPC *VPCReference `json:"vpc" validate:"required"`
 
+	// The availability mode of the VPN gateway:
+	// - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+	//   provides zone-level redundancy.
+	AvailabilityMode *string `json:"availability_mode" validate:"required"`
+
 	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
 	// advertise routes with these CIDRs as route destinations.
-	AdvertisedCIDRs []string `json:"advertised_cidrs" validate:"required"`
+	AdvertisedCIDRs []string `json:"advertised_cidrs,omitempty"`
 
 	// The local autonomous system number (ASN) for this VPN gateway and its connections.
-	LocalAsn *int64 `json:"local_asn" validate:"required"`
+	LocalAsn *int64 `json:"local_asn,omitempty"`
 
 	// The mode for this VPN gateway.
-	Mode *string `json:"mode" validate:"required"`
+	Mode *string `json:"mode,omitempty"`
 }
 
-// Constants associated with the VPNGatewayRouteMode.HealthState property.
+// Constants associated with the VPNGatewayRegionalAvailabilityMode.HealthState property.
 // The health of this resource:
 //   - `ok`: No abnormal behavior detected
 //   - `degraded`: Experiencing compromised performance, capacity, or connectivity
@@ -164825,43 +167383,60 @@ type VPNGatewayRouteMode struct {
 //     state. A resource with a lifecycle state of `failed` or `deleting` will have a
 //     health state of `inapplicable`. A `pending` resource may also have this state.
 const (
-	VPNGatewayRouteModeHealthStateDegradedConst     = "degraded"
-	VPNGatewayRouteModeHealthStateFaultedConst      = "faulted"
-	VPNGatewayRouteModeHealthStateInapplicableConst = "inapplicable"
-	VPNGatewayRouteModeHealthStateOkConst           = "ok"
+	VPNGatewayRegionalAvailabilityModeHealthStateDegradedConst     = "degraded"
+	VPNGatewayRegionalAvailabilityModeHealthStateFaultedConst      = "faulted"
+	VPNGatewayRegionalAvailabilityModeHealthStateInapplicableConst = "inapplicable"
+	VPNGatewayRegionalAvailabilityModeHealthStateOkConst           = "ok"
 )
 
-// Constants associated with the VPNGatewayRouteMode.LifecycleState property.
+// Constants associated with the VPNGatewayRegionalAvailabilityMode.LifecycleState property.
 // The lifecycle state of the VPN gateway.
 const (
-	VPNGatewayRouteModeLifecycleStateDeletingConst  = "deleting"
-	VPNGatewayRouteModeLifecycleStateFailedConst    = "failed"
-	VPNGatewayRouteModeLifecycleStatePendingConst   = "pending"
-	VPNGatewayRouteModeLifecycleStateStableConst    = "stable"
-	VPNGatewayRouteModeLifecycleStateSuspendedConst = "suspended"
-	VPNGatewayRouteModeLifecycleStateUpdatingConst  = "updating"
-	VPNGatewayRouteModeLifecycleStateWaitingConst   = "waiting"
+	VPNGatewayRegionalAvailabilityModeLifecycleStateDeletingConst  = "deleting"
+	VPNGatewayRegionalAvailabilityModeLifecycleStateFailedConst    = "failed"
+	VPNGatewayRegionalAvailabilityModeLifecycleStatePendingConst   = "pending"
+	VPNGatewayRegionalAvailabilityModeLifecycleStateStableConst    = "stable"
+	VPNGatewayRegionalAvailabilityModeLifecycleStateSuspendedConst = "suspended"
+	VPNGatewayRegionalAvailabilityModeLifecycleStateUpdatingConst  = "updating"
+	VPNGatewayRegionalAvailabilityModeLifecycleStateWaitingConst   = "waiting"
 )
 
-// Constants associated with the VPNGatewayRouteMode.ResourceType property.
+// Constants associated with the VPNGatewayRegionalAvailabilityMode.ResourceType property.
 // The resource type.
 const (
-	VPNGatewayRouteModeResourceTypeVPNGatewayConst = "vpn_gateway"
+	VPNGatewayRegionalAvailabilityModeResourceTypeVPNGatewayConst = "vpn_gateway"
 )
 
-// Constants associated with the VPNGatewayRouteMode.Mode property.
+// Constants associated with the VPNGatewayRegionalAvailabilityMode.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+//     provides zone-level redundancy.
+const (
+	VPNGatewayRegionalAvailabilityModeAvailabilityModeRegionalConst = "regional"
+)
+
+// Constants associated with the VPNGatewayRegionalAvailabilityMode.Mode property.
 // The mode for this VPN gateway.
 const (
-	VPNGatewayRouteModeModeRouteConst = "route"
+	VPNGatewayRegionalAvailabilityModeModeRouteConst = "route"
 )
 
-func (*VPNGatewayRouteMode) isaVPNGateway() bool {
+func (*VPNGatewayRegionalAvailabilityMode) isaVPNGatewayRegionalAvailabilityMode() bool {
 	return true
 }
 
-// UnmarshalVPNGatewayRouteMode unmarshals an instance of VPNGatewayRouteMode from the specified map of raw messages.
-func UnmarshalVPNGatewayRouteMode(m map[string]json.RawMessage, result interface{}) (err error) {
-	obj := new(VPNGatewayRouteMode)
+type VPNGatewayRegionalAvailabilityModeIntf interface {
+	VPNGatewayIntf
+	isaVPNGatewayRegionalAvailabilityMode() bool
+}
+
+func (*VPNGatewayRegionalAvailabilityMode) isaVPNGateway() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayRegionalAvailabilityMode unmarshals an instance of VPNGatewayRegionalAvailabilityMode from the specified map of raw messages.
+func UnmarshalVPNGatewayRegionalAvailabilityMode(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayRegionalAvailabilityMode)
 	err = core.UnmarshalModel(m, "connections", &obj.Connections, UnmarshalVPNGatewayConnectionReference)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "connections-error", common.GetComponentInfo())
@@ -164935,6 +167510,11 @@ func UnmarshalVPNGatewayRouteMode(m map[string]json.RawMessage, result interface
 	err = core.UnmarshalModel(m, "vpc", &obj.VPC, UnmarshalVPCReference)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "vpc-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
 		return
 	}
 	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
@@ -164995,6 +167575,240 @@ func UnmarshalVPNGatewayServiceConnectionCreatorTransitGatewayReference(m map[st
 	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayZonalAvailabilityMode : VPNGatewayZonalAvailabilityMode struct
+// Models which "extend" this model:
+// - VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode
+// - VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode
+// This model "extends" VPNGateway
+type VPNGatewayZonalAvailabilityMode struct {
+	// The connections for this VPN gateway.
+	Connections []VPNGatewayConnectionReference `json:"connections" validate:"required"`
+
+	// The date and time that this VPN gateway was created.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// The CRN for this VPN gateway.
+	CRN *string `json:"crn" validate:"required"`
+
+	// The reasons for the current `health_state` (if any).
+	HealthReasons []VPNGatewayHealthReason `json:"health_reasons" validate:"required"`
+
+	// The health of this resource:
+	// - `ok`: No abnormal behavior detected
+	// - `degraded`: Experiencing compromised performance, capacity, or connectivity
+	// - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
+	// - `inapplicable`: The health state does not apply because of the current lifecycle
+	//    state. A resource with a lifecycle state of `failed` or `deleting` will have a
+	//    health state of `inapplicable`. A `pending` resource may also have this state.
+	HealthState *string `json:"health_state" validate:"required"`
+
+	// The URL for this VPN gateway.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this VPN gateway.
+	ID *string `json:"id" validate:"required"`
+
+	// The reasons for the current `lifecycle_state` (if any).
+	LifecycleReasons []VPNGatewayLifecycleReason `json:"lifecycle_reasons" validate:"required"`
+
+	// The lifecycle state of the VPN gateway.
+	LifecycleState *string `json:"lifecycle_state" validate:"required"`
+
+	// The members for the VPN gateway.
+	Members []VPNGatewayMember `json:"members" validate:"required"`
+
+	// The name for this VPN gateway. The name is unique across all VPN gateways in the VPC.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource group for this VPN gateway.
+	ResourceGroup *ResourceGroupReference `json:"resource_group" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+
+	// The VPC this VPN gateway resides in.
+	VPC *VPCReference `json:"vpc" validate:"required"`
+
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode" validate:"required"`
+
+	Subnet *SubnetReference `json:"subnet" validate:"required"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode,omitempty"`
+
+	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
+	// advertise routes with these CIDRs as route destinations.
+	AdvertisedCIDRs []string `json:"advertised_cidrs,omitempty"`
+
+	// The local autonomous system number (ASN) for this VPN gateway and its connections.
+	LocalAsn *int64 `json:"local_asn,omitempty"`
+}
+
+// Constants associated with the VPNGatewayZonalAvailabilityMode.HealthState property.
+// The health of this resource:
+//   - `ok`: No abnormal behavior detected
+//   - `degraded`: Experiencing compromised performance, capacity, or connectivity
+//   - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
+//   - `inapplicable`: The health state does not apply because of the current lifecycle
+//     state. A resource with a lifecycle state of `failed` or `deleting` will have a
+//     health state of `inapplicable`. A `pending` resource may also have this state.
+const (
+	VPNGatewayZonalAvailabilityModeHealthStateDegradedConst     = "degraded"
+	VPNGatewayZonalAvailabilityModeHealthStateFaultedConst      = "faulted"
+	VPNGatewayZonalAvailabilityModeHealthStateInapplicableConst = "inapplicable"
+	VPNGatewayZonalAvailabilityModeHealthStateOkConst           = "ok"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityMode.LifecycleState property.
+// The lifecycle state of the VPN gateway.
+const (
+	VPNGatewayZonalAvailabilityModeLifecycleStateDeletingConst  = "deleting"
+	VPNGatewayZonalAvailabilityModeLifecycleStateFailedConst    = "failed"
+	VPNGatewayZonalAvailabilityModeLifecycleStatePendingConst   = "pending"
+	VPNGatewayZonalAvailabilityModeLifecycleStateStableConst    = "stable"
+	VPNGatewayZonalAvailabilityModeLifecycleStateSuspendedConst = "suspended"
+	VPNGatewayZonalAvailabilityModeLifecycleStateUpdatingConst  = "updating"
+	VPNGatewayZonalAvailabilityModeLifecycleStateWaitingConst   = "waiting"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityMode.ResourceType property.
+// The resource type.
+const (
+	VPNGatewayZonalAvailabilityModeResourceTypeVPNGatewayConst = "vpn_gateway"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityMode.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+const (
+	VPNGatewayZonalAvailabilityModeAvailabilityModeZonalConst = "zonal"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityMode.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayZonalAvailabilityModeModePolicyConst = "policy"
+)
+
+func (*VPNGatewayZonalAvailabilityMode) isaVPNGatewayZonalAvailabilityMode() bool {
+	return true
+}
+
+type VPNGatewayZonalAvailabilityModeIntf interface {
+	VPNGatewayIntf
+	isaVPNGatewayZonalAvailabilityMode() bool
+}
+
+func (*VPNGatewayZonalAvailabilityMode) isaVPNGateway() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayZonalAvailabilityMode unmarshals an instance of VPNGatewayZonalAvailabilityMode from the specified map of raw messages.
+func UnmarshalVPNGatewayZonalAvailabilityMode(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayZonalAvailabilityMode)
+	err = core.UnmarshalModel(m, "connections", &obj.Connections, UnmarshalVPNGatewayConnectionReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "connections-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "crn", &obj.CRN)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "crn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "health_reasons", &obj.HealthReasons, UnmarshalVPNGatewayHealthReason)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "health_reasons-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "health_state", &obj.HealthState)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "health_state-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "lifecycle_reasons", &obj.LifecycleReasons, UnmarshalVPNGatewayLifecycleReason)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "lifecycle_reasons-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "lifecycle_state", &obj.LifecycleState)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "lifecycle_state-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMember)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "vpc", &obj.VPC, UnmarshalVPCReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "vpc-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "advertised_cidrs-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -165867,10 +168681,16 @@ type VolumeAttachmentPrototypeVolumeVolumePrototypeInstanceContext struct {
 	UserTags []string `json:"user_tags,omitempty"`
 
 	// The capacity to use for the volume (in gigabytes). The specified value must be within the `capacity` range of the
-	// volume's profile.
+	// volume's profile or the capacity to use for the volume (in gigabytes). The specified value must be at least the
+	// snapshot's `minimum_capacity`, and must be within the `capacity` range of the volume's profile.
+	//
+	// If unspecified, the capacity will be the source snapshot's `minimum_capacity`.
 	Capacity *int64 `json:"capacity,omitempty"`
 
 	// The root key to use to wrap the data encryption key for the volume.
+	//
+	// If unspecified, the `encryption` type for the volume will be `provider_managed` or the root key to use to wrap the
+	// data encryption key for the volume.
 	//
 	// If unspecified, the `encryption` type for the volume will be `provider_managed`.
 	EncryptionKey EncryptionKeyIdentityIntf `json:"encryption_key,omitempty"`
@@ -178887,8 +181707,13 @@ type VPNGatewayConnectionRouteModeVPNGatewayConnectionDynamicRouteMode struct {
 	StatusReasons []VPNGatewayConnectionStatusReason `json:"status_reasons" validate:"required"`
 
 	// Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-	// route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-	// `public_ip` address.
+	// route's next hop is a VPN connection.
+	//
+	// For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower `public_ip`
+	// address.
+	//
+	// For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+	// only the first member of the VPN gateway handles all the traffic (deterministic mode).
 	DistributeTraffic *bool `json:"distribute_traffic" validate:"required"`
 
 	Local *VPNGatewayConnectionDynamicRouteModeLocal `json:"local" validate:"required"`
@@ -179130,8 +181955,13 @@ type VPNGatewayConnectionRouteModeVPNGatewayConnectionStaticRouteMode struct {
 	StatusReasons []VPNGatewayConnectionStatusReason `json:"status_reasons" validate:"required"`
 
 	// Indicates whether the traffic is distributed between the `up` tunnels of the VPN gateway connection when the VPC
-	// route's next hop is a VPN connection. If `false`, the traffic is only routed through the `up` tunnel with the lower
-	// `public_ip` address.
+	// route's next hop is a VPN connection.
+	//
+	// For a `zonal` VPN gateway, if `false`, the traffic is only routed through the `up` tunnel with the lower `public_ip`
+	// address.
+	//
+	// For a `regional` VPN gateway, if `true`, traffic is distributed across both VPN members (ECMP mode). If `false`,
+	// only the first member of the VPN gateway handles all the traffic (deterministic mode).
 	DistributeTraffic *bool `json:"distribute_traffic" validate:"required"`
 
 	Local *VPNGatewayConnectionStaticRouteModeLocal `json:"local" validate:"required"`
@@ -179305,6 +182135,1163 @@ func UnmarshalVPNGatewayConnectionRouteModeVPNGatewayConnectionStaticRouteMode(m
 	err = core.UnmarshalModel(m, "tunnels", &obj.Tunnels, UnmarshalVPNGatewayConnectionStaticRouteModeTunnel)
 	if err != nil {
 		err = core.SDKErrorf(err, "", "tunnels-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype : VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype struct
+// This model "extends" VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember
+type VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype struct {
+	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
+	// will be a hyphenated list of randomly-selected words.
+	Name *string `json:"name,omitempty"`
+
+	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
+
+	// The availability mode of the VPN gateway:
+	// - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+	//   provides zone-level redundancy.
+	AvailabilityMode *string `json:"availability_mode" validate:"required"`
+
+	// The members to use for the VPN gateway.
+	Members []VPNGatewayMemberPrototype `json:"members" validate:"required"`
+
+	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
+	// advertise routes with these CIDRs as route destinations.
+	AdvertisedCIDRs []string `json:"advertised_cidrs,omitempty"`
+
+	// The local autonomous system number (ASN) for this VPN gateway and its connections. The ASN values in the
+	// [restricted ASN list](
+	// https://cloud.ibm.com/docs/vpc?topic=vpc-planning-considerations-vpn#dynamic-route-based-considerations) are
+	// reserved and unavailable.
+	LocalAsn *int64 `json:"local_asn,omitempty"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode,omitempty"`
+}
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+//     provides zone-level redundancy.
+const (
+	VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototypeAvailabilityModeRegionalConst = "regional"
+)
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototypeModeRouteConst = "route"
+)
+
+// NewVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype : Instantiate VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype (Generic Model Constructor)
+func (*VpcV1) NewVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype(availabilityMode string, members []VPNGatewayMemberPrototype) (_model *VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype, err error) {
+	_model = &VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype{
+		AvailabilityMode: core.StringPtr(availabilityMode),
+		Members:          members,
+	}
+	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
+	return
+}
+
+func (*VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype) isaVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMember() bool {
+	return true
+}
+
+func (*VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype) isaVPNGatewayPrototype() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype unmarshals an instance of VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype from the specified map of raw messages.
+func UnmarshalVPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayPrototypeVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRegionalAvailabilityModeByMemberVPNGatewayRouteModePrototype)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMemberPrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "advertised_cidrs-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype : VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype struct
+// This model "extends" VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember
+type VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype struct {
+	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
+	// will be a hyphenated list of randomly-selected words.
+	Name *string `json:"name,omitempty"`
+
+	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
+
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
+
+	// The members to use for the VPN gateway. All members must reside in the same subnet.
+	Members []VPNGatewayMemberPrototype `json:"members" validate:"required"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode" validate:"required"`
+}
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototypeAvailabilityModeZonalConst = "zonal"
+)
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototypeModePolicyConst = "policy"
+)
+
+// NewVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype : Instantiate VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype (Generic Model Constructor)
+func (*VpcV1) NewVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype(members []VPNGatewayMemberPrototype, mode string) (_model *VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype, err error) {
+	_model = &VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype{
+		Members: members,
+		Mode:    core.StringPtr(mode),
+	}
+	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
+	return
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype) isaVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember() bool {
+	return true
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype) isaVPNGatewayPrototype() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype unmarshals an instance of VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype from the specified map of raw messages.
+func UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayPolicyModePrototype)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMemberPrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype : VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype struct
+// This model "extends" VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember
+type VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype struct {
+	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
+	// will be a hyphenated list of randomly-selected words.
+	Name *string `json:"name,omitempty"`
+
+	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
+
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
+
+	// The members to use for the VPN gateway. All members must reside in the same subnet.
+	Members []VPNGatewayMemberPrototype `json:"members" validate:"required"`
+
+	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
+	// advertise routes with these CIDRs as route destinations.
+	AdvertisedCIDRs []string `json:"advertised_cidrs,omitempty"`
+
+	// The local autonomous system number (ASN) for this VPN gateway and its connections. The ASN values in the
+	// [restricted ASN list](
+	// https://cloud.ibm.com/docs/vpc?topic=vpc-planning-considerations-vpn#dynamic-route-based-considerations) are
+	// reserved and unavailable.
+	LocalAsn *int64 `json:"local_asn,omitempty"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode,omitempty"`
+}
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototypeAvailabilityModeZonalConst = "zonal"
+)
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototypeModeRouteConst = "route"
+)
+
+// NewVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype : Instantiate VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype (Generic Model Constructor)
+func (*VpcV1) NewVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype(members []VPNGatewayMemberPrototype) (_model *VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype, err error) {
+	_model = &VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype{
+		Members: members,
+	}
+	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
+	return
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype) isaVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMember() bool {
+	return true
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype) isaVPNGatewayPrototype() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype unmarshals an instance of VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype from the specified map of raw messages.
+func UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeByMemberVPNGatewayZonalAvailabilityModeByMemberVPNGatewayRouteModePrototype)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMemberPrototype)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "advertised_cidrs-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype : VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype struct
+// This model "extends" VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet
+type VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype struct {
+	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
+	// will be a hyphenated list of randomly-selected words.
+	Name *string `json:"name,omitempty"`
+
+	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
+
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
+
+	Subnet SubnetIdentityIntf `json:"subnet" validate:"required"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode" validate:"required"`
+}
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototypeAvailabilityModeZonalConst = "zonal"
+)
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototypeModePolicyConst = "policy"
+)
+
+// NewVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype : Instantiate VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype (Generic Model Constructor)
+func (*VpcV1) NewVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype(subnet SubnetIdentityIntf, mode string) (_model *VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype, err error) {
+	_model = &VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype{
+		Subnet: subnet,
+		Mode:   core.StringPtr(mode),
+	}
+	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
+	return
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype) isaVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet() bool {
+	return true
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype) isaVPNGatewayPrototype() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype unmarshals an instance of VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype from the specified map of raw messages.
+func UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayPolicyModePrototype)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype : VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype struct
+// This model "extends" VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet
+type VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype struct {
+	// The name for this VPN gateway. The name must not be used by another VPN gateway in the VPC. If unspecified, the name
+	// will be a hyphenated list of randomly-selected words.
+	Name *string `json:"name,omitempty"`
+
+	ResourceGroup ResourceGroupIdentityIntf `json:"resource_group,omitempty"`
+
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode,omitempty"`
+
+	Subnet SubnetIdentityIntf `json:"subnet" validate:"required"`
+
+	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
+	// advertise routes with these CIDRs as route destinations.
+	AdvertisedCIDRs []string `json:"advertised_cidrs,omitempty"`
+
+	// The local autonomous system number (ASN) for this VPN gateway and its connections. The ASN values in the
+	// [restricted ASN list](
+	// https://cloud.ibm.com/docs/vpc?topic=vpc-planning-considerations-vpn#dynamic-route-based-considerations) are
+	// reserved and unavailable.
+	LocalAsn *int64 `json:"local_asn,omitempty"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode,omitempty"`
+}
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototypeAvailabilityModeZonalConst = "zonal"
+)
+
+// Constants associated with the VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototypeModeRouteConst = "route"
+)
+
+// NewVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype : Instantiate VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype (Generic Model Constructor)
+func (*VpcV1) NewVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype(subnet SubnetIdentityIntf) (_model *VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype, err error) {
+	_model = &VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype{
+		Subnet: subnet,
+	}
+	err = core.ValidateStruct(_model, "required parameters")
+	if err != nil {
+		err = core.SDKErrorf(err, "", "model-missing-required", common.GetComponentInfo())
+	}
+	return
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype) isaVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnet() bool {
+	return true
+}
+
+func (*VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype) isaVPNGatewayPrototype() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype unmarshals an instance of VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype from the specified map of raw messages.
+func UnmarshalVPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayPrototypeVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayZonalAvailabilityModeBySubnetVPNGatewayRouteModePrototype)
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetIdentity)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "advertised_cidrs-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode : VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode struct
+// This model "extends" VPNGatewayRegionalAvailabilityMode
+type VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode struct {
+	// The connections for this VPN gateway.
+	Connections []VPNGatewayConnectionReference `json:"connections" validate:"required"`
+
+	// The date and time that this VPN gateway was created.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// The CRN for this VPN gateway.
+	CRN *string `json:"crn" validate:"required"`
+
+	// The reasons for the current `health_state` (if any).
+	HealthReasons []VPNGatewayHealthReason `json:"health_reasons" validate:"required"`
+
+	// The health of this resource:
+	// - `ok`: No abnormal behavior detected
+	// - `degraded`: Experiencing compromised performance, capacity, or connectivity
+	// - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
+	// - `inapplicable`: The health state does not apply because of the current lifecycle
+	//    state. A resource with a lifecycle state of `failed` or `deleting` will have a
+	//    health state of `inapplicable`. A `pending` resource may also have this state.
+	HealthState *string `json:"health_state" validate:"required"`
+
+	// The URL for this VPN gateway.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this VPN gateway.
+	ID *string `json:"id" validate:"required"`
+
+	// The reasons for the current `lifecycle_state` (if any).
+	LifecycleReasons []VPNGatewayLifecycleReason `json:"lifecycle_reasons" validate:"required"`
+
+	// The lifecycle state of the VPN gateway.
+	LifecycleState *string `json:"lifecycle_state" validate:"required"`
+
+	// The members for the VPN gateway.
+	Members []VPNGatewayMember `json:"members" validate:"required"`
+
+	// The name for this VPN gateway. The name is unique across all VPN gateways in the VPC.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource group for this VPN gateway.
+	ResourceGroup *ResourceGroupReference `json:"resource_group" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+
+	Subnet *SubnetReference `json:"subnet,omitempty"`
+
+	// The VPC this VPN gateway resides in.
+	VPC *VPCReference `json:"vpc" validate:"required"`
+
+	// The availability mode of the VPN gateway:
+	// - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+	//   provides zone-level redundancy.
+	AvailabilityMode *string `json:"availability_mode" validate:"required"`
+
+	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
+	// advertise routes with these CIDRs as route destinations.
+	AdvertisedCIDRs []string `json:"advertised_cidrs" validate:"required"`
+
+	// The local autonomous system number (ASN) for this VPN gateway and its connections.
+	LocalAsn *int64 `json:"local_asn" validate:"required"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode" validate:"required"`
+}
+
+// Constants associated with the VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode.HealthState property.
+// The health of this resource:
+//   - `ok`: No abnormal behavior detected
+//   - `degraded`: Experiencing compromised performance, capacity, or connectivity
+//   - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
+//   - `inapplicable`: The health state does not apply because of the current lifecycle
+//     state. A resource with a lifecycle state of `failed` or `deleting` will have a
+//     health state of `inapplicable`. A `pending` resource may also have this state.
+const (
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeHealthStateDegradedConst     = "degraded"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeHealthStateFaultedConst      = "faulted"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeHealthStateInapplicableConst = "inapplicable"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeHealthStateOkConst           = "ok"
+)
+
+// Constants associated with the VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode.LifecycleState property.
+// The lifecycle state of the VPN gateway.
+const (
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeLifecycleStateDeletingConst  = "deleting"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeLifecycleStateFailedConst    = "failed"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeLifecycleStatePendingConst   = "pending"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeLifecycleStateStableConst    = "stable"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeLifecycleStateSuspendedConst = "suspended"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeLifecycleStateUpdatingConst  = "updating"
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeLifecycleStateWaitingConst   = "waiting"
+)
+
+// Constants associated with the VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode.ResourceType property.
+// The resource type.
+const (
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeResourceTypeVPNGatewayConst = "vpn_gateway"
+)
+
+// Constants associated with the VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `regional`: The VPN gateway is deployed across multiple zones in the region. This mode
+//     provides zone-level redundancy.
+const (
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeAvailabilityModeRegionalConst = "regional"
+)
+
+// Constants associated with the VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayRegionalAvailabilityModeVPNGatewayRouteModeModeRouteConst = "route"
+)
+
+func (*VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode) isaVPNGatewayRegionalAvailabilityMode() bool {
+	return true
+}
+
+func (*VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode) isaVPNGateway() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode unmarshals an instance of VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode from the specified map of raw messages.
+func UnmarshalVPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayRegionalAvailabilityModeVPNGatewayRouteMode)
+	err = core.UnmarshalModel(m, "connections", &obj.Connections, UnmarshalVPNGatewayConnectionReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "connections-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "crn", &obj.CRN)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "crn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "health_reasons", &obj.HealthReasons, UnmarshalVPNGatewayHealthReason)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "health_reasons-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "health_state", &obj.HealthState)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "health_state-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "lifecycle_reasons", &obj.LifecycleReasons, UnmarshalVPNGatewayLifecycleReason)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "lifecycle_reasons-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "lifecycle_state", &obj.LifecycleState)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "lifecycle_state-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMember)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "vpc", &obj.VPC, UnmarshalVPCReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "vpc-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "advertised_cidrs-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode : VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode struct
+// This model "extends" VPNGatewayZonalAvailabilityMode
+type VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode struct {
+	// The connections for this VPN gateway.
+	Connections []VPNGatewayConnectionReference `json:"connections" validate:"required"`
+
+	// The date and time that this VPN gateway was created.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// The CRN for this VPN gateway.
+	CRN *string `json:"crn" validate:"required"`
+
+	// The reasons for the current `health_state` (if any).
+	HealthReasons []VPNGatewayHealthReason `json:"health_reasons" validate:"required"`
+
+	// The health of this resource:
+	// - `ok`: No abnormal behavior detected
+	// - `degraded`: Experiencing compromised performance, capacity, or connectivity
+	// - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
+	// - `inapplicable`: The health state does not apply because of the current lifecycle
+	//    state. A resource with a lifecycle state of `failed` or `deleting` will have a
+	//    health state of `inapplicable`. A `pending` resource may also have this state.
+	HealthState *string `json:"health_state" validate:"required"`
+
+	// The URL for this VPN gateway.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this VPN gateway.
+	ID *string `json:"id" validate:"required"`
+
+	// The reasons for the current `lifecycle_state` (if any).
+	LifecycleReasons []VPNGatewayLifecycleReason `json:"lifecycle_reasons" validate:"required"`
+
+	// The lifecycle state of the VPN gateway.
+	LifecycleState *string `json:"lifecycle_state" validate:"required"`
+
+	// The members for the VPN gateway.
+	Members []VPNGatewayMember `json:"members" validate:"required"`
+
+	// The name for this VPN gateway. The name is unique across all VPN gateways in the VPC.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource group for this VPN gateway.
+	ResourceGroup *ResourceGroupReference `json:"resource_group" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+
+	// The VPC this VPN gateway resides in.
+	VPC *VPCReference `json:"vpc" validate:"required"`
+
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode" validate:"required"`
+
+	Subnet *SubnetReference `json:"subnet" validate:"required"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode" validate:"required"`
+}
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode.HealthState property.
+// The health of this resource:
+//   - `ok`: No abnormal behavior detected
+//   - `degraded`: Experiencing compromised performance, capacity, or connectivity
+//   - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
+//   - `inapplicable`: The health state does not apply because of the current lifecycle
+//     state. A resource with a lifecycle state of `failed` or `deleting` will have a
+//     health state of `inapplicable`. A `pending` resource may also have this state.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeHealthStateDegradedConst     = "degraded"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeHealthStateFaultedConst      = "faulted"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeHealthStateInapplicableConst = "inapplicable"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeHealthStateOkConst           = "ok"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode.LifecycleState property.
+// The lifecycle state of the VPN gateway.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeLifecycleStateDeletingConst  = "deleting"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeLifecycleStateFailedConst    = "failed"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeLifecycleStatePendingConst   = "pending"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeLifecycleStateStableConst    = "stable"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeLifecycleStateSuspendedConst = "suspended"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeLifecycleStateUpdatingConst  = "updating"
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeLifecycleStateWaitingConst   = "waiting"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode.ResourceType property.
+// The resource type.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeResourceTypeVPNGatewayConst = "vpn_gateway"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeAvailabilityModeZonalConst = "zonal"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayPolicyModeModePolicyConst = "policy"
+)
+
+func (*VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode) isaVPNGatewayZonalAvailabilityMode() bool {
+	return true
+}
+
+func (*VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode) isaVPNGateway() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode unmarshals an instance of VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode from the specified map of raw messages.
+func UnmarshalVPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayZonalAvailabilityModeVPNGatewayPolicyMode)
+	err = core.UnmarshalModel(m, "connections", &obj.Connections, UnmarshalVPNGatewayConnectionReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "connections-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "crn", &obj.CRN)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "crn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "health_reasons", &obj.HealthReasons, UnmarshalVPNGatewayHealthReason)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "health_reasons-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "health_state", &obj.HealthState)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "health_state-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "lifecycle_reasons", &obj.LifecycleReasons, UnmarshalVPNGatewayLifecycleReason)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "lifecycle_reasons-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "lifecycle_state", &obj.LifecycleState)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "lifecycle_state-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMember)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "vpc", &obj.VPC, UnmarshalVPCReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "vpc-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
+		return
+	}
+	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
+	return
+}
+
+// VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode : VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode struct
+// This model "extends" VPNGatewayZonalAvailabilityMode
+type VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode struct {
+	// The connections for this VPN gateway.
+	Connections []VPNGatewayConnectionReference `json:"connections" validate:"required"`
+
+	// The date and time that this VPN gateway was created.
+	CreatedAt *strfmt.DateTime `json:"created_at" validate:"required"`
+
+	// The CRN for this VPN gateway.
+	CRN *string `json:"crn" validate:"required"`
+
+	// The reasons for the current `health_state` (if any).
+	HealthReasons []VPNGatewayHealthReason `json:"health_reasons" validate:"required"`
+
+	// The health of this resource:
+	// - `ok`: No abnormal behavior detected
+	// - `degraded`: Experiencing compromised performance, capacity, or connectivity
+	// - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
+	// - `inapplicable`: The health state does not apply because of the current lifecycle
+	//    state. A resource with a lifecycle state of `failed` or `deleting` will have a
+	//    health state of `inapplicable`. A `pending` resource may also have this state.
+	HealthState *string `json:"health_state" validate:"required"`
+
+	// The URL for this VPN gateway.
+	Href *string `json:"href" validate:"required"`
+
+	// The unique identifier for this VPN gateway.
+	ID *string `json:"id" validate:"required"`
+
+	// The reasons for the current `lifecycle_state` (if any).
+	LifecycleReasons []VPNGatewayLifecycleReason `json:"lifecycle_reasons" validate:"required"`
+
+	// The lifecycle state of the VPN gateway.
+	LifecycleState *string `json:"lifecycle_state" validate:"required"`
+
+	// The members for the VPN gateway.
+	Members []VPNGatewayMember `json:"members" validate:"required"`
+
+	// The name for this VPN gateway. The name is unique across all VPN gateways in the VPC.
+	Name *string `json:"name" validate:"required"`
+
+	// The resource group for this VPN gateway.
+	ResourceGroup *ResourceGroupReference `json:"resource_group" validate:"required"`
+
+	// The resource type.
+	ResourceType *string `json:"resource_type" validate:"required"`
+
+	// The VPC this VPN gateway resides in.
+	VPC *VPCReference `json:"vpc" validate:"required"`
+
+	// The availability mode of the VPN gateway:
+	// - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+	//   limited to that zone.
+	AvailabilityMode *string `json:"availability_mode" validate:"required"`
+
+	Subnet *SubnetReference `json:"subnet" validate:"required"`
+
+	// The static CIDRs advertised through any enabled routing protocol (for example, BGP). The routing protocol will
+	// advertise routes with these CIDRs as route destinations.
+	AdvertisedCIDRs []string `json:"advertised_cidrs" validate:"required"`
+
+	// The local autonomous system number (ASN) for this VPN gateway and its connections.
+	LocalAsn *int64 `json:"local_asn" validate:"required"`
+
+	// The mode for this VPN gateway.
+	Mode *string `json:"mode" validate:"required"`
+}
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode.HealthState property.
+// The health of this resource:
+//   - `ok`: No abnormal behavior detected
+//   - `degraded`: Experiencing compromised performance, capacity, or connectivity
+//   - `faulted`: Completely unreachable, inoperative, or otherwise entirely incapacitated
+//   - `inapplicable`: The health state does not apply because of the current lifecycle
+//     state. A resource with a lifecycle state of `failed` or `deleting` will have a
+//     health state of `inapplicable`. A `pending` resource may also have this state.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeHealthStateDegradedConst     = "degraded"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeHealthStateFaultedConst      = "faulted"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeHealthStateInapplicableConst = "inapplicable"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeHealthStateOkConst           = "ok"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode.LifecycleState property.
+// The lifecycle state of the VPN gateway.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeLifecycleStateDeletingConst  = "deleting"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeLifecycleStateFailedConst    = "failed"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeLifecycleStatePendingConst   = "pending"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeLifecycleStateStableConst    = "stable"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeLifecycleStateSuspendedConst = "suspended"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeLifecycleStateUpdatingConst  = "updating"
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeLifecycleStateWaitingConst   = "waiting"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode.ResourceType property.
+// The resource type.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeResourceTypeVPNGatewayConst = "vpn_gateway"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode.AvailabilityMode property.
+// The availability mode of the VPN gateway:
+//   - `zonal`: The VPN gateway is deployed in a single zone in the region. Availability is
+//     limited to that zone.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeAvailabilityModeZonalConst = "zonal"
+)
+
+// Constants associated with the VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode.Mode property.
+// The mode for this VPN gateway.
+const (
+	VPNGatewayZonalAvailabilityModeVPNGatewayRouteModeModeRouteConst = "route"
+)
+
+func (*VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode) isaVPNGatewayZonalAvailabilityMode() bool {
+	return true
+}
+
+func (*VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode) isaVPNGateway() bool {
+	return true
+}
+
+// UnmarshalVPNGatewayZonalAvailabilityModeVPNGatewayRouteMode unmarshals an instance of VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode from the specified map of raw messages.
+func UnmarshalVPNGatewayZonalAvailabilityModeVPNGatewayRouteMode(m map[string]json.RawMessage, result interface{}) (err error) {
+	obj := new(VPNGatewayZonalAvailabilityModeVPNGatewayRouteMode)
+	err = core.UnmarshalModel(m, "connections", &obj.Connections, UnmarshalVPNGatewayConnectionReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "connections-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "created_at", &obj.CreatedAt)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "created_at-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "crn", &obj.CRN)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "crn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "health_reasons", &obj.HealthReasons, UnmarshalVPNGatewayHealthReason)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "health_reasons-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "health_state", &obj.HealthState)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "health_state-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "href", &obj.Href)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "href-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "id", &obj.ID)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "id-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "lifecycle_reasons", &obj.LifecycleReasons, UnmarshalVPNGatewayLifecycleReason)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "lifecycle_reasons-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "lifecycle_state", &obj.LifecycleState)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "lifecycle_state-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "members", &obj.Members, UnmarshalVPNGatewayMember)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "members-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "name", &obj.Name)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "name-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "resource_group", &obj.ResourceGroup, UnmarshalResourceGroupReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_group-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "resource_type", &obj.ResourceType)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "resource_type-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "vpc", &obj.VPC, UnmarshalVPCReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "vpc-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "availability_mode", &obj.AvailabilityMode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "availability_mode-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalModel(m, "subnet", &obj.Subnet, UnmarshalSubnetReference)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "subnet-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "advertised_cidrs", &obj.AdvertisedCIDRs)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "advertised_cidrs-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "local_asn", &obj.LocalAsn)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "local_asn-error", common.GetComponentInfo())
+		return
+	}
+	err = core.UnmarshalPrimitive(m, "mode", &obj.Mode)
+	if err != nil {
+		err = core.SDKErrorf(err, "", "mode-error", common.GetComponentInfo())
 		return
 	}
 	reflect.ValueOf(result).Elem().Set(reflect.ValueOf(obj))
@@ -179852,7 +183839,7 @@ func (vpc *VpcV1) NewBackupPoliciesPager(options *ListBackupPoliciesOptions) (pa
 		return
 	}
 
-	var optionsCopy ListBackupPoliciesOptions = *options
+	optionsCopy := *options
 	pager = &BackupPoliciesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -179944,7 +183931,7 @@ func (vpc *VpcV1) NewBackupPolicyJobsPager(options *ListBackupPolicyJobsOptions)
 		return
 	}
 
-	var optionsCopy ListBackupPolicyJobsOptions = *options
+	optionsCopy := *options
 	pager = &BackupPolicyJobsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180036,7 +184023,7 @@ func (vpc *VpcV1) NewBareMetalServerCapacitiesPager(options *ListBareMetalServer
 		return
 	}
 
-	var optionsCopy ListBareMetalServerCapacitiesOptions = *options
+	optionsCopy := *options
 	pager = &BareMetalServerCapacitiesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180128,7 +184115,7 @@ func (vpc *VpcV1) NewBareMetalServerProfilesPager(options *ListBareMetalServerPr
 		return
 	}
 
-	var optionsCopy ListBareMetalServerProfilesOptions = *options
+	optionsCopy := *options
 	pager = &BareMetalServerProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180220,7 +184207,7 @@ func (vpc *VpcV1) NewBareMetalServersPager(options *ListBareMetalServersOptions)
 		return
 	}
 
-	var optionsCopy ListBareMetalServersOptions = *options
+	optionsCopy := *options
 	pager = &BareMetalServersPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180312,7 +184299,7 @@ func (vpc *VpcV1) NewBareMetalServerNetworkAttachmentsPager(options *ListBareMet
 		return
 	}
 
-	var optionsCopy ListBareMetalServerNetworkAttachmentsOptions = *options
+	optionsCopy := *options
 	pager = &BareMetalServerNetworkAttachmentsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180404,7 +184391,7 @@ func (vpc *VpcV1) NewBareMetalServerNetworkInterfacesPager(options *ListBareMeta
 		return
 	}
 
-	var optionsCopy ListBareMetalServerNetworkInterfacesOptions = *options
+	optionsCopy := *options
 	pager = &BareMetalServerNetworkInterfacesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180496,7 +184483,7 @@ func (vpc *VpcV1) NewClusterNetworkProfilesPager(options *ListClusterNetworkProf
 		return
 	}
 
-	var optionsCopy ListClusterNetworkProfilesOptions = *options
+	optionsCopy := *options
 	pager = &ClusterNetworkProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180588,7 +184575,7 @@ func (vpc *VpcV1) NewClusterNetworksPager(options *ListClusterNetworksOptions) (
 		return
 	}
 
-	var optionsCopy ListClusterNetworksOptions = *options
+	optionsCopy := *options
 	pager = &ClusterNetworksPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180680,7 +184667,7 @@ func (vpc *VpcV1) NewClusterNetworkInterfacesPager(options *ListClusterNetworkIn
 		return
 	}
 
-	var optionsCopy ListClusterNetworkInterfacesOptions = *options
+	optionsCopy := *options
 	pager = &ClusterNetworkInterfacesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180772,7 +184759,7 @@ func (vpc *VpcV1) NewClusterNetworkSubnetsPager(options *ListClusterNetworkSubne
 		return
 	}
 
-	var optionsCopy ListClusterNetworkSubnetsOptions = *options
+	optionsCopy := *options
 	pager = &ClusterNetworkSubnetsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180864,7 +184851,7 @@ func (vpc *VpcV1) NewClusterNetworkSubnetReservedIpsPager(options *ListClusterNe
 		return
 	}
 
-	var optionsCopy ListClusterNetworkSubnetReservedIpsOptions = *options
+	optionsCopy := *options
 	pager = &ClusterNetworkSubnetReservedIpsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -180956,7 +184943,7 @@ func (vpc *VpcV1) NewDedicatedHostGroupsPager(options *ListDedicatedHostGroupsOp
 		return
 	}
 
-	var optionsCopy ListDedicatedHostGroupsOptions = *options
+	optionsCopy := *options
 	pager = &DedicatedHostGroupsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181048,7 +185035,7 @@ func (vpc *VpcV1) NewDedicatedHostProfilesPager(options *ListDedicatedHostProfil
 		return
 	}
 
-	var optionsCopy ListDedicatedHostProfilesOptions = *options
+	optionsCopy := *options
 	pager = &DedicatedHostProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181140,7 +185127,7 @@ func (vpc *VpcV1) NewDedicatedHostsPager(options *ListDedicatedHostsOptions) (pa
 		return
 	}
 
-	var optionsCopy ListDedicatedHostsOptions = *options
+	optionsCopy := *options
 	pager = &DedicatedHostsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181232,7 +185219,7 @@ func (vpc *VpcV1) NewEndpointGatewaysPager(options *ListEndpointGatewaysOptions)
 		return
 	}
 
-	var optionsCopy ListEndpointGatewaysOptions = *options
+	optionsCopy := *options
 	pager = &EndpointGatewaysPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181324,7 +185311,7 @@ func (vpc *VpcV1) NewEndpointGatewayIpsPager(options *ListEndpointGatewayIpsOpti
 		return
 	}
 
-	var optionsCopy ListEndpointGatewayIpsOptions = *options
+	optionsCopy := *options
 	pager = &EndpointGatewayIpsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181416,7 +185403,7 @@ func (vpc *VpcV1) NewEndpointGatewayResourceBindingsPager(options *ListEndpointG
 		return
 	}
 
-	var optionsCopy ListEndpointGatewayResourceBindingsOptions = *options
+	optionsCopy := *options
 	pager = &EndpointGatewayResourceBindingsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181508,7 +185495,7 @@ func (vpc *VpcV1) NewFloatingIPProfilesPager(options *ListFloatingIPProfilesOpti
 		return
 	}
 
-	var optionsCopy ListFloatingIPProfilesOptions = *options
+	optionsCopy := *options
 	pager = &FloatingIPProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181600,7 +185587,7 @@ func (vpc *VpcV1) NewFloatingIpsPager(options *ListFloatingIpsOptions) (pager *F
 		return
 	}
 
-	var optionsCopy ListFloatingIpsOptions = *options
+	optionsCopy := *options
 	pager = &FloatingIpsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181692,7 +185679,7 @@ func (vpc *VpcV1) NewFlowLogCollectorsPager(options *ListFlowLogCollectorsOption
 		return
 	}
 
-	var optionsCopy ListFlowLogCollectorsOptions = *options
+	optionsCopy := *options
 	pager = &FlowLogCollectorsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181784,7 +185771,7 @@ func (vpc *VpcV1) NewImagesPager(options *ListImagesOptions) (pager *ImagesPager
 		return
 	}
 
-	var optionsCopy ListImagesOptions = *options
+	optionsCopy := *options
 	pager = &ImagesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181876,7 +185863,7 @@ func (vpc *VpcV1) NewImageBareMetalServerProfilesPager(options *ListImageBareMet
 		return
 	}
 
-	var optionsCopy ListImageBareMetalServerProfilesOptions = *options
+	optionsCopy := *options
 	pager = &ImageBareMetalServerProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -181968,7 +185955,7 @@ func (vpc *VpcV1) NewImageInstanceProfilesPager(options *ListImageInstanceProfil
 		return
 	}
 
-	var optionsCopy ListImageInstanceProfilesOptions = *options
+	optionsCopy := *options
 	pager = &ImageInstanceProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182060,7 +186047,7 @@ func (vpc *VpcV1) NewOperatingSystemsPager(options *ListOperatingSystemsOptions)
 		return
 	}
 
-	var optionsCopy ListOperatingSystemsOptions = *options
+	optionsCopy := *options
 	pager = &OperatingSystemsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182152,7 +186139,7 @@ func (vpc *VpcV1) NewInstanceGroupsPager(options *ListInstanceGroupsOptions) (pa
 		return
 	}
 
-	var optionsCopy ListInstanceGroupsOptions = *options
+	optionsCopy := *options
 	pager = &InstanceGroupsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182244,7 +186231,7 @@ func (vpc *VpcV1) NewInstanceGroupManagersPager(options *ListInstanceGroupManage
 		return
 	}
 
-	var optionsCopy ListInstanceGroupManagersOptions = *options
+	optionsCopy := *options
 	pager = &InstanceGroupManagersPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182336,7 +186323,7 @@ func (vpc *VpcV1) NewInstanceGroupManagerActionsPager(options *ListInstanceGroup
 		return
 	}
 
-	var optionsCopy ListInstanceGroupManagerActionsOptions = *options
+	optionsCopy := *options
 	pager = &InstanceGroupManagerActionsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182428,7 +186415,7 @@ func (vpc *VpcV1) NewInstanceGroupManagerPoliciesPager(options *ListInstanceGrou
 		return
 	}
 
-	var optionsCopy ListInstanceGroupManagerPoliciesOptions = *options
+	optionsCopy := *options
 	pager = &InstanceGroupManagerPoliciesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182520,7 +186507,7 @@ func (vpc *VpcV1) NewInstanceGroupMembershipsPager(options *ListInstanceGroupMem
 		return
 	}
 
-	var optionsCopy ListInstanceGroupMembershipsOptions = *options
+	optionsCopy := *options
 	pager = &InstanceGroupMembershipsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182612,7 +186599,7 @@ func (vpc *VpcV1) NewInstanceProfilesPager(options *ListInstanceProfilesOptions)
 		return
 	}
 
-	var optionsCopy ListInstanceProfilesOptions = *options
+	optionsCopy := *options
 	pager = &InstanceProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182704,7 +186691,7 @@ func (vpc *VpcV1) NewInstancesPager(options *ListInstancesOptions) (pager *Insta
 		return
 	}
 
-	var optionsCopy ListInstancesOptions = *options
+	optionsCopy := *options
 	pager = &InstancesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182796,7 +186783,7 @@ func (vpc *VpcV1) NewInstanceClusterNetworkAttachmentsPager(options *ListInstanc
 		return
 	}
 
-	var optionsCopy ListInstanceClusterNetworkAttachmentsOptions = *options
+	optionsCopy := *options
 	pager = &InstanceClusterNetworkAttachmentsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182888,7 +186875,7 @@ func (vpc *VpcV1) NewInstanceNetworkInterfaceIpsPager(options *ListInstanceNetwo
 		return
 	}
 
-	var optionsCopy ListInstanceNetworkInterfaceIpsOptions = *options
+	optionsCopy := *options
 	pager = &InstanceNetworkInterfaceIpsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -182980,7 +186967,7 @@ func (vpc *VpcV1) NewKeysPager(options *ListKeysOptions) (pager *KeysPager, err 
 		return
 	}
 
-	var optionsCopy ListKeysOptions = *options
+	optionsCopy := *options
 	pager = &KeysPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183072,7 +187059,7 @@ func (vpc *VpcV1) NewLoadBalancerProfilesPager(options *ListLoadBalancerProfiles
 		return
 	}
 
-	var optionsCopy ListLoadBalancerProfilesOptions = *options
+	optionsCopy := *options
 	pager = &LoadBalancerProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183164,7 +187151,7 @@ func (vpc *VpcV1) NewLoadBalancersPager(options *ListLoadBalancersOptions) (page
 		return
 	}
 
-	var optionsCopy ListLoadBalancersOptions = *options
+	optionsCopy := *options
 	pager = &LoadBalancersPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183256,7 +187243,7 @@ func (vpc *VpcV1) NewNetworkAclsPager(options *ListNetworkAclsOptions) (pager *N
 		return
 	}
 
-	var optionsCopy ListNetworkAclsOptions = *options
+	optionsCopy := *options
 	pager = &NetworkAclsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183348,7 +187335,7 @@ func (vpc *VpcV1) NewNetworkACLRulesPager(options *ListNetworkACLRulesOptions) (
 		return
 	}
 
-	var optionsCopy ListNetworkACLRulesOptions = *options
+	optionsCopy := *options
 	pager = &NetworkACLRulesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183440,7 +187427,7 @@ func (vpc *VpcV1) NewPlacementGroupsPager(options *ListPlacementGroupsOptions) (
 		return
 	}
 
-	var optionsCopy ListPlacementGroupsOptions = *options
+	optionsCopy := *options
 	pager = &PlacementGroupsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183532,7 +187519,7 @@ func (vpc *VpcV1) NewPrivatePathServiceGatewaysPager(options *ListPrivatePathSer
 		return
 	}
 
-	var optionsCopy ListPrivatePathServiceGatewaysOptions = *options
+	optionsCopy := *options
 	pager = &PrivatePathServiceGatewaysPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183624,7 +187611,7 @@ func (vpc *VpcV1) NewPrivatePathServiceGatewayAccountPoliciesPager(options *List
 		return
 	}
 
-	var optionsCopy ListPrivatePathServiceGatewayAccountPoliciesOptions = *options
+	optionsCopy := *options
 	pager = &PrivatePathServiceGatewayAccountPoliciesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183716,7 +187703,7 @@ func (vpc *VpcV1) NewPrivatePathServiceGatewayEndpointGatewayBindingsPager(optio
 		return
 	}
 
-	var optionsCopy ListPrivatePathServiceGatewayEndpointGatewayBindingsOptions = *options
+	optionsCopy := *options
 	pager = &PrivatePathServiceGatewayEndpointGatewayBindingsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183808,7 +187795,7 @@ func (vpc *VpcV1) NewPublicAddressRangeAuthorizedCIDRsPager(options *ListPublicA
 		return
 	}
 
-	var optionsCopy ListPublicAddressRangeAuthorizedCIDRsOptions = *options
+	optionsCopy := *options
 	pager = &PublicAddressRangeAuthorizedCIDRsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183900,7 +187887,7 @@ func (vpc *VpcV1) NewPublicAddressRangeAuthorizedCIDRAllocationsPager(options *L
 		return
 	}
 
-	var optionsCopy ListPublicAddressRangeAuthorizedCIDRAllocationsOptions = *options
+	optionsCopy := *options
 	pager = &PublicAddressRangeAuthorizedCIDRAllocationsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -183992,7 +187979,7 @@ func (vpc *VpcV1) NewPublicAddressRangeProfilesPager(options *ListPublicAddressR
 		return
 	}
 
-	var optionsCopy ListPublicAddressRangeProfilesOptions = *options
+	optionsCopy := *options
 	pager = &PublicAddressRangeProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184084,7 +188071,7 @@ func (vpc *VpcV1) NewPublicAddressRangesPager(options *ListPublicAddressRangesOp
 		return
 	}
 
-	var optionsCopy ListPublicAddressRangesOptions = *options
+	optionsCopy := *options
 	pager = &PublicAddressRangesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184176,7 +188163,7 @@ func (vpc *VpcV1) NewPublicGatewaysPager(options *ListPublicGatewaysOptions) (pa
 		return
 	}
 
-	var optionsCopy ListPublicGatewaysOptions = *options
+	optionsCopy := *options
 	pager = &PublicGatewaysPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184268,7 +188255,7 @@ func (vpc *VpcV1) NewReservationsPager(options *ListReservationsOptions) (pager 
 		return
 	}
 
-	var optionsCopy ListReservationsOptions = *options
+	optionsCopy := *options
 	pager = &ReservationsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184360,7 +188347,7 @@ func (vpc *VpcV1) NewSecurityGroupsPager(options *ListSecurityGroupsOptions) (pa
 		return
 	}
 
-	var optionsCopy ListSecurityGroupsOptions = *options
+	optionsCopy := *options
 	pager = &SecurityGroupsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184452,7 +188439,7 @@ func (vpc *VpcV1) NewSecurityGroupTargetsPager(options *ListSecurityGroupTargets
 		return
 	}
 
-	var optionsCopy ListSecurityGroupTargetsOptions = *options
+	optionsCopy := *options
 	pager = &SecurityGroupTargetsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184544,7 +188531,7 @@ func (vpc *VpcV1) NewShareProfilesPager(options *ListShareProfilesOptions) (page
 		return
 	}
 
-	var optionsCopy ListShareProfilesOptions = *options
+	optionsCopy := *options
 	pager = &ShareProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184636,7 +188623,7 @@ func (vpc *VpcV1) NewSharesPager(options *ListSharesOptions) (pager *SharesPager
 		return
 	}
 
-	var optionsCopy ListSharesOptions = *options
+	optionsCopy := *options
 	pager = &SharesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184728,7 +188715,7 @@ func (vpc *VpcV1) NewShareAccessorBindingsPager(options *ListShareAccessorBindin
 		return
 	}
 
-	var optionsCopy ListShareAccessorBindingsOptions = *options
+	optionsCopy := *options
 	pager = &ShareAccessorBindingsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184820,7 +188807,7 @@ func (vpc *VpcV1) NewShareMountTargetsPager(options *ListShareMountTargetsOption
 		return
 	}
 
-	var optionsCopy ListShareMountTargetsOptions = *options
+	optionsCopy := *options
 	pager = &ShareMountTargetsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -184912,7 +188899,7 @@ func (vpc *VpcV1) NewShareSnapshotsPager(options *ListShareSnapshotsOptions) (pa
 		return
 	}
 
-	var optionsCopy ListShareSnapshotsOptions = *options
+	optionsCopy := *options
 	pager = &ShareSnapshotsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185004,7 +188991,7 @@ func (vpc *VpcV1) NewSnapshotConsistencyGroupsPager(options *ListSnapshotConsist
 		return
 	}
 
-	var optionsCopy ListSnapshotConsistencyGroupsOptions = *options
+	optionsCopy := *options
 	pager = &SnapshotConsistencyGroupsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185096,7 +189083,7 @@ func (vpc *VpcV1) NewSnapshotsPager(options *ListSnapshotsOptions) (pager *Snaps
 		return
 	}
 
-	var optionsCopy ListSnapshotsOptions = *options
+	optionsCopy := *options
 	pager = &SnapshotsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185188,7 +189175,7 @@ func (vpc *VpcV1) NewSnapshotInstanceProfilesPager(options *ListSnapshotInstance
 		return
 	}
 
-	var optionsCopy ListSnapshotInstanceProfilesOptions = *options
+	optionsCopy := *options
 	pager = &SnapshotInstanceProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185280,7 +189267,7 @@ func (vpc *VpcV1) NewSubnetsPager(options *ListSubnetsOptions) (pager *SubnetsPa
 		return
 	}
 
-	var optionsCopy ListSubnetsOptions = *options
+	optionsCopy := *options
 	pager = &SubnetsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185372,7 +189359,7 @@ func (vpc *VpcV1) NewSubnetReservedIpsPager(options *ListSubnetReservedIpsOption
 		return
 	}
 
-	var optionsCopy ListSubnetReservedIpsOptions = *options
+	optionsCopy := *options
 	pager = &SubnetReservedIpsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185464,7 +189451,7 @@ func (vpc *VpcV1) NewVirtualNetworkInterfacesPager(options *ListVirtualNetworkIn
 		return
 	}
 
-	var optionsCopy ListVirtualNetworkInterfacesOptions = *options
+	optionsCopy := *options
 	pager = &VirtualNetworkInterfacesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185556,7 +189543,7 @@ func (vpc *VpcV1) NewNetworkInterfaceFloatingIpsPager(options *ListNetworkInterf
 		return
 	}
 
-	var optionsCopy ListNetworkInterfaceFloatingIpsOptions = *options
+	optionsCopy := *options
 	pager = &NetworkInterfaceFloatingIpsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185648,7 +189635,7 @@ func (vpc *VpcV1) NewVirtualNetworkInterfaceIpsPager(options *ListVirtualNetwork
 		return
 	}
 
-	var optionsCopy ListVirtualNetworkInterfaceIpsOptions = *options
+	optionsCopy := *options
 	pager = &VirtualNetworkInterfaceIpsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185740,7 +189727,7 @@ func (vpc *VpcV1) NewVolumeProfilesPager(options *ListVolumeProfilesOptions) (pa
 		return
 	}
 
-	var optionsCopy ListVolumeProfilesOptions = *options
+	optionsCopy := *options
 	pager = &VolumeProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185832,7 +189819,7 @@ func (vpc *VpcV1) NewVolumesPager(options *ListVolumesOptions) (pager *VolumesPa
 		return
 	}
 
-	var optionsCopy ListVolumesOptions = *options
+	optionsCopy := *options
 	pager = &VolumesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -185924,7 +189911,7 @@ func (vpc *VpcV1) NewVolumeInstanceProfilesPager(options *ListVolumeInstanceProf
 		return
 	}
 
-	var optionsCopy ListVolumeInstanceProfilesOptions = *options
+	optionsCopy := *options
 	pager = &VolumeInstanceProfilesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186016,7 +190003,7 @@ func (vpc *VpcV1) NewVolumeJobsPager(options *ListVolumeJobsOptions) (pager *Vol
 		return
 	}
 
-	var optionsCopy ListVolumeJobsOptions = *options
+	optionsCopy := *options
 	pager = &VolumeJobsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186108,7 +190095,7 @@ func (vpc *VpcV1) NewVpcsPager(options *ListVpcsOptions) (pager *VpcsPager, err 
 		return
 	}
 
-	var optionsCopy ListVpcsOptions = *options
+	optionsCopy := *options
 	pager = &VpcsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186200,7 +190187,7 @@ func (vpc *VpcV1) NewVPCAddressPrefixesPager(options *ListVPCAddressPrefixesOpti
 		return
 	}
 
-	var optionsCopy ListVPCAddressPrefixesOptions = *options
+	optionsCopy := *options
 	pager = &VPCAddressPrefixesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186292,7 +190279,7 @@ func (vpc *VpcV1) NewVPCDnsResolutionBindingsPager(options *ListVPCDnsResolution
 		return
 	}
 
-	var optionsCopy ListVPCDnsResolutionBindingsOptions = *options
+	optionsCopy := *options
 	pager = &VPCDnsResolutionBindingsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186384,7 +190371,7 @@ func (vpc *VpcV1) NewVPCRoutesPager(options *ListVPCRoutesOptions) (pager *VPCRo
 		return
 	}
 
-	var optionsCopy ListVPCRoutesOptions = *options
+	optionsCopy := *options
 	pager = &VPCRoutesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186476,7 +190463,7 @@ func (vpc *VpcV1) NewVPCRoutingTablesPager(options *ListVPCRoutingTablesOptions)
 		return
 	}
 
-	var optionsCopy ListVPCRoutingTablesOptions = *options
+	optionsCopy := *options
 	pager = &VPCRoutingTablesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186568,7 +190555,7 @@ func (vpc *VpcV1) NewVPCRoutingTableRoutesPager(options *ListVPCRoutingTableRout
 		return
 	}
 
-	var optionsCopy ListVPCRoutingTableRoutesOptions = *options
+	optionsCopy := *options
 	pager = &VPCRoutingTableRoutesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186660,7 +190647,7 @@ func (vpc *VpcV1) NewIkePoliciesPager(options *ListIkePoliciesOptions) (pager *I
 		return
 	}
 
-	var optionsCopy ListIkePoliciesOptions = *options
+	optionsCopy := *options
 	pager = &IkePoliciesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186752,7 +190739,7 @@ func (vpc *VpcV1) NewIkePolicyConnectionsPager(options *ListIkePolicyConnections
 		return
 	}
 
-	var optionsCopy ListIkePolicyConnectionsOptions = *options
+	optionsCopy := *options
 	pager = &IkePolicyConnectionsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186844,7 +190831,7 @@ func (vpc *VpcV1) NewIpsecPoliciesPager(options *ListIpsecPoliciesOptions) (page
 		return
 	}
 
-	var optionsCopy ListIpsecPoliciesOptions = *options
+	optionsCopy := *options
 	pager = &IpsecPoliciesPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -186936,7 +190923,7 @@ func (vpc *VpcV1) NewIpsecPolicyConnectionsPager(options *ListIpsecPolicyConnect
 		return
 	}
 
-	var optionsCopy ListIpsecPolicyConnectionsOptions = *options
+	optionsCopy := *options
 	pager = &IpsecPolicyConnectionsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -187028,7 +191015,7 @@ func (vpc *VpcV1) NewVPNGatewaysPager(options *ListVPNGatewaysOptions) (pager *V
 		return
 	}
 
-	var optionsCopy ListVPNGatewaysOptions = *options
+	optionsCopy := *options
 	pager = &VPNGatewaysPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -187120,7 +191107,7 @@ func (vpc *VpcV1) NewVPNGatewayConnectionsPager(options *ListVPNGatewayConnectio
 		return
 	}
 
-	var optionsCopy ListVPNGatewayConnectionsOptions = *options
+	optionsCopy := *options
 	pager = &VPNGatewayConnectionsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -187212,7 +191199,7 @@ func (vpc *VpcV1) NewVPNGatewayServiceConnectionsPager(options *ListVPNGatewaySe
 		return
 	}
 
-	var optionsCopy ListVPNGatewayServiceConnectionsOptions = *options
+	optionsCopy := *options
 	pager = &VPNGatewayServiceConnectionsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -187304,7 +191291,7 @@ func (vpc *VpcV1) NewVPNServersPager(options *ListVPNServersOptions) (pager *VPN
 		return
 	}
 
-	var optionsCopy ListVPNServersOptions = *options
+	optionsCopy := *options
 	pager = &VPNServersPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -187396,7 +191383,7 @@ func (vpc *VpcV1) NewVPNServerClientsPager(options *ListVPNServerClientsOptions)
 		return
 	}
 
-	var optionsCopy ListVPNServerClientsOptions = *options
+	optionsCopy := *options
 	pager = &VPNServerClientsPager{
 		hasNext: true,
 		options: &optionsCopy,
@@ -187488,7 +191475,7 @@ func (vpc *VpcV1) NewVPNServerRoutesPager(options *ListVPNServerRoutesOptions) (
 		return
 	}
 
-	var optionsCopy ListVPNServerRoutesOptions = *options
+	optionsCopy := *options
 	pager = &VPNServerRoutesPager{
 		hasNext: true,
 		options: &optionsCopy,
