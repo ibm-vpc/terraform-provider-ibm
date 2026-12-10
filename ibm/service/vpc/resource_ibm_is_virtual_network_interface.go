@@ -102,7 +102,7 @@ func ResourceIBMIsVirtualNetworkInterface() *schema.Resource {
 						"deleted": &schema.Schema{
 							Type:        schema.TypeList,
 							Computed:    true,
-							Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+							Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 							Elem: &schema.Resource{
 								Schema: map[string]*schema.Schema{
 									"more_info": &schema.Schema{
@@ -183,7 +183,7 @@ func ResourceIBMIsVirtualNetworkInterface() *schema.Resource {
 						"deleted": &schema.Schema{
 							Type:        schema.TypeList,
 							Computed:    true,
-							Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+							Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 							Elem: &schema.Resource{
 								Schema: map[string]*schema.Schema{
 									"more_info": &schema.Schema{
@@ -278,10 +278,15 @@ func ResourceIBMIsVirtualNetworkInterface() *schema.Resource {
 				Description: "The target of this virtual network interface.If absent, this virtual network interface is not attached to a target.",
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
+						"crn": &schema.Schema{
+							Type:        schema.TypeString,
+							Computed:    true,
+							Description: "The CRN for this network link. Present only when the target is a network link.",
+						},
 						"deleted": &schema.Schema{
 							Type:        schema.TypeList,
 							Computed:    true,
-							Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+							Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 							Elem: &schema.Resource{
 								Schema: map[string]*schema.Schema{
 									"more_info": &schema.Schema{
@@ -295,22 +300,55 @@ func ResourceIBMIsVirtualNetworkInterface() *schema.Resource {
 						"href": &schema.Schema{
 							Type:        schema.TypeString,
 							Computed:    true,
-							Description: "The URL for this share mount target.",
+							Description: "The URL for this target. The target is a share mount target, instance network attachment, bare metal server network attachment, or network link, depending on `resource_type`.",
 						},
 						"id": &schema.Schema{
 							Type:        schema.TypeString,
 							Computed:    true,
-							Description: "The unique identifier for this share mount target.",
+							Description: "The unique identifier for this target. The target is a share mount target, instance network attachment, bare metal server network attachment, or network link, depending on `resource_type`.",
 						},
 						"name": &schema.Schema{
 							Type:        schema.TypeString,
 							Computed:    true,
-							Description: "The name for this share mount target. The name is unique across all mount targets for the file share.",
+							Description: "The name for this target. The name is unique across all mount targets for the file share, all network attachments for the instance or bare metal server, or all network links in the region, depending on `resource_type`.",
 						},
 						"resource_type": &schema.Schema{
 							Type:        schema.TypeString,
 							Computed:    true,
-							Description: "The resource type.",
+							Description: "The resource type. Possible values include `bare_metal_server_network_attachment`, `instance_network_attachment`, `network_link` and `share_mount_target`.",
+						},
+						"target": &schema.Schema{
+							Type:        schema.TypeList,
+							Computed:    true,
+							Description: "The resource provisioned in customer account which is target for network link. Present only when the target is a network link.",
+							Elem: &schema.Resource{
+								Schema: map[string]*schema.Schema{
+									"crn": &schema.Schema{
+										Type:        schema.TypeString,
+										Computed:    true,
+										Description: "The CRN for this target resource: an IBM Validation Service resource or a Power IaaS service resource.",
+									},
+									"deleted": &schema.Schema{
+										Type:        schema.TypeList,
+										Computed:    true,
+										Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
+										Elem: &schema.Resource{
+											Schema: map[string]*schema.Schema{
+												"more_info": &schema.Schema{
+													Type:        schema.TypeString,
+													Computed:    true,
+													Description: "A link to documentation about deleted resources.",
+												},
+											},
+										},
+									},
+									"resource_type": &schema.Schema{
+										Type:        schema.TypeString,
+										Computed:    true,
+										Description: "The resource type.",
+									},
+								},
+							},
 						},
 					},
 				},
@@ -329,7 +367,7 @@ func ResourceIBMIsVirtualNetworkInterface() *schema.Resource {
 						"deleted": &schema.Schema{
 							Type:        schema.TypeList,
 							Computed:    true,
-							Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+							Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 							Elem: &schema.Resource{
 								Schema: map[string]*schema.Schema{
 									"more_info": &schema.Schema{
@@ -1097,6 +1135,8 @@ func resourceIBMIsVirtualNetworkInterfaceSecurityGroupReferenceDeletedToMap(mode
 func resourceIBMIsVirtualNetworkInterfaceVirtualNetworkInterfaceTargetToMap(model vpcv1.VirtualNetworkInterfaceTargetIntf) (map[string]interface{}, error) {
 	if _, ok := model.(*vpcv1.VirtualNetworkInterfaceTargetShareMountTargetReference); ok {
 		return resourceIBMIsVirtualNetworkInterfaceVirtualNetworkInterfaceTargetShareMountTargetReferenceToMap(model.(*vpcv1.VirtualNetworkInterfaceTargetShareMountTargetReference))
+	} else if _, ok := model.(*vpcv1.VirtualNetworkInterfaceTargetNetworkLinkReference); ok {
+		return resourceIBMIsVirtualNetworkInterfaceVirtualNetworkInterfaceTargetNetworkLinkReferenceToMap(model.(*vpcv1.VirtualNetworkInterfaceTargetNetworkLinkReference))
 	} else if _, ok := model.(*vpcv1.VirtualNetworkInterfaceTargetInstanceNetworkAttachmentReferenceVirtualNetworkInterfaceContext); ok {
 		return resourceIBMIsVirtualNetworkInterfaceVirtualNetworkInterfaceTargetInstanceNetworkAttachmentReferenceVirtualNetworkInterfaceContextToMap(model.(*vpcv1.VirtualNetworkInterfaceTargetInstanceNetworkAttachmentReferenceVirtualNetworkInterfaceContext))
 	} else if _, ok := model.(*vpcv1.VirtualNetworkInterfaceTargetBareMetalServerNetworkAttachmentReferenceVirtualNetworkInterfaceContext); ok {
@@ -1123,6 +1163,16 @@ func resourceIBMIsVirtualNetworkInterfaceVirtualNetworkInterfaceTargetToMap(mode
 		if model.ResourceType != nil {
 			modelMap["resource_type"] = model.ResourceType
 		}
+		if model.CRN != nil {
+			modelMap["crn"] = model.CRN
+		}
+		if model.Target != nil {
+			targetMap, err := networkLinkTargetResourceReferenceToMap(model.Target)
+			if err != nil {
+				return modelMap, err
+			}
+			modelMap["target"] = []map[string]interface{}{targetMap}
+		}
 		return modelMap, nil
 	} else {
 		return nil, fmt.Errorf("Unrecognized vpcv1.VirtualNetworkInterfaceTargetIntf subtype encountered")
@@ -1132,6 +1182,32 @@ func resourceIBMIsVirtualNetworkInterfaceVirtualNetworkInterfaceTargetToMap(mode
 func resourceIBMIsVirtualNetworkInterfaceShareMountTargetReferenceDeletedToMap(model *vpcv1.Deleted) (map[string]interface{}, error) {
 	modelMap := make(map[string]interface{})
 	modelMap["more_info"] = model.MoreInfo
+	return modelMap, nil
+}
+
+func resourceIBMIsVirtualNetworkInterfaceVirtualNetworkInterfaceTargetNetworkLinkReferenceToMap(model *vpcv1.VirtualNetworkInterfaceTargetNetworkLinkReference) (map[string]interface{}, error) {
+	modelMap := make(map[string]interface{})
+	if model.CRN != nil {
+		modelMap["crn"] = model.CRN
+	}
+	if model.Deleted != nil {
+		deletedMap, err := resourceIBMIsVirtualNetworkInterfaceShareMountTargetReferenceDeletedToMap(model.Deleted)
+		if err != nil {
+			return modelMap, err
+		}
+		modelMap["deleted"] = []map[string]interface{}{deletedMap}
+	}
+	modelMap["href"] = model.Href
+	modelMap["id"] = model.ID
+	modelMap["name"] = model.Name
+	modelMap["resource_type"] = model.ResourceType
+	if model.Target != nil {
+		targetMap, err := networkLinkTargetResourceReferenceToMap(model.Target)
+		if err != nil {
+			return modelMap, err
+		}
+		modelMap["target"] = []map[string]interface{}{targetMap}
+	}
 	return modelMap, nil
 }
 

@@ -68,7 +68,7 @@ In addition to all argument references listed, you can access the following attr
 - `ips` - (List) The reserved IPs bound to this virtual network interface.May be empty when `lifecycle_state` is `pending`.
 	Nested schema for **ips**:
 	- `address` - (String) The IP address.If the address has not yet been selected, the value will be `0.0.0.0`.This property may add support for IPv6 addresses in the future. When processing a value in this property, verify that the address is in an expected format. If it is not, log an error. Optionally halt processing and surface the error, or bypass the resource on which the unexpected IP address format was encountered.
-	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.
+	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.
 		Nested schema for **deleted**:
 		- `more_info` - (String) Link to documentation about deleted resources.
 	- `href` - (String) The URL for this reserved IP.
@@ -82,7 +82,7 @@ In addition to all argument references listed, you can access the following attr
 - `primary_ip` - (List) The reserved IP for this virtual network interface.May be absent when `lifecycle_state` is `pending`.
 	Nested scheme for **primary_ip**:
 	- `address` - (String) The IP address.If the address has not yet been selected, the value will be `0.0.0.0`.This property may add support for IPv6 addresses in the future. When processing a value in this property, verify that the address is in an expected format. If it is not, log an error. Optionally halt processing and surface the error, or bypass the resource on which the unexpected IP address format was encountered.
-	  - `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.
+	  - `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.
 		Nested scheme for **deleted**:
 		- `more_info` - (String) Link to documentation about deleted resources.
 	- `href` - (String) The URL for this reserved IP.
@@ -99,7 +99,7 @@ In addition to all argument references listed, you can access the following attr
 - `security_groups` - (List) The security groups for this virtual network interface.
 	Nested scheme for **security_groups**:
 	- `crn` - (String) The security group's CRN.
-	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.
+	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.
 		Nested scheme for **deleted**:
 		- `more_info` - (String) Link to documentation about deleted resources.
 	- `href` - (String) The security group's canonical URL.
@@ -108,7 +108,7 @@ In addition to all argument references listed, you can access the following attr
 - `subnet` - (List) The associated subnet.
 	Nested scheme for **subnet**:
 	- `crn` - (String) The CRN for this subnet.
-	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.
+	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.
 		Nested scheme for **deleted**:
 		- `more_info` - (String) Link to documentation about deleted resources.
 	- `href` - (String) The URL for this subnet.
@@ -118,17 +118,25 @@ In addition to all argument references listed, you can access the following attr
 - `tags` - (Array of Strings) The tags associated with the virtual netork interface.
 - `target` - (List) The target of this virtual network interface.If absent, this virtual network interface is not attached to a target.
 	Nested scheme for **target**:
-	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.
+	- `crn` - (String) The CRN for this network link. Present only when the target is a network link.
+	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.
 		Nested scheme for **deleted**:
 		- `more_info` - (String) Link to documentation about deleted resources.
-	- `href` - (String) The URL for this share mount target.  
-	- `id` - (String) The unique identifier for this share mount target.  
-	- `name` - (String) The name for this share mount target. The name is unique across all targets for the file share.
-	- `resource_type` - (String) The resource type.
+	- `href` - (String) The URL for this target. The target is a share mount target, instance network attachment, bare metal server network attachment, or network link, depending on `resource_type`.
+	- `id` - (String) The unique identifier for this target. The target is a share mount target, instance network attachment, bare metal server network attachment, or network link, depending on `resource_type`.
+	- `name` - (String) The name for this target. The name is unique across all mount targets for the file share, all network attachments for the instance or bare metal server, or all network links in the region, depending on `resource_type`.
+	- `resource_type` - (String) The resource type. Possible values include `bare_metal_server_network_attachment`, `instance_network_attachment`, `network_link` and `share_mount_target`.
+	- `target` - (List) The resource provisioned in customer account which is target for network link. Present only when the target is a network link.
+		Nested scheme for **target**:
+		- `crn` - (String) The CRN for this target resource: an IBM Validation Service resource or a Power IaaS service resource.
+		- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.
+			Nested scheme for **deleted**:
+			- `more_info` - (String) A link to documentation about deleted resources.
+		- `resource_type` - (String) The resource type. Possible values include `ibm_validation_service_resource` and `power_iaas_service`.
 - `vpc` - (List) The VPC this virtual network interface resides in.
 	Nested scheme for **vpc**:
 	- `crn` - (String) The CRN for this VPC.
-	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.
+	- `deleted` - (List) If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.
 		Nested scheme for **deleted**:
 		- `more_info` - (String) Link to documentation about deleted resources.
 	- `href` - (String) The URL for this VPC.

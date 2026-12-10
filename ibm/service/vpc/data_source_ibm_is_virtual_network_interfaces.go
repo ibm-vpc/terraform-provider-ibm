@@ -68,7 +68,7 @@ func DataSourceIBMIsVirtualNetworkInterfaces() *schema.Resource {
 									"deleted": &schema.Schema{
 										Type:        schema.TypeList,
 										Computed:    true,
-										Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+										Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 										Elem: &schema.Resource{
 											Schema: map[string]*schema.Schema{
 												"more_info": &schema.Schema{
@@ -158,7 +158,7 @@ func DataSourceIBMIsVirtualNetworkInterfaces() *schema.Resource {
 									"deleted": &schema.Schema{
 										Type:        schema.TypeList,
 										Computed:    true,
-										Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+										Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 										Elem: &schema.Resource{
 											Schema: map[string]*schema.Schema{
 												"more_info": &schema.Schema{
@@ -240,7 +240,7 @@ func DataSourceIBMIsVirtualNetworkInterfaces() *schema.Resource {
 									"deleted": &schema.Schema{
 										Type:        schema.TypeList,
 										Computed:    true,
-										Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+										Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 										Elem: &schema.Resource{
 											Schema: map[string]*schema.Schema{
 												"more_info": &schema.Schema{
@@ -283,7 +283,7 @@ func DataSourceIBMIsVirtualNetworkInterfaces() *schema.Resource {
 									"deleted": &schema.Schema{
 										Type:        schema.TypeList,
 										Computed:    true,
-										Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+										Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 										Elem: &schema.Resource{
 											Schema: map[string]*schema.Schema{
 												"more_info": &schema.Schema{
@@ -323,10 +323,15 @@ func DataSourceIBMIsVirtualNetworkInterfaces() *schema.Resource {
 							Description: "The target of this virtual network interface.If absent, this virtual network interface is not attached to a target.",
 							Elem: &schema.Resource{
 								Schema: map[string]*schema.Schema{
+									"crn": &schema.Schema{
+										Type:        schema.TypeString,
+										Computed:    true,
+										Description: "The CRN for this network link. Present only when the target is a network link.",
+									},
 									"deleted": &schema.Schema{
 										Type:        schema.TypeList,
 										Computed:    true,
-										Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+										Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 										Elem: &schema.Resource{
 											Schema: map[string]*schema.Schema{
 												"more_info": &schema.Schema{
@@ -340,22 +345,55 @@ func DataSourceIBMIsVirtualNetworkInterfaces() *schema.Resource {
 									"href": &schema.Schema{
 										Type:        schema.TypeString,
 										Computed:    true,
-										Description: "The URL for this share mount target.",
+										Description: "The URL for this target. The target is a share mount target, instance network attachment, bare metal server network attachment, or network link, depending on `resource_type`.",
 									},
 									"id": &schema.Schema{
 										Type:        schema.TypeString,
 										Computed:    true,
-										Description: "The unique identifier for this share mount target.",
+										Description: "The unique identifier for this target. The target is a share mount target, instance network attachment, bare metal server network attachment, or network link, depending on `resource_type`.",
 									},
 									"name": &schema.Schema{
 										Type:        schema.TypeString,
 										Computed:    true,
-										Description: "The name for this share mount target. The name is unique across all targets for the file share.",
+										Description: "The name for this target. The name is unique across all mount targets for the file share, all network attachments for the instance or bare metal server, or all network links in the region, depending on `resource_type`.",
 									},
 									"resource_type": &schema.Schema{
 										Type:        schema.TypeString,
 										Computed:    true,
-										Description: "The resource type.",
+										Description: "The resource type. Possible values include `bare_metal_server_network_attachment`, `instance_network_attachment`, `network_link` and `share_mount_target`.",
+									},
+									"target": &schema.Schema{
+										Type:        schema.TypeList,
+										Computed:    true,
+										Description: "The resource provisioned in customer account which is target for network link. Present only when the target is a network link.",
+										Elem: &schema.Resource{
+											Schema: map[string]*schema.Schema{
+												"crn": &schema.Schema{
+													Type:        schema.TypeString,
+													Computed:    true,
+													Description: "The CRN for this target resource: an IBM Validation Service resource or a Power IaaS service resource.",
+												},
+												"deleted": &schema.Schema{
+													Type:        schema.TypeList,
+													Computed:    true,
+													Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
+													Elem: &schema.Resource{
+														Schema: map[string]*schema.Schema{
+															"more_info": &schema.Schema{
+																Type:        schema.TypeString,
+																Computed:    true,
+																Description: "A link to documentation about deleted resources.",
+															},
+														},
+													},
+												},
+												"resource_type": &schema.Schema{
+													Type:        schema.TypeString,
+													Computed:    true,
+													Description: "The resource type.",
+												},
+											},
+										},
 									},
 								},
 							},
@@ -374,7 +412,7 @@ func DataSourceIBMIsVirtualNetworkInterfaces() *schema.Resource {
 									"deleted": &schema.Schema{
 										Type:        schema.TypeList,
 										Computed:    true,
-										Description: "If present, this property indicates the referenced resource has been deleted, and providessome supplementary information.",
+										Description: "If present, this property indicates the referenced resource has been deleted, and provides some supplementary information.",
 										Elem: &schema.Resource{
 											Schema: map[string]*schema.Schema{
 												"more_info": &schema.Schema{
