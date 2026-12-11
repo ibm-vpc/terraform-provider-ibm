@@ -486,12 +486,12 @@ func isWaitForSGTargetLBAvailable(sess *vpcv1.VpcV1, lbId string, timeout time.D
 	log.Printf("Waiting for load balancer (%s) to be available before attaching security group.", lbId)
 
 	stateConf := &resource.StateChangeConf{
-		Pending:    []string{"retry", isLBProvisioning, "update_pending"},
-		Target:     []string{isLBProvisioningDone, ""},
-		Refresh:    isSGTargetLBRefreshFunc(sess, lbId),
-		Timeout:    timeout,
-		Delay:      5 * time.Second,
-		MinTimeout: 10 * time.Second,
+		Pending:      []string{"retry", isLBProvisioning, "update_pending"},
+		Target:       []string{isLBProvisioningDone, ""},
+		Refresh:      isSGTargetLBRefreshFunc(sess, lbId),
+		Timeout:      timeout,
+		Delay:        10 * time.Second,
+		PollInterval: 5 * time.Second,
 	}
 
 	return stateConf.WaitForState()
