@@ -1847,3 +1847,66 @@ func testAccCheckIBMISVPNGatewayConnectionCIDRConfig(vpc, subnet1, subnet2, vpnn
 		}
 		`, name)
 }
+
+func TestAccIBMISVPNGatewayConnection_peerAddressUpdate(t *testing.T) {
+	var VPNGatewayConnection string
+	vpcname := fmt.Sprintf("tfvpngc-vpc-%d", acctest.RandIntRange(100, 200))
+	subnetname := fmt.Sprintf("tfvpngc-subnet-%d", acctest.RandIntRange(100, 200))
+	vpnname := fmt.Sprintf("tfvpngc-vpn-%d", acctest.RandIntRange(100, 200))
+	name := fmt.Sprintf("tfvpngc-conn-%d", acctest.RandIntRange(100, 200))
+	resourceName := "ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection"
+	peerAddress1 := "192.168.1.14"
+	peerAddress2 := "192.168.1.15"
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVPNGatewayConnectionDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccCheckIBMISVPNGatewayConnectionPeerAddressConfig(vpcname, subnetname, vpnname, name, peerAddress1),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVPNGatewayConnectionExists(resourceName, VPNGatewayConnection),
+					resource.TestCheckResourceAttr(resourceName, "name", name),
+					resource.TestCheckResourceAttr(resourceName, "peer_address", peerAddress1),
+				),
+			},
+			{
+				// Updating the deprecated peer_address must be sent to the API, not silently dropped
+				Config: testAccCheckIBMISVPNGatewayConnectionPeerAddressConfig(vpcname, subnetname, vpnname, name, peerAddress2),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVPNGatewayConnectionExists(resourceName, VPNGatewayConnection),
+					resource.TestCheckResourceAttr(resourceName, "name", name),
+					resource.TestCheckResourceAttr(resourceName, "peer_address", peerAddress2),
+				),
+			},
+		},
+	})
+}
+
+func testAccCheckIBMISVPNGatewayConnectionPeerAddressConfig(vpc, subnet, vpnname, name, peerAddress string) string {
+	return fmt.Sprintf(`
+	resource "ibm_is_vpc" "testacc_vpc" {
+		name = "%s"
+	}
+	resource "ibm_is_subnet" "testacc_subnet" {
+		name                     = "%s"
+		vpc                      = ibm_is_vpc.testacc_vpc.id
+		zone                     = "%s"
+		total_ipv4_address_count = 64
+	}
+	resource "ibm_is_vpn_gateway" "testacc_VPNGateway" {
+		name   = "%s"
+		subnet = ibm_is_subnet.testacc_subnet.id
+		mode   = "policy"
+	}
+	resource "ibm_is_vpn_gateway_connection" "testacc_VPNGatewayConnection" {
+		name          = "%s"
+		vpn_gateway   = ibm_is_vpn_gateway.testacc_VPNGateway.id
+		peer_cidrs    = [ibm_is_subnet.testacc_subnet.ipv4_cidr_block]
+		peer_address  = "%s"
+		local_cidrs   = [ibm_is_subnet.testacc_subnet.ipv4_cidr_block]
+		preshared_key = "VPNDemoPassword"
+	}
+	`, vpc, subnet, acc.ISZoneName, vpnname, name, peerAddress)
+}

@@ -1140,6 +1140,7 @@ func vpngwconUpdate(context context.Context, d *schema.ResourceData, meta interf
 		peerAddress := d.Get(isVPNGatewayConnectionPeerAddress).(string)
 		model := &vpcv1.VPNGatewayConnectionPeerPatch{}
 		model.Address = &peerAddress
+		vpnGatewayConnectionPatchModel.Peer = model
 		hasChanged = true
 	}
 
