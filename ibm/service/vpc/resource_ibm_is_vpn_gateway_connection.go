@@ -508,8 +508,9 @@ func vpngwconCreate(context context.Context, d *schema.ResourceData, meta interf
 	})
 	if err != nil {
 		if response != nil && response.StatusCode == 404 {
-			d.SetId("")
-			return nil
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("VPN gateway %s not found: %s", gatewayID, err.Error()), "ibm_is_vpn_gateway_connection", "create")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
 		}
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("GetVPNGatewayWithContext failed: %s", err.Error()), "ibm_is_vpn_gateway_connection", "create")
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
