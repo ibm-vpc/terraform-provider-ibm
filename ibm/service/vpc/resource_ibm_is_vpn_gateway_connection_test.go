@@ -1739,8 +1739,6 @@ func TestAccIBMISVPNGatewayConnection_ike_ipsec_null_patch(t *testing.T) {
 	subnetname := fmt.Sprintf("tfvpngc-subnet-%d", acctest.RandIntRange(10, 100))
 	vpnname := fmt.Sprintf("tfvpngc-vpn-%d", acctest.RandIntRange(10, 100))
 	name := fmt.Sprintf("tfvpngc-createname-%d", acctest.RandIntRange(10, 100))
-	noNullPass := ""
-	nullPass := "null"
 	ikepolicyname := fmt.Sprintf("tfvpngc-ike-%d", acctest.RandIntRange(10, 100))
 	ipsecpolicyname := fmt.Sprintf("tfvpngc-ipsec-%d", acctest.RandIntRange(10, 100))
 
@@ -1750,7 +1748,7 @@ func TestAccIBMISVPNGatewayConnection_ike_ipsec_null_patch(t *testing.T) {
 		CheckDestroy: testAccCheckIBMISVPNGatewayConnectionDestroy,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpcname, subnetname, vpnname, ikepolicyname, ipsecpolicyname, name, noNullPass),
+				Config: testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpcname, subnetname, vpnname, ikepolicyname, ipsecpolicyname, name, "", ""),
 				Check: resource.ComposeTestCheckFunc(
 					testAccCheckIBMISVPNGatewayConnectionExists("ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", VPNGatewayConnection),
 					resource.TestCheckResourceAttr(
@@ -1776,21 +1774,21 @@ func TestAccIBMISVPNGatewayConnection_ike_ipsec_null_patch(t *testing.T) {
 				),
 			},
 			{
-				Config: testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpcname, subnetname, vpnname, ikepolicyname, ipsecpolicyname, name, nullPass),
+				Config: testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpcname, subnetname, vpnname, ikepolicyname, ipsecpolicyname, name, "null", ""),
 				Check: resource.ComposeTestCheckFunc(
 					testAccCheckIBMISVPNGatewayConnectionExists("ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", VPNGatewayConnection),
 					resource.TestCheckResourceAttr(
 						"ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", "name", name),
 					resource.TestCheckResourceAttr(
-						"ibm_is_vpc.testacc_vpc1", "name", vpcname),
-					resource.TestCheckResourceAttr(
-						"ibm_is_subnet.testacc_subnet1", "name", subnetname),
-					resource.TestCheckResourceAttr(
-						"ibm_is_vpn_gateway.testacc_VPNGateway1", "name", vpnname),
-					resource.TestCheckResourceAttr(
-						"ibm_is_ike_policy.testacc_ike", "name", ikepolicyname),
-					resource.TestCheckResourceAttr(
-						"ibm_is_ipsec_policy.testacc_ipsec", "name", ipsecpolicyname),
+						"ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", "ike_policy", ""),
+					resource.TestCheckResourceAttrSet(
+						"ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", "ipsec_policy"),
+				),
+			},
+			{
+				Config: testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpcname, subnetname, vpnname, ikepolicyname, ipsecpolicyname, name, "null", "null"),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVPNGatewayConnectionExists("ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", VPNGatewayConnection),
 					resource.TestCheckResourceAttr(
 						"ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", "name", name),
 					resource.TestCheckResourceAttr(
@@ -1799,11 +1797,23 @@ func TestAccIBMISVPNGatewayConnection_ike_ipsec_null_patch(t *testing.T) {
 						"ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", "ipsec_policy", ""),
 				),
 			},
+			{
+				Config: testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpcname, subnetname, vpnname, ikepolicyname, ipsecpolicyname, name, "", ""),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVPNGatewayConnectionExists("ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", VPNGatewayConnection),
+					resource.TestCheckResourceAttr(
+						"ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", "name", name),
+					resource.TestCheckResourceAttrSet(
+						"ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", "ike_policy"),
+					resource.TestCheckResourceAttrSet(
+						"ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection1", "ipsec_policy"),
+				),
+			},
 		},
 	})
 }
 
-func testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpc, subnet, vpnname, ikepolicyname, ipsecpolicyname, name, noNullPass string) string {
+func testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpc, subnet, vpnname, ikepolicyname, ipsecpolicyname, name, ikePass, ipsecPass string) string {
 	return fmt.Sprintf(`
 	resource "ibm_is_vpc" "testacc_vpc1" {
 		name = "%s"
@@ -1825,15 +1835,15 @@ func testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpc, subnet, vpnname, 
 	}
 	resource "ibm_is_ike_policy" "testacc_ike" {
 		name                     = "%s"
-		authentication_algorithm = "md5"
-		encryption_algorithm     = "triple_des"
-		dh_group                 = 2
-		ike_version              = 1
+		authentication_algorithm = "sha256"
+		encryption_algorithm     = "aes256"
+		dh_group                 = 14
+		ike_version              = 2
 	}
 	resource "ibm_is_ipsec_policy" "testacc_ipsec" {
 		name                     = "%s"
-		authentication_algorithm = "md5"
-		encryption_algorithm     = "triple_des"
+		authentication_algorithm = "sha256"
+		encryption_algorithm     = "aes256"
 		pfs                      = "disabled"
 	}
 	resource "ibm_is_vpn_gateway_connection" "testacc_VPNGatewayConnection1" {
@@ -1845,7 +1855,7 @@ func testAccCheckIBMISVPNGatewayConnectionNullPatchConfig(vpc, subnet, vpnname, 
 		ipsec_policy  		= "%s" == "null" ? "" : ibm_is_ipsec_policy.testacc_ipsec.id
 	}
 
-	`, vpc, subnet, acc.ISZoneName, acc.ISCIDR, vpnname, ikepolicyname, ipsecpolicyname, name, noNullPass, noNullPass)
+	`, vpc, subnet, acc.ISZoneName, acc.ISCIDR, vpnname, ikepolicyname, ipsecpolicyname, name, ikePass, ipsecPass)
 
 }
 
