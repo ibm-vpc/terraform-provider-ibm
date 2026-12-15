@@ -879,7 +879,9 @@ func vpngwconGet(context context.Context, d *schema.ResourceData, meta interface
 		err = fmt.Errorf("Error setting gateway_connection: %s", err)
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-gateway_connection").GetDiag()
 	}
-	setvpnGatewayConnectionIntfResource(context, d, gID, vpnGatewayConnectionIntf)
+	if diagErr := setvpnGatewayConnectionIntfResource(context, d, gID, vpnGatewayConnectionIntf); diagErr != nil {
+		return diagErr
+	}
 	getVPNGatewayOptions := &vpcv1.GetVPNGatewayOptions{
 		ID: &gID,
 	}
@@ -2365,6 +2367,9 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 			}
 
 		}
+	default:
+		err = fmt.Errorf("unsupported VPN gateway connection type: %T", vpnGatewayConnectionIntf)
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "unsupported-connection-type").GetDiag()
 	}
 
 	return nil
