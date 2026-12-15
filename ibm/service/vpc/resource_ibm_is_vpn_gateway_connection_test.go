@@ -387,6 +387,114 @@ func testAccCheckIBMISVPNGatewayConnectionBGPUpdate(vpc, subnet, vpnname, name s
 	`, vpc, subnet, acc.ISZoneName, acc.ISCIDR, vpnname, name)
 }
 
+func TestAccIBMISVPNGatewayConnection_bgpTunnelUpdate(t *testing.T) {
+	var VPNGatewayConnection string
+	vpcname := fmt.Sprintf("tfvpngc-vpc-%d", acctest.RandIntRange(100, 200))
+	subnetname := fmt.Sprintf("tfvpngc-subnet-%d", acctest.RandIntRange(100, 200))
+	vpnname := fmt.Sprintf("tfvpngc-vpn-%d", acctest.RandIntRange(100, 200))
+	name := fmt.Sprintf("tfvpngc-createname-%d", acctest.RandIntRange(100, 200))
+	resName := "ibm_is_vpn_gateway_connection.testacc_VPNGatewayConnection"
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVPNGatewayConnectionDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccCheckIBMISVPNGatewayConnectionBGPTunnelConfig(vpcname, subnetname, vpnname, name,
+					"192.168.1.4", "10.0.0.4", "192.168.1.5", "10.0.0.5"),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVPNGatewayConnectionExists(resName, VPNGatewayConnection),
+					resource.TestCheckResourceAttr(resName, "name", name),
+					resource.TestCheckResourceAttr(resName, "routing_protocol", "bgp"),
+					resource.TestCheckResourceAttr(resName, "tunnel.#", "2"),
+					resource.TestCheckResourceAttr(resName, "tunnel.0.neighbor_ip", "192.168.1.4"),
+					resource.TestCheckResourceAttr(resName, "tunnel.0.tunnel_interface_ip", "10.0.0.4"),
+					resource.TestCheckResourceAttr(resName, "tunnel.1.neighbor_ip", "192.168.1.5"),
+					resource.TestCheckResourceAttr(resName, "tunnel.1.tunnel_interface_ip", "10.0.0.5"),
+				),
+			},
+			{
+				// Only the tunnel block changes; values in state come from Read
+				Config: testAccCheckIBMISVPNGatewayConnectionBGPTunnelConfig(vpcname, subnetname, vpnname, name,
+					"192.168.1.6", "10.0.0.6", "192.168.1.7", "10.0.0.7"),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVPNGatewayConnectionExists(resName, VPNGatewayConnection),
+					resource.TestCheckResourceAttr(resName, "name", name),
+					resource.TestCheckResourceAttr(resName, "tunnel.#", "2"),
+					resource.TestCheckResourceAttr(resName, "tunnel.0.neighbor_ip", "192.168.1.6"),
+					resource.TestCheckResourceAttr(resName, "tunnel.0.tunnel_interface_ip", "10.0.0.6"),
+					resource.TestCheckResourceAttr(resName, "tunnel.1.neighbor_ip", "192.168.1.7"),
+					resource.TestCheckResourceAttr(resName, "tunnel.1.tunnel_interface_ip", "10.0.0.7"),
+					// computed "tunnels" must reflect the same values returned by the API
+					resource.TestCheckResourceAttr(resName, "tunnels.0.neighbor_ip", "192.168.1.6"),
+					resource.TestCheckResourceAttr(resName, "tunnels.0.tunnel_interface_ip", "10.0.0.6"),
+					resource.TestCheckResourceAttr(resName, "tunnels.1.neighbor_ip", "192.168.1.7"),
+					resource.TestCheckResourceAttr(resName, "tunnels.1.tunnel_interface_ip", "10.0.0.7"),
+				),
+			},
+			{
+				// Re-apply same config: Read must not introduce drift
+				Config: testAccCheckIBMISVPNGatewayConnectionBGPTunnelConfig(vpcname, subnetname, vpnname, name,
+					"192.168.1.6", "10.0.0.6", "192.168.1.7", "10.0.0.7"),
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
+func testAccCheckIBMISVPNGatewayConnectionBGPTunnelConfig(vpc, subnet, vpnname, name, neighbor1, tunnelIP1, neighbor2, tunnelIP2 string) string {
+	return fmt.Sprintf(`
+	resource "ibm_is_vpc" "testacc_vpc" {
+		name = "%s"
+	}
+	resource "ibm_is_subnet" "testacc_subnet" {
+		name = "%s"
+		vpc = "${ibm_is_vpc.testacc_vpc.id}"
+		zone = "%s"
+		ipv4_cidr_block = "%s"
+	}
+	resource "ibm_is_vpn_gateway" "testacc_VPNGateway" {
+		name = "%s"
+		subnet = "${ibm_is_subnet.testacc_subnet.id}"
+		mode = "route"
+	}
+	resource "ibm_is_vpn_gateway_connection" "testacc_VPNGatewayConnection" {
+		name = "%s"
+		vpn_gateway = "${ibm_is_vpn_gateway.testacc_VPNGateway.id}"
+		preshared_key = "VPNDemoPassword"
+		routing_protocol = "bgp"
+		distribute_traffic = true
+		local {
+			ike_identities {
+				type  = "fqdn"
+				value = "fqdn.example.com"
+			}
+			ike_identities {
+				type  = "fqdn"
+				value = "fqdn.example.com"
+			}
+		}
+		peer {
+			ike_identity {
+				type  = "fqdn"
+				value = "peer.example.com"
+			}
+			fqdn = "peer.example.com"
+			asn = 65533
+		}
+		tunnel {
+			neighbor_ip         = "%s"
+			tunnel_interface_ip = "%s"
+		}
+		tunnel {
+			neighbor_ip         = "%s"
+			tunnel_interface_ip = "%s"
+		}
+	}
+	`, vpc, subnet, acc.ISZoneName, acc.ISCIDR, vpnname, name, neighbor1, tunnelIP1, neighbor2, tunnelIP2)
+}
+
 func TestAccIBMISVPNGatewayConnection_admin_state(t *testing.T) {
 	var VPNGatewayConnection string
 	vpcname1 := fmt.Sprintf("tfvpngc-vpc-%d", acctest.RandIntRange(100, 200))

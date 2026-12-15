@@ -994,6 +994,7 @@ func vpngwconUpdate(context context.Context, d *schema.ResourceData, meta interf
 			tunnelModels = append(tunnelModels, tunnelModel)
 		}
 		vpnGatewayConnectionPatchModel.Tunnels = tunnelModels
+		hasChanged = true
 	}
 
 	if d.HasChange(isVPNGatewayConnectionName) {
@@ -2193,8 +2194,14 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting tunnels: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-tunnels").GetDiag()
 				}
+				err = d.Set("tunnel", resourceVPNGatewayConnectionsFlattenDynamicTunnelInputs(vpnGatewayConnection.Tunnels))
+				if err != nil {
+					err = fmt.Errorf("Error setting tunnel: %s", err)
+					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-tunnel").GetDiag()
+				}
 			} else {
 				d.Set("tunnels", []map[string]interface{}{})
+				d.Set("tunnel", []map[string]interface{}{})
 			}
 		}
 	case "*vpcv1.VPNGatewayConnectionPolicyMode":
@@ -2370,6 +2377,21 @@ func resourceVPNGatewayConnectionsFlattenDynamicTunnels(result []vpcv1.VPNGatewa
 		tunnels = append(tunnels, resourceVPNGatewayConnectionsDynamicTunnelsToMap(tunnelsItem))
 	}
 
+	return tunnels
+}
+
+func resourceVPNGatewayConnectionsFlattenDynamicTunnelInputs(result []vpcv1.VPNGatewayConnectionDynamicRouteModeTunnel) []map[string]interface{} {
+	tunnels := make([]map[string]interface{}, 0, len(result))
+	for _, tunnelsItem := range result {
+		tunnelMap := map[string]interface{}{}
+		if tunnelsItem.NeighborIP != nil {
+			tunnelMap["neighbor_ip"] = tunnelsItem.NeighborIP.Address
+		}
+		if tunnelsItem.TunnelInterfaceIP != nil {
+			tunnelMap["tunnel_interface_ip"] = tunnelsItem.TunnelInterfaceIP.Address
+		}
+		tunnels = append(tunnels, tunnelMap)
+	}
 	return tunnels
 }
 
