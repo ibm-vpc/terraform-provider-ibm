@@ -214,7 +214,8 @@ func ResourceIBMISVPNGatewayConnection() *schema.Resource {
 			isVPNGatewayConnectionPreSharedKey: {
 				Type:        schema.TypeString,
 				Required:    true,
-				Description: "vpn gateway",
+				Sensitive:   true,
+				Description: "The pre-shared key",
 			},
 
 			isVPNGatewayConnectionAdminStateup: {
