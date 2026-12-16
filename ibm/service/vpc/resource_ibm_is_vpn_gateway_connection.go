@@ -967,14 +967,6 @@ func vpngwconUpdate(context context.Context, d *schema.ResourceData, meta interf
 		vpnGatewayConnectionPatchModel.RoutingProtocol = core.StringPtr(d.Get("routing_protocol").(string))
 		hasChanged = true
 	}
-	if d.HasChange("tunnel_neighbor_address") {
-		vpnGatewayConnectionPatchModel.Tunnels[0].NeighborIP.Address = core.StringPtr(d.Get("tunnel_neighbor_address").(string))
-		hasChanged = true
-	}
-	if d.HasChange("tunnel_interface_address") {
-		vpnGatewayConnectionPatchModel.Tunnels[0].TunnelInterfaceIP.Address = core.StringPtr(d.Get("tunnel_interface_address").(string))
-		hasChanged = true
-	}
 
 	if d.HasChange("tunnel") {
 		log.Println("[INFO] inside tunnel block")
