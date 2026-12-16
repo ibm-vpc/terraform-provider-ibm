@@ -113,6 +113,16 @@ func resourceIBMISVPNGatewayAdvertisedCidrRead(context context.Context, d *schem
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 		return diag.FromErr(tfErr)
 	}
+	if err = d.Set(isVPNGatewayAdvertisedCidrVPNGateway, gID); err != nil {
+		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting vpn_gateway: %s", err), "ibm_is_vpn_gateway_advertised_cidrs", "read")
+		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+		return diag.FromErr(tfErr)
+	}
+	if err = d.Set(isVPNGatewayAdvertisedCidr, gAdvertisedCidr); err != nil {
+		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting cidr: %s", err), "ibm_is_vpn_gateway_advertised_cidrs", "read")
+		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+		return diag.FromErr(tfErr)
+	}
 	return nil
 }
 

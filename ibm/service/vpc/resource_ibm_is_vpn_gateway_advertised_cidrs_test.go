@@ -33,7 +33,16 @@ func TestAccIBMISVPNGatewayAdvertisedCidr_basic(t *testing.T) {
 				Config: testAccCheckIBMISVPNGatewayAdvertisedCidrConfig(vpcname, subnetname, vpnname),
 				Check: resource.ComposeTestCheckFunc(
 					testAccCheckIBMISVPNGatewayAdvertisedCidrExists("ibm_is_vpn_gateway_advertised_cidr.example", &advertisedCidr),
+					resource.TestCheckResourceAttrSet("ibm_is_vpn_gateway_advertised_cidr.example", "vpn_gateway"),
+					resource.TestCheckResourceAttr("ibm_is_vpn_gateway_advertised_cidr.example", "cidr", "10.45.0.0/25"),
 				),
+			},
+			{
+				// Import must populate vpn_gateway and cidr from the ID; otherwise
+				// the next plan would force replacement.
+				ResourceName:      "ibm_is_vpn_gateway_advertised_cidr.example",
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 		},
 	})
