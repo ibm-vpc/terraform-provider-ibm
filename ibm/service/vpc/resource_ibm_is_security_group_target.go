@@ -5,6 +5,7 @@ package vpc
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"strings"
@@ -305,11 +306,11 @@ func resourceIBMISSecurityGroupTargetDelete(context context.Context, d *schema.R
 			return tfErr.GetDiag()
 		}
 	}
-	securityGroupTargetReference := sgt.(*vpcv1.SecurityGroupTargetReference)
-	crn := securityGroupTargetReference.CRN
-	if crn != nil && *crn != "" && strings.Contains(*crn, "load-balancer") {
-		lbid := securityGroupTargetReference.ID
-		_, errsgt := isWaitForLBRemoveAvailable(sess, sgt, *lbid, securityGroupID, securityGroupTargetID, d.Timeout(schema.TimeoutDelete))
+	securityGroupTargetReference, ok := sgt.(*vpcv1.SecurityGroupTargetReference)
+	if ok && securityGroupTargetReference != nil && securityGroupTargetReference.CRN != nil &&
+		strings.Contains(*securityGroupTargetReference.CRN, "load-balancer") {
+		// The target ID from state is the load balancer ID.
+		errsgt := isWaitForLBRemoveAvailable(sess, securityGroupTargetID, securityGroupID, securityGroupTargetID, d.Timeout(schema.TimeoutDelete))
 		if errsgt != nil {
 			tfErr := flex.TerraformErrorf(errsgt, fmt.Sprintf("isWaitForLBRemoveAvailable failed: %s", errsgt.Error()), "ibm_is_security_group_target", "delete")
 			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
@@ -355,50 +356,95 @@ func resourceIBMISSecurityGroupTargetExists(d *schema.ResourceData, meta interfa
 
 }
 
-func isWaitForLBRemoveAvailable(sess *vpcv1.VpcV1, sgt vpcv1.SecurityGroupTargetReferenceIntf, lbId, securityGroupID, securityGroupTargetID string, timeout time.Duration) (interface{}, error) {
-	log.Printf("[INFO] Waiting for load balancer binding (%s) to be removed.", lbId)
+// States reported while waiting for a security group binding to be removed
+// from a load balancer.
+const (
+	sgtRemoveBindingPresent = "binding_present" // the binding is still attached
+	sgtRemoveLBBusy         = "lb_busy"         // binding gone, load balancer not active yet
+	sgtRemoveDone           = "done"            // binding gone, load balancer active (or gone)
+)
+
+// isWaitForLBRemoveAvailable runs after the binding delete call has succeeded.
+// It waits for the binding to disappear, then for the load balancer to settle
+// back to active.
+//
+// The binding is what this resource owns. If it is gone but the load balancer
+// is still busy when the timeout runs out (typically because something else,
+// such as a cluster's cloud controller, keeps updating it), the delete is
+// treated as done and a warning is logged instead of failing the destroy.
+func isWaitForLBRemoveAvailable(sess *vpcv1.VpcV1, lbId, securityGroupID, securityGroupTargetID string, timeout time.Duration) error {
+	log.Printf("[INFO] Waiting for security group %s binding to be removed from load balancer %s.", securityGroupID, lbId)
 
 	stateConf := &resource.StateChangeConf{
-		Pending:        []string{isLBProvisioning},
-		Target:         []string{isLBProvisioningDone},
-		Refresh:        isLBRemoveRefreshFunc(sess, sgt, lbId, securityGroupID, securityGroupTargetID),
-		Timeout:        timeout,
-		Delay:          10 * time.Second,
-		MinTimeout:     10 * time.Second,
-		NotFoundChecks: 1,
+		Pending:      []string{sgtRemoveBindingPresent, sgtRemoveLBBusy},
+		Target:       []string{sgtRemoveDone},
+		Refresh:      isLBRemoveRefreshFunc(sess, lbId, securityGroupID, securityGroupTargetID),
+		Timeout:      timeout,
+		Delay:        5 * time.Second,
+		PollInterval: 5 * time.Second,
 	}
 
-	return stateConf.WaitForState()
+	_, err := stateConf.WaitForState()
+	return sgtRemoveWaitResult(err, lbId, securityGroupID, timeout)
 }
 
-func isLBRemoveRefreshFunc(sess *vpcv1.VpcV1, sgt vpcv1.SecurityGroupTargetReferenceIntf, lbId, securityGroupID, securityGroupTargetID string) resource.StateRefreshFunc {
-	return func() (interface{}, string, error) {
+// sgtRemoveWaitResult decides what a finished removal wait means for the delete.
+func sgtRemoveWaitResult(err error, lbId, securityGroupID string, timeout time.Duration) error {
+	if err == nil {
+		return nil
+	}
+	var timeoutErr *resource.TimeoutError
+	if errors.As(err, &timeoutErr) {
+		switch timeoutErr.LastState {
+		case sgtRemoveLBBusy:
+			log.Printf("[WARN] Security group %s binding was removed from load balancer %s, but the load balancer was still not active after %s. "+
+				"Not failing the delete, because the binding is gone.", securityGroupID, lbId, timeout)
+			return nil
+		case sgtRemoveBindingPresent:
+			return fmt.Errorf("security group %s binding is still present on load balancer %s after %s", securityGroupID, lbId, timeout)
+		}
+	}
+	return err
+}
 
+func isLBRemoveRefreshFunc(sess *vpcv1.VpcV1, lbId, securityGroupID, securityGroupTargetID string) resource.StateRefreshFunc {
+	return func() (interface{}, string, error) {
 		getSecurityGroupTargetOptions := &vpcv1.GetSecurityGroupTargetOptions{
 			SecurityGroupID: &securityGroupID,
 			ID:              &securityGroupTargetID,
 		}
 		_, response, err := sess.GetSecurityGroupTarget(getSecurityGroupTargetOptions)
-
-		if err != nil {
-			if response != nil && response.StatusCode == 404 {
-				getlboptions := &vpcv1.GetLoadBalancerOptions{
-					ID: &lbId,
-				}
-				lb, response, err := sess.GetLoadBalancer(getlboptions)
-				if err != nil {
-					return nil, "", fmt.Errorf("[ERROR] Error Getting Load Balancer : %s\n%s", err, response)
-				}
-
-				if *lb.ProvisioningStatus == "active" || *lb.ProvisioningStatus == "failed" {
-					return sgt, isLBProvisioningDone, nil
-				} else {
-					return sgt, isLBProvisioning, nil
-				}
-			}
-			return nil, isLBProvisioningDone, fmt.Errorf("[ERROR] Error getting Security Group Target : %s\n%s", err, response)
+		if err == nil {
+			log.Printf("[DEBUG] Security group %s binding is still present on load balancer %s", securityGroupID, lbId)
+			return lbId, sgtRemoveBindingPresent, nil
 		}
-		return sgt, isLBProvisioning, nil
+		if response == nil || response.StatusCode != 404 {
+			return nil, "", fmt.Errorf("[ERROR] Error getting security group target %s/%s: %s\n%s", securityGroupID, securityGroupTargetID, err, response)
+		}
+
+		// The binding is gone. Wait for the load balancer to settle.
+		lb, lbResponse, err := sess.GetLoadBalancer(&vpcv1.GetLoadBalancerOptions{ID: &lbId})
+		if err != nil {
+			if lbResponse != nil && lbResponse.StatusCode == 404 {
+				log.Printf("[DEBUG] Load balancer %s no longer exists; nothing left to wait for", lbId)
+				return lbId, sgtRemoveDone, nil
+			}
+			return nil, "", fmt.Errorf("[ERROR] Error getting load balancer %s: %s\n%s", lbId, err, lbResponse)
+		}
+		status := ""
+		if lb != nil && lb.ProvisioningStatus != nil {
+			status = *lb.ProvisioningStatus
+		}
+		switch status {
+		case "active":
+			return lb, sgtRemoveDone, nil
+		case "failed":
+			log.Printf("[WARN] Load balancer %s is in failed state after the security group binding was removed", lbId)
+			return lb, sgtRemoveDone, nil
+		default:
+			log.Printf("[DEBUG] Security group %s binding removed; load balancer %s is %q", securityGroupID, lbId, status)
+			return lbId, sgtRemoveLBBusy, nil
+		}
 	}
 }
 
