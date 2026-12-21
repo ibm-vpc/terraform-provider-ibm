@@ -290,6 +290,12 @@ func resourceIBMISVPCRoutingTableRouteRead(context context.Context, d *schema.Re
 	}
 
 	idSet := strings.Split(d.Id(), "/")
+	if err = d.Set("vpc", idSet[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpc_routing_table_route", "read", "set-vpc").GetDiag()
+	}
+	if err = d.Set("routing_table", idSet[1]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpc_routing_table_route", "read", "set-routing_table").GetDiag()
+	}
 	getVpcRoutingTableRouteOptions := sess.NewGetVPCRoutingTableRouteOptions(idSet[0], idSet[1], idSet[2])
 	route, response, err := sess.GetVPCRoutingTableRouteWithContext(context, getVpcRoutingTableRouteOptions)
 	if err != nil {

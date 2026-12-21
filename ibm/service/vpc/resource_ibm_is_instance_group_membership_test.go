@@ -37,6 +37,12 @@ func TestAccIbmIsInstanceGroupMembershipResource_Basic(t *testing.T) {
 						"ibm_is_instance_group_membership.is_instance_group_membership", "name", membershipName),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_instance_group_membership.is_instance_group_membership",
+				ImportState:       true,
+				ImportStateVerify: false,
+				ImportStateCheck:  testAccCheckImportedParentAttrsSet("instance_group"),
+			},
 		},
 	})
 }

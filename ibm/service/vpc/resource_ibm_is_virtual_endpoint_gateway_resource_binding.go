@@ -192,6 +192,9 @@ func resourceIBMIsVirtualEndpointGatewayResourceBindingRead(context context.Cont
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_endpoint_gateway_resource_binding", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("endpoint_gateway_id", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_endpoint_gateway_resource_binding", "read", "set-endpoint_gateway_id").GetDiag()
+	}
 
 	getEndpointGatewayResourceBindingOptions.SetEndpointGatewayID(parts[0])
 	getEndpointGatewayResourceBindingOptions.SetID(parts[1])

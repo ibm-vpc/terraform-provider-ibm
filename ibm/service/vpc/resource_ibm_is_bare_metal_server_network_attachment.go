@@ -555,6 +555,9 @@ func resourceIBMIsBareMetalServerNetworkAttachmentRead(context context.Context, 
 	}
 	bmId = parts[0]
 	nacId = parts[1]
+	if err = d.Set("bare_metal_server", bmId); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_bare_metal_server_network_attachment", "read", "set-bare_metal_server").GetDiag()
+	}
 	getBareMetalServerNetworkAttachmentOptions.SetBareMetalServerID(bmId)
 	getBareMetalServerNetworkAttachmentOptions.SetID(nacId)
 	bareMetalServerNetworkAttachmentIntf, response, err := vpcClient.GetBareMetalServerNetworkAttachmentWithContext(context, getBareMetalServerNetworkAttachmentOptions)

@@ -148,6 +148,16 @@ func resourceIBMISInstanceNetworkInterfaceFloatingIpRead(context context.Context
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_network_interface_floating_ip", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("instance", instanceId); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_network_interface_floating_ip", "read", "set-instance").GetDiag()
+	}
+	// Create accepts network_interface as either "<nic_id>" or the composite "<instance_id>/<nic_id>".
+	// Only populate it when empty (import), so a configured composite value is not rewritten to the plain NIC ID.
+	if d.Get("network_interface").(string) == "" {
+		if err = d.Set("network_interface", nicID); err != nil {
+			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_network_interface_floating_ip", "read", "set-network_interface").GetDiag()
+		}
+	}
 
 	sess, err := vpcClient(meta)
 	if err != nil {

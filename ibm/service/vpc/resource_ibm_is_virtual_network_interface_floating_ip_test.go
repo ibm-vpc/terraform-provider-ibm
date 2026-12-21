@@ -40,6 +40,12 @@ func TestAccIBMIsVirtualNetworkInterfaceFloatingIPBasic(t *testing.T) {
 					resource.TestCheckResourceAttrSet("ibm_is_virtual_network_interface_floating_ip.testacc_vni_floatingip", "floating_ip"),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_virtual_network_interface_floating_ip.testacc_vni_floatingip",
+				ImportState:       true,
+				ImportStateVerify: false,
+				ImportStateCheck:  testAccCheckImportedParentAttrsSet("virtual_network_interface", "floating_ip"),
+			},
 		},
 	})
 }

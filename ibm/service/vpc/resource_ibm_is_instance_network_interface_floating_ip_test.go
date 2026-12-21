@@ -45,6 +45,12 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVE
 						"ibm_is_instance_network_interface_floating_ip.vsi_nic_fip", "zone", acc.ISZoneName),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_instance_network_interface_floating_ip.vsi_nic_fip",
+				ImportState:       true,
+				ImportStateVerify: false,
+				ImportStateCheck:  testAccCheckImportedParentAttrsSet("instance", "network_interface"),
+			},
 		},
 	})
 }

@@ -52,6 +52,12 @@ func TestAccIBMISVPCRoutingTableRoute_basic(t *testing.T) {
 						"ibm_is_vpc_routing_table_route.test_custom_route1", "advertise", advertiseValUpd),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_vpc_routing_table_route.test_custom_route1",
+				ImportState:       true,
+				ImportStateVerify: false,
+				ImportStateCheck:  testAccCheckImportedParentAttrsSet("vpc", "routing_table"),
+			},
 		},
 	})
 }

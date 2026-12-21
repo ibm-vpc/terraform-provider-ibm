@@ -113,6 +113,12 @@ func resourceIBMIsVirtualNetworkInterfaceFloatingIPRead(context context.Context,
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface_floating_ip", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("virtual_network_interface", vniId); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface_floating_ip", "read", "set-virtual_network_interface").GetDiag()
+	}
+	if err = d.Set("floating_ip", fipId); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface_floating_ip", "read", "set-floating_ip").GetDiag()
+	}
 	getNetworkInterfaceFloatingIPOptions := &vpcv1.GetNetworkInterfaceFloatingIPOptions{}
 	getNetworkInterfaceFloatingIPOptions.SetVirtualNetworkInterfaceID(vniId)
 	getNetworkInterfaceFloatingIPOptions.SetID(fipId)

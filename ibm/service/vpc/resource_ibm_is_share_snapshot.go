@@ -385,6 +385,9 @@ func resourceIBMIsShareSnapshotRead(context context.Context, d *schema.ResourceD
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("share", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "set-share").GetDiag()
+	}
 
 	getShareSnapshotOptions.SetShareID(parts[0])
 	getShareSnapshotOptions.SetID(parts[1])

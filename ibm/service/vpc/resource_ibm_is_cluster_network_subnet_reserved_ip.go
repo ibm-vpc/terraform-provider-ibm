@@ -262,6 +262,12 @@ func resourceIBMIsClusterNetworkSubnetReservedIPRead(context context.Context, d 
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_cluster_network_subnet_reserved_ip", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("cluster_network_id", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_cluster_network_subnet_reserved_ip", "read", "set-cluster_network_id").GetDiag()
+	}
+	if err = d.Set("cluster_network_subnet_id", parts[1]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_cluster_network_subnet_reserved_ip", "read", "set-cluster_network_subnet_id").GetDiag()
+	}
 
 	getClusterNetworkSubnetReservedIPOptions.SetClusterNetworkID(parts[0])
 	getClusterNetworkSubnetReservedIPOptions.SetClusterNetworkSubnetID(parts[1])

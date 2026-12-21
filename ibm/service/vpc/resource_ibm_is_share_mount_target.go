@@ -427,6 +427,9 @@ func resourceIBMIsShareMountTargetRead(context context.Context, d *schema.Resour
 	if err != nil {
 		return flex.TerraformErrorf(err, fmt.Sprintf("Split ID parts failed: %s", err.Error()), "ibm_is_share_mount_target", "read").GetDiag()
 	}
+	if err = d.Set("share", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_mount_target", "read", "set-share").GetDiag()
+	}
 
 	getShareMountTargetOptions.SetShareID(parts[0])
 	getShareMountTargetOptions.SetID(parts[1])

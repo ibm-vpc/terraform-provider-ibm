@@ -424,6 +424,9 @@ func resourceIBMIsClusterNetworkInterfaceRead(context context.Context, d *schema
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_cluster_network_interface", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("cluster_network_id", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_cluster_network_interface", "read", "set-cluster_network_id").GetDiag()
+	}
 
 	getClusterNetworkInterfaceOptions.SetClusterNetworkID(parts[0])
 	getClusterNetworkInterfaceOptions.SetID(parts[1])

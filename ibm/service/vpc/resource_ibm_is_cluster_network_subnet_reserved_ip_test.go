@@ -53,6 +53,12 @@ func TestAccIBMIsClusterNetworkSubnetReservedIPBasic(t *testing.T) {
 					resource.TestCheckResourceAttrSet("ibm_is_cluster_network_subnet_reserved_ip.is_cluster_network_subnet_reserved_ip_instance", "owner"),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_cluster_network_subnet_reserved_ip.is_cluster_network_subnet_reserved_ip_instance",
+				ImportState:       true,
+				ImportStateVerify: false,
+				ImportStateCheck:  testAccCheckImportedParentAttrsSet("cluster_network_id", "cluster_network_subnet_id"),
+			},
 		},
 	})
 }

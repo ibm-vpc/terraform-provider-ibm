@@ -100,6 +100,12 @@ func resourceIBMIsVirtualNetworkInterfaceIPRead(context context.Context, d *sche
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface_ip", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("virtual_network_interface", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface_ip", "read", "set-virtual_network_interface").GetDiag()
+	}
+	if err = d.Set("reserved_ip", parts[1]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_network_interface_ip", "read", "set-reserved_ip").GetDiag()
+	}
 
 	getVirtualNetworkInterfaceIPOptions.SetVirtualNetworkInterfaceID(parts[0])
 	getVirtualNetworkInterfaceIPOptions.SetID(parts[1])
