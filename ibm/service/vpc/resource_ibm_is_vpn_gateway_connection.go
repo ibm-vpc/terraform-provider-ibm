@@ -214,7 +214,8 @@ func ResourceIBMISVPNGatewayConnection() *schema.Resource {
 			isVPNGatewayConnectionPreSharedKey: {
 				Type:        schema.TypeString,
 				Required:    true,
-				Description: "vpn gateway",
+				Sensitive:   true,
+				Description: "The pre-shared key",
 			},
 
 			isVPNGatewayConnectionAdminStateup: {
@@ -508,8 +509,9 @@ func vpngwconCreate(context context.Context, d *schema.ResourceData, meta interf
 	})
 	if err != nil {
 		if response != nil && response.StatusCode == 404 {
-			d.SetId("")
-			return nil
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("VPN gateway %s not found: %s", gatewayID, err.Error()), "ibm_is_vpn_gateway_connection", "create")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
 		}
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("GetVPNGatewayWithContext failed: %s", err.Error()), "ibm_is_vpn_gateway_connection", "create")
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
@@ -879,7 +881,9 @@ func vpngwconGet(context context.Context, d *schema.ResourceData, meta interface
 		err = fmt.Errorf("Error setting gateway_connection: %s", err)
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-gateway_connection").GetDiag()
 	}
-	setvpnGatewayConnectionIntfResource(context, d, gID, vpnGatewayConnectionIntf)
+	if diagErr := setvpnGatewayConnectionIntfResource(context, d, gID, vpnGatewayConnectionIntf); diagErr != nil {
+		return diagErr
+	}
 	getVPNGatewayOptions := &vpcv1.GetVPNGatewayOptions{
 		ID: &gID,
 	}
@@ -963,14 +967,6 @@ func vpngwconUpdate(context context.Context, d *schema.ResourceData, meta interf
 		vpnGatewayConnectionPatchModel.RoutingProtocol = core.StringPtr(d.Get("routing_protocol").(string))
 		hasChanged = true
 	}
-	if d.HasChange("tunnel_neighbor_address") {
-		vpnGatewayConnectionPatchModel.Tunnels[0].NeighborIP.Address = core.StringPtr(d.Get("tunnel_neighbor_address").(string))
-		hasChanged = true
-	}
-	if d.HasChange("tunnel_interface_address") {
-		vpnGatewayConnectionPatchModel.Tunnels[0].TunnelInterfaceIP.Address = core.StringPtr(d.Get("tunnel_interface_address").(string))
-		hasChanged = true
-	}
 
 	if d.HasChange("tunnel") {
 		log.Println("[INFO] inside tunnel block")
@@ -994,6 +990,7 @@ func vpngwconUpdate(context context.Context, d *schema.ResourceData, meta interf
 			tunnelModels = append(tunnelModels, tunnelModel)
 		}
 		vpnGatewayConnectionPatchModel.Tunnels = tunnelModels
+		hasChanged = true
 	}
 
 	if d.HasChange(isVPNGatewayConnectionName) {
@@ -1140,6 +1137,7 @@ func vpngwconUpdate(context context.Context, d *schema.ResourceData, meta interf
 		peerAddress := d.Get(isVPNGatewayConnectionPeerAddress).(string)
 		model := &vpcv1.VPNGatewayConnectionPeerPatch{}
 		model.Address = &peerAddress
+		vpnGatewayConnectionPatchModel.Peer = model
 		hasChanged = true
 	}
 
@@ -1163,34 +1161,29 @@ func vpngwconUpdate(context context.Context, d *schema.ResourceData, meta interf
 		hasChanged = true
 	}
 
+	var removeIkePolicy, removeIpsecPolicy bool
 	if d.HasChange(isVPNGatewayConnectionIKEPolicy) {
 		ikePolicyIdentity := d.Get(isVPNGatewayConnectionIKEPolicy).(string)
 		if ikePolicyIdentity == "" {
-			var nullPatch *vpcv1.VPNGatewayConnectionIkePolicyPatch
-			vpnGatewayConnectionPatchModel.IkePolicy = nullPatch
+			removeIkePolicy = true
 		} else {
 			vpnGatewayConnectionPatchModel.IkePolicy = &vpcv1.VPNGatewayConnectionIkePolicyPatch{
 				ID: &ikePolicyIdentity,
 			}
 		}
 		hasChanged = true
-	} else {
-		vpnGatewayConnectionPatchModel.IkePolicy = nil
 	}
 
 	if d.HasChange(isVPNGatewayConnectionIPSECPolicy) {
 		ipsecPolicyIdentity := d.Get(isVPNGatewayConnectionIPSECPolicy).(string)
 		if ipsecPolicyIdentity == "" {
-			var nullPatch *vpcv1.VPNGatewayConnectionIPsecPolicyPatch
-			vpnGatewayConnectionPatchModel.IpsecPolicy = nullPatch
+			removeIpsecPolicy = true
 		} else {
 			vpnGatewayConnectionPatchModel.IpsecPolicy = &vpcv1.VPNGatewayConnectionIPsecPolicyPatch{
 				ID: &ipsecPolicyIdentity,
 			}
 		}
 		hasChanged = true
-	} else {
-		vpnGatewayConnectionPatchModel.IpsecPolicy = nil
 	}
 
 	if d.HasChange(isVPNGatewayConnectionAdminStateup) {
@@ -1205,6 +1198,12 @@ func vpngwconUpdate(context context.Context, d *schema.ResourceData, meta interf
 			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("vpnGatewayConnectionPatchModel.AsPatch() failed: %s", err.Error()), "ibm_is_vpn_gateway_connection", "update")
 			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 			return tfErr.GetDiag()
+		}
+		if removeIkePolicy {
+			vpnGatewayConnectionPatch["ike_policy"] = nil
+		}
+		if removeIpsecPolicy {
+			vpnGatewayConnectionPatch["ipsec_policy"] = nil
 		}
 		updateVpnGatewayConnectionOptions.VPNGatewayConnectionPatch = vpnGatewayConnectionPatch
 		_, _, err = sess.UpdateVPNGatewayConnectionWithContext(context, updateVpnGatewayConnectionOptions)
@@ -1595,7 +1594,7 @@ func resourceIBMIsVPNGatewayConnectionVPNGatewayConnectionIkeIdentityVPNGatewayC
 func resourceIBMIsVPNGatewayConnectionVPNGatewayConnectionIkeIdentityVPNGatewayConnectionIkeIdentityKeyIDToMap(model *vpcv1.VPNGatewayConnectionIkeIdentityVPNGatewayConnectionIkeIdentityKeyID) (map[string]interface{}, error) {
 	modelMap := make(map[string]interface{})
 	modelMap["type"] = model.Type
-	modelMap["value"] = string(*model.Value)
+	modelMap["value"] = model.Value
 	return modelMap, nil
 }
 
@@ -1697,6 +1696,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ike_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ike_policy").GetDiag()
 				}
+			} else {
+				d.Set("ike_policy", nil)
 			}
 
 			if vpnGatewayConnection.IpsecPolicy != nil {
@@ -1704,6 +1705,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ipsec_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ipsec_policy").GetDiag()
 				}
+			} else {
+				d.Set("ipsec_policy", nil)
 			}
 			if err = d.Set("mode", vpnGatewayConnection.Mode); err != nil {
 				err = fmt.Errorf("Error setting mode: %s", err)
@@ -1837,6 +1840,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ike_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ike_policy").GetDiag()
 				}
+			} else {
+				d.Set("ike_policy", nil)
 			}
 
 			if vpnGatewayConnection.IpsecPolicy != nil {
@@ -1844,6 +1849,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ipsec_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ipsec_policy").GetDiag()
 				}
+			} else {
+				d.Set("ipsec_policy", nil)
 			}
 			if err = d.Set("mode", vpnGatewayConnection.Mode); err != nil {
 				err = fmt.Errorf("Error setting mode: %s", err)
@@ -1973,6 +1980,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ike_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ike_policy").GetDiag()
 				}
+			} else {
+				d.Set("ike_policy", nil)
 			}
 
 			if vpnGatewayConnection.IpsecPolicy != nil {
@@ -1980,6 +1989,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ipsec_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ipsec_policy").GetDiag()
 				}
+			} else {
+				d.Set("ipsec_policy", nil)
 			}
 			if err = d.Set("mode", vpnGatewayConnection.Mode); err != nil {
 				err = fmt.Errorf("Error setting mode: %s", err)
@@ -2108,6 +2119,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ike_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ike_policy").GetDiag()
 				}
+			} else {
+				d.Set("ike_policy", nil)
 			}
 
 			if vpnGatewayConnection.IpsecPolicy != nil {
@@ -2115,6 +2128,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ipsec_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ipsec_policy").GetDiag()
 				}
+			} else {
+				d.Set("ipsec_policy", nil)
 			}
 			if err = d.Set("mode", vpnGatewayConnection.Mode); err != nil {
 				err = fmt.Errorf("Error setting mode: %s", err)
@@ -2192,8 +2207,14 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting tunnels: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-tunnels").GetDiag()
 				}
+				err = d.Set("tunnel", resourceVPNGatewayConnectionsFlattenDynamicTunnelInputs(vpnGatewayConnection.Tunnels))
+				if err != nil {
+					err = fmt.Errorf("Error setting tunnel: %s", err)
+					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-tunnel").GetDiag()
+				}
 			} else {
 				d.Set("tunnels", []map[string]interface{}{})
+				d.Set("tunnel", []map[string]interface{}{})
 			}
 		}
 	case "*vpcv1.VPNGatewayConnectionPolicyMode":
@@ -2239,7 +2260,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ike_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ike_policy").GetDiag()
 				}
-
+			} else {
+				d.Set("ike_policy", nil)
 			}
 
 			if vpnGatewayConnection.IpsecPolicy != nil {
@@ -2247,7 +2269,8 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 					err = fmt.Errorf("Error setting ipsec_policy: %s", err)
 					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "set-ipsec_policy").GetDiag()
 				}
-
+			} else {
+				d.Set("ipsec_policy", nil)
 			}
 			if err = d.Set("mode", vpnGatewayConnection.Mode); err != nil {
 				err = fmt.Errorf("Error setting mode: %s", err)
@@ -2338,6 +2361,9 @@ func setvpnGatewayConnectionIntfResource(context context.Context, d *schema.Reso
 			}
 
 		}
+	default:
+		err = fmt.Errorf("unsupported VPN gateway connection type: %T", vpnGatewayConnectionIntf)
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_connection", "read", "unsupported-connection-type").GetDiag()
 	}
 
 	return nil
@@ -2369,6 +2395,21 @@ func resourceVPNGatewayConnectionsFlattenDynamicTunnels(result []vpcv1.VPNGatewa
 		tunnels = append(tunnels, resourceVPNGatewayConnectionsDynamicTunnelsToMap(tunnelsItem))
 	}
 
+	return tunnels
+}
+
+func resourceVPNGatewayConnectionsFlattenDynamicTunnelInputs(result []vpcv1.VPNGatewayConnectionDynamicRouteModeTunnel) []map[string]interface{} {
+	tunnels := make([]map[string]interface{}, 0, len(result))
+	for _, tunnelsItem := range result {
+		tunnelMap := map[string]interface{}{}
+		if tunnelsItem.NeighborIP != nil {
+			tunnelMap["neighbor_ip"] = tunnelsItem.NeighborIP.Address
+		}
+		if tunnelsItem.TunnelInterfaceIP != nil {
+			tunnelMap["tunnel_interface_ip"] = tunnelsItem.TunnelInterfaceIP.Address
+		}
+		tunnels = append(tunnels, tunnelMap)
+	}
 	return tunnels
 }
 

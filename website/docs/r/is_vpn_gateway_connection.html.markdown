@@ -182,7 +182,7 @@ Review the argument references that you can specify for your resource.
 
 - `peer_cidrs` - (Optional, DEPRECATED, Forces new resource, List) List of peer CIDRs for this resource. `peer_cidrs` is deprecated and use `peer` block instead.
 - `peer_address` - (Optional, DEPRECATED, String) The IP address of the peer VPN gateway. `peer_address` is deprecated and use `peer` block instead.
-- `preshared_key` - (Required, Forces new resource, String) The preshared key.
+- `preshared_key` - (Required, Forces new resource, Sensitive, String) The preshared key.
 - `routing_protocol` - (Optional, String) The peer autonomous system number (ASN) for this VPN gateway connection.
 - `timeout` - (Optional, Integer) Dead peer detection timeout in seconds. Default value is 10.
 - `tunnel` - (Optional, List) 
