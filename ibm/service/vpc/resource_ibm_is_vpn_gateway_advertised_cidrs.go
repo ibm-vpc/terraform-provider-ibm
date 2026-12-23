@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"strings"
 	"time"
 
 	"github.com/IBM-Cloud/terraform-provider-ibm/ibm/flex"
@@ -80,6 +81,15 @@ func resourceIBMISVPNGatewayAdvertisedCidrCreate(context context.Context, d *sch
 	return resourceIBMISVPNGatewayAdvertisedCidrRead(context, d, meta)
 }
 
+// parseVPNGatewayAdvertisedCidrID splits "<vpn_gateway_id>/<cidr>" into its parts.
+func parseVPNGatewayAdvertisedCidrID(id string) (string, string, error) {
+	parts := strings.SplitN(id, "/", 2)
+	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
+		return "", "", fmt.Errorf("invalid ID %q: expected format <vpn_gateway_id>/<cidr>", id)
+	}
+	return parts[0], parts[1], nil
+}
+
 func resourceIBMISVPNGatewayAdvertisedCidrRead(context context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
 
 	sess, err := vpcClient(meta)
@@ -89,15 +99,12 @@ func resourceIBMISVPNGatewayAdvertisedCidrRead(context context.Context, d *schem
 		return diag.FromErr(tfErr)
 	}
 
-	parts, err := flex.IdParts(d.Id())
+	gID, gAdvertisedCidr, err := parseVPNGatewayAdvertisedCidrID(d.Id())
 	if err != nil {
 		tfErr := flex.TerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_advertised_cidrs", "read")
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 		return diag.FromErr(tfErr)
 	}
-
-	gID := parts[0]
-	gAdvertisedCidr := parts[1] + "/" + parts[2]
 
 	checkVPNGatewayAdvertisedCIDROptions := &vpcv1.CheckVPNGatewayAdvertisedCIDROptions{
 		VPNGatewayID: &gID,
@@ -113,20 +120,27 @@ func resourceIBMISVPNGatewayAdvertisedCidrRead(context context.Context, d *schem
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 		return diag.FromErr(tfErr)
 	}
+	if err = d.Set(isVPNGatewayAdvertisedCidrVPNGateway, gID); err != nil {
+		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting vpn_gateway: %s", err), "ibm_is_vpn_gateway_advertised_cidrs", "read")
+		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+		return diag.FromErr(tfErr)
+	}
+	if err = d.Set(isVPNGatewayAdvertisedCidr, gAdvertisedCidr); err != nil {
+		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error setting cidr: %s", err), "ibm_is_vpn_gateway_advertised_cidrs", "read")
+		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+		return diag.FromErr(tfErr)
+	}
 	return nil
 }
 
 func resourceIBMISVPNGatewayAdvertisedCidrDelete(context context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
 
-	parts, err := flex.IdParts(d.Id())
+	gID, cidr, err := parseVPNGatewayAdvertisedCidrID(d.Id())
 	if err != nil {
 		tfErr := flex.TerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_advertised_cidrs", "delete")
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 		return diag.FromErr(tfErr)
 	}
-
-	gID := parts[0]
-	cidr := parts[1] + "/" + parts[2]
 
 	deleteErr := vpngwAdvertisedCidrDelete(d, meta, gID, cidr)
 	if deleteErr != nil {
