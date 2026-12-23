@@ -91,6 +91,57 @@ func TestAccIBMIsVirtualNetworkInterfaceDataSourceVniBasic(t *testing.T) {
 	})
 }
 
+// TestAccIBMIsVirtualNetworkInterfaceDataSourceNetworkLinkTarget verifies the `target` attribute of the data source
+// when the virtual network interface is attached to a network link, including the nested network link target.
+// Network links are provisioned outside of Terraform, so at least one must exist in the account/region under test.
+func TestAccIBMIsVirtualNetworkInterfaceDataSourceNetworkLinkTarget(t *testing.T) {
+	resource.Test(t, resource.TestCase{
+		PreCheck:  func() { acc.TestAccPreCheck(t) },
+		Providers: acc.TestAccProviders,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccCheckIBMIsVirtualNetworkInterfaceDataSourceConfigNetworkLinkTarget(),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.#", "1"),
+					resource.TestCheckResourceAttr("data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.0.resource_type", "network_link"),
+					resource.TestCheckResourceAttrPair(
+						"data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.0.id",
+						"data.ibm_is_network_link.is_network_link", "id"),
+					resource.TestCheckResourceAttrPair(
+						"data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.0.crn",
+						"data.ibm_is_network_link.is_network_link", "crn"),
+					resource.TestCheckResourceAttrPair(
+						"data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.0.href",
+						"data.ibm_is_network_link.is_network_link", "href"),
+					resource.TestCheckResourceAttrPair(
+						"data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.0.name",
+						"data.ibm_is_network_link.is_network_link", "name"),
+					resource.TestCheckResourceAttr("data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.0.target.#", "1"),
+					resource.TestCheckResourceAttrPair(
+						"data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.0.target.0.crn",
+						"data.ibm_is_network_link.is_network_link", "target.0.crn"),
+					resource.TestCheckResourceAttrPair(
+						"data.ibm_is_virtual_network_interface.is_virtual_network_interface", "target.0.target.0.resource_type",
+						"data.ibm_is_network_link.is_network_link", "target.0.resource_type"),
+				),
+			},
+		},
+	})
+}
+
+func testAccCheckIBMIsVirtualNetworkInterfaceDataSourceConfigNetworkLinkTarget() string {
+	return `
+		data "ibm_is_network_links" "is_network_links" {
+		}
+		data "ibm_is_network_link" "is_network_link" {
+			network_link = data.ibm_is_network_links.is_network_links.network_links.0.id
+		}
+		data "ibm_is_virtual_network_interface" "is_virtual_network_interface" {
+			virtual_network_interface = data.ibm_is_network_link.is_network_link.virtual_network_interface.0.id
+		}
+	`
+}
+
 func testAccCheckIBMIsVirtualNetworkInterfaceDataSourceConfigBasic(vpcname, subnetname, vniname, tag1, tag2, tag3 string, enablenat, allowipspoofing, isUpdate bool) string {
 	return testAccCheckIBMIsVirtualNetworkInterfaceConfigBasic(vpcname, subnetname, vniname, tag1, tag2, tag3, enablenat, allowipspoofing, false) + fmt.Sprintf(`
 		data "ibm_is_virtual_network_interface" "is_virtual_network_interface" {
