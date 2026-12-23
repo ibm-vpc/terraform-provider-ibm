@@ -93,8 +93,7 @@ func TestAccIBMIsClusterNetworkInterfaceBasic(t *testing.T) {
 			{
 				ResourceName:      "ibm_is_cluster_network_interface.is_cluster_network_interface_instance",
 				ImportState:       true,
-				ImportStateVerify: false,
-				ImportStateCheck:  testAccCheckImportedParentAttrsSet("cluster_network_id"),
+				ImportStateVerify: true,
 			},
 		},
 	})

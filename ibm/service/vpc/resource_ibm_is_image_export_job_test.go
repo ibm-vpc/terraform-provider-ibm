@@ -38,8 +38,7 @@ func TestAccIBMIsImageExportBasic(t *testing.T) {
 			{
 				ResourceName:      "ibm_is_image_export_job.is_image_export",
 				ImportState:       true,
-				ImportStateVerify: false,
-				ImportStateCheck:  testAccCheckImportedParentAttrsSet("image"),
+				ImportStateVerify: true,
 			},
 		},
 	})

@@ -46,8 +46,7 @@ func TestAccIBMIsVolumeJobCancelBasic(t *testing.T) {
 			{
 				ResourceName:      "ibm_is_volume_job_cancel.cancel_migration",
 				ImportState:       true,
-				ImportStateVerify: false,
-				ImportStateCheck:  testAccCheckImportedParentAttrsSet("volume_id"),
+				ImportStateVerify: true,
 			},
 		},
 	})

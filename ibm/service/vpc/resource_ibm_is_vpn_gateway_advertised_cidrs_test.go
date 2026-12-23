@@ -38,8 +38,7 @@ func TestAccIBMISVPNGatewayAdvertisedCidr_basic(t *testing.T) {
 			{
 				ResourceName:      "ibm_is_vpn_gateway_advertised_cidr.example",
 				ImportState:       true,
-				ImportStateVerify: false,
-				ImportStateCheck:  testAccCheckImportedParentAttrsSet("vpn_gateway", "cidr"),
+				ImportStateVerify: true,
 			},
 		},
 	})

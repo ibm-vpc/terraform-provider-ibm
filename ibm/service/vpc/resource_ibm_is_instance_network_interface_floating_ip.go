@@ -54,6 +54,11 @@ func ResourceIBMIsInstanceNetworkInterfaceFloatingIp() *schema.Resource {
 				Required:    true,
 				ForceNew:    true,
 				Description: "Instance network interface identifier",
+				// Accepts "<nic_id>" or the composite "<instance_id>/<nic_id>"; both refer to the same interface.
+				DiffSuppressFunc: func(k, old, new string, d *schema.ResourceData) bool {
+					lastSegment := func(s string) string { return s[strings.LastIndex(s, "/")+1:] }
+					return old != "" && new != "" && lastSegment(old) == lastSegment(new)
+				},
 			},
 			isInstanceNetworkInterfaceFloatingIPID: {
 				Type:        schema.TypeString,
@@ -150,6 +155,9 @@ func resourceIBMISInstanceNetworkInterfaceFloatingIpRead(context context.Context
 	}
 	if err = d.Set("instance", instanceId); err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_network_interface_floating_ip", "read", "set-instance").GetDiag()
+	}
+	if err = d.Set(isInstanceNetworkInterfaceFloatingIPID, fipId); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_network_interface_floating_ip", "read", "set-floating_ip").GetDiag()
 	}
 	// Create accepts network_interface as either "<nic_id>" or the composite "<instance_id>/<nic_id>".
 	// Only populate it when empty (import), so a configured composite value is not rewritten to the plain NIC ID.

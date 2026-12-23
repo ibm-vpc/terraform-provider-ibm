@@ -555,8 +555,12 @@ func resourceIBMIsBareMetalServerNetworkAttachmentRead(context context.Context, 
 	}
 	bmId = parts[0]
 	nacId = parts[1]
-	if err = d.Set("bare_metal_server", bmId); err != nil {
-		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_bare_metal_server_network_attachment", "read", "set-bare_metal_server").GetDiag()
+	// Only populate when empty (import). With allow_to_float, Read rewrites the ID to the server the attachment
+	// floated to; copying that into this ForceNew argument on refresh would force replacement.
+	if d.Get("bare_metal_server").(string) == "" {
+		if err = d.Set("bare_metal_server", bmId); err != nil {
+			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_bare_metal_server_network_attachment", "read", "set-bare_metal_server").GetDiag()
+		}
 	}
 	getBareMetalServerNetworkAttachmentOptions.SetBareMetalServerID(bmId)
 	getBareMetalServerNetworkAttachmentOptions.SetID(nacId)
@@ -656,6 +660,12 @@ func resourceIBMIsBareMetalServerNetworkAttachmentRead(context context.Context, 
 
 	if _, ok := bareMetalServerNetworkAttachmentIntf.(*vpcv1.BareMetalServerNetworkAttachmentByVlan); ok {
 		bareMetalServerNetworkAttachment := bareMetalServerNetworkAttachmentIntf.(*vpcv1.BareMetalServerNetworkAttachmentByVlan)
+		if bareMetalServerNetworkAttachment.VirtualNetworkInterface != nil {
+			if err = d.Set("virtual_network_interface_id", bareMetalServerNetworkAttachment.VirtualNetworkInterface.ID); err != nil {
+				err = fmt.Errorf("Error setting virtual_network_interface_id: %s", err)
+				return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_bare_metal_server_network_attachment", "read", "set-virtual_network_interface_id").GetDiag()
+			}
+		}
 		d.SetId(fmt.Sprintf("%s/%s", bmId, *bareMetalServerNetworkAttachment.ID))
 		if err = d.Set("interface_type", bareMetalServerNetworkAttachment.InterfaceType); err != nil {
 			err = fmt.Errorf("Error setting interface_type: %s", err)
@@ -713,6 +723,12 @@ func resourceIBMIsBareMetalServerNetworkAttachmentRead(context context.Context, 
 		}
 	} else if _, ok := bareMetalServerNetworkAttachmentIntf.(*vpcv1.BareMetalServerNetworkAttachmentByPci); ok {
 		bareMetalServerNetworkAttachment := bareMetalServerNetworkAttachmentIntf.(*vpcv1.BareMetalServerNetworkAttachmentByPci)
+		if bareMetalServerNetworkAttachment.VirtualNetworkInterface != nil {
+			if err = d.Set("virtual_network_interface_id", bareMetalServerNetworkAttachment.VirtualNetworkInterface.ID); err != nil {
+				err = fmt.Errorf("Error setting virtual_network_interface_id: %s", err)
+				return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_bare_metal_server_network_attachment", "read", "set-virtual_network_interface_id").GetDiag()
+			}
+		}
 		if err = d.Set("interface_type", bareMetalServerNetworkAttachment.InterfaceType); err != nil {
 			err = fmt.Errorf("Error setting interface_type: %s", err)
 			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_bare_metal_server_network_attachment", "read", "set-interface_type").GetDiag()
@@ -769,6 +785,12 @@ func resourceIBMIsBareMetalServerNetworkAttachmentRead(context context.Context, 
 		d.SetId(fmt.Sprintf("%s/%s", bmId, *bareMetalServerNetworkAttachment.ID))
 	} else if _, ok := bareMetalServerNetworkAttachmentIntf.(*vpcv1.BareMetalServerNetworkAttachment); ok {
 		bareMetalServerNetworkAttachment := bareMetalServerNetworkAttachmentIntf.(*vpcv1.BareMetalServerNetworkAttachment)
+		if bareMetalServerNetworkAttachment.VirtualNetworkInterface != nil {
+			if err = d.Set("virtual_network_interface_id", bareMetalServerNetworkAttachment.VirtualNetworkInterface.ID); err != nil {
+				err = fmt.Errorf("Error setting virtual_network_interface_id: %s", err)
+				return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_bare_metal_server_network_attachment", "read", "set-virtual_network_interface_id").GetDiag()
+			}
+		}
 		d.SetId(fmt.Sprintf("%s/%s", bmId, *bareMetalServerNetworkAttachment.ID))
 
 		// parent class argument: bare_metal_server string

@@ -55,8 +55,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVE
 			{
 				ResourceName:      "ibm_is_instance_network_attachment.is_instance_network_attachment",
 				ImportState:       true,
-				ImportStateVerify: false,
-				ImportStateCheck:  testAccCheckImportedParentAttrsSet("instance"),
+				ImportStateVerify: true,
 			},
 		},
 	})

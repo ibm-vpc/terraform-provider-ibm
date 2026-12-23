@@ -50,8 +50,7 @@ func TestAccIBMIsClusterNetworkSubnetBasic(t *testing.T) {
 			{
 				ResourceName:      "ibm_is_cluster_network_subnet.is_cluster_network_subnet_instance",
 				ImportState:       true,
-				ImportStateVerify: false,
-				ImportStateCheck:  testAccCheckImportedParentAttrsSet("cluster_network_id"),
+				ImportStateVerify: true,
 			},
 		},
 	})

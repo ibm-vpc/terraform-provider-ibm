@@ -53,10 +53,10 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVE
 				),
 			},
 			{
-				ResourceName:      "ibm_is_bare_metal_server_network_attachment.is_bare_metal_server_network_attachment",
-				ImportState:       true,
-				ImportStateVerify: false,
-				ImportStateCheck:  testAccCheckImportedParentAttrsSet("bare_metal_server"),
+				ResourceName:            "ibm_is_bare_metal_server_network_attachment.is_bare_metal_server_network_attachment",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"hard_stop"},
 			},
 		},
 	})
