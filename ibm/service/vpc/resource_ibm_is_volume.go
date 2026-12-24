@@ -665,7 +665,12 @@ func volCreate(context context.Context, d *schema.ResourceData, meta interface{}
 		}
 	}
 	if allowedUse, ok := d.GetOk("allowed_use"); ok && len(allowedUse.([]interface{})) > 0 {
-		allowedUseModel, _ := ResourceIBMIsVolumeAllowedUseMapToVolumeAllowedUsePrototype(allowedUse.([]interface{})[0].(map[string]interface{}))
+		allowedUseModel, err := ResourceIBMIsVolumeAllowedUseMapToVolumeAllowedUsePrototype(allowedUse.([]interface{})[0].(map[string]interface{}))
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("ResourceIBMIsVolumeAllowedUseMapToVolumeAllowedUsePrototype failed: %s", err.Error()), "ibm_is_volume", "create")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
 		volTemplate.AllowedUse = allowedUseModel
 	}
 
@@ -1111,7 +1116,12 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 	}
 
 	if d.HasChange("allowed_use") && len(d.Get("allowed_use").([]interface{})) > 0 {
-		allowedUseModel, _ := ResourceIBMIsInstanceMapToVolumeAllowedUsePatchPrototype(d.Get("allowed_use").([]interface{})[0].(map[string]interface{}))
+		allowedUseModel, err := ResourceIBMIsVolumeMapToVolumeAllowedUsePatch(d.Get("allowed_use").([]interface{})[0].(map[string]interface{}))
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("ResourceIBMIsVolumeMapToVolumeAllowedUsePatch failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
 		optionsget := &vpcv1.GetVolumeOptions{
 			ID: &id,
 		}
@@ -1573,7 +1583,7 @@ func ResourceIBMIsVolumeAllowedUseMapToVolumeAllowedUsePrototype(modelMap map[st
 	return model, nil
 }
 
-func ResourceIBMIsInstanceMapToVolumeAllowedUsePatchPrototype(modelMap map[string]interface{}) (*vpcv1.VolumeAllowedUsePatch, error) {
+func ResourceIBMIsVolumeMapToVolumeAllowedUsePatch(modelMap map[string]interface{}) (*vpcv1.VolumeAllowedUsePatch, error) {
 	model := &vpcv1.VolumeAllowedUsePatch{}
 	if modelMap["api_version"] != nil && modelMap["api_version"].(string) != "" {
 		model.ApiVersion = core.StringPtr(modelMap["api_version"].(string))
