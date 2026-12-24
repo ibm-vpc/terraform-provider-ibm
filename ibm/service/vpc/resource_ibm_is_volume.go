@@ -1555,6 +1555,17 @@ func isVolumeRefreshFunc(client *vpcv1.VpcV1, id string) resource.StateRefreshFu
 			return vol, isVolumeProvisioningDone, nil
 		}
 
+		// a failed volume never becomes available, so stop waiting and report why instead of timing out
+		if *vol.Status == "failed" {
+			reasons := make([]string, 0, len(vol.StatusReasons))
+			for _, reason := range vol.StatusReasons {
+				if reason.Code != nil && reason.Message != nil {
+					reasons = append(reasons, fmt.Sprintf("%s: %s", *reason.Code, *reason.Message))
+				}
+			}
+			return vol, "failed", fmt.Errorf("[ERROR] Volume %s is in failed state. Status reasons: [%s]", id, strings.Join(reasons, "; "))
+		}
+
 		return vol, isVolumeProvisioning, nil
 	}
 }
