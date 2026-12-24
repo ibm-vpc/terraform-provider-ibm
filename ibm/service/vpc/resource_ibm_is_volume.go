@@ -1345,47 +1345,42 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 
 	// user tags update
 	if d.HasChange(isVolumeTags) {
-		var userTags *schema.Set
+		// Always send user_tags on change; an empty set must be sent as [] so that all user tags are cleared.
+		userTagsArray := []string{}
 		if v, ok := d.GetOk(isVolumeTags); ok {
-			userTags = v.(*schema.Set)
-			if userTags != nil && userTags.Len() != 0 {
-				userTagsArray := make([]string, userTags.Len())
-				for i, userTag := range userTags.List() {
-					userTagStr := userTag.(string)
-					userTagsArray[i] = userTagStr
-				}
-				schematicTags := os.Getenv("IC_ENV_TAGS")
-				var envTags []string
-				if schematicTags != "" {
-					envTags = strings.Split(schematicTags, ",")
-					userTagsArray = append(userTagsArray, envTags...)
-				}
-				volumeNamePatchModel := &vpcv1.VolumePatch{}
-				volumeNamePatchModel.UserTags = userTagsArray
-				volumeNamePatch, err := volumeNamePatchModel.AsPatch()
-				if err != nil {
-					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("volumeNamePatchModel.AsPatch() failed: %s", err.Error()), "ibm_is_volume", "update")
-					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-					return tfErr.GetDiag()
-				}
-				// capacity (and other) PATCHes above change the ETag; use the latest one
-				if diags := refreshETag(); diags != nil {
-					return diags
-				}
-				options.VolumePatch = volumeNamePatch
-				_, response, err = sess.UpdateVolumeWithContext(context, options)
-				if err != nil {
-					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("UpdateVolumeWithContext failed: %s", err.Error()), "ibm_is_volume", "update")
-					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-					return tfErr.GetDiag()
-				}
-				_, err = isWaitForVolumeAvailable(sess, d.Id(), d.Timeout(schema.TimeoutCreate))
-				if err != nil {
-					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("isWaitForVolumeAvailable failed: %s", err.Error()), "ibm_is_volume", "update")
-					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-					return tfErr.GetDiag()
+			if userTags, ok := v.(*schema.Set); ok && userTags != nil {
+				for _, userTag := range userTags.List() {
+					userTagsArray = append(userTagsArray, userTag.(string))
 				}
 			}
+		}
+		if schematicTags := os.Getenv("IC_ENV_TAGS"); schematicTags != "" {
+			userTagsArray = append(userTagsArray, strings.Split(schematicTags, ",")...)
+		}
+		volumeNamePatchModel := &vpcv1.VolumePatch{}
+		volumeNamePatchModel.UserTags = userTagsArray
+		volumeNamePatch, err := volumeNamePatchModel.AsPatch()
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("volumeNamePatchModel.AsPatch() failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
+		// capacity (and other) PATCHes above change the ETag; use the latest one
+		if diags := refreshETag(); diags != nil {
+			return diags
+		}
+		options.VolumePatch = volumeNamePatch
+		_, _, err = sess.UpdateVolumeWithContext(context, options)
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("UpdateVolumeWithContext failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
+		_, err = isWaitForVolumeAvailable(sess, d.Id(), d.Timeout(schema.TimeoutCreate))
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("isWaitForVolumeAvailable failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
 		}
 	}
 

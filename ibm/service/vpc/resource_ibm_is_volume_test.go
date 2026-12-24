@@ -1169,3 +1169,57 @@ func TestAccIBMISVolume_bootSnapshotAllowedUseAndIopsUpdate(t *testing.T) {
 		},
 	})
 }
+
+// Removing all user tags (tags = []) must actually clear them on the volume.
+func TestAccIBMISVolume_clearUserTags(t *testing.T) {
+	var vol string
+	name := fmt.Sprintf("tf-vol-%d", acctest.RandIntRange(10, 100))
+	tag := fmt.Sprintf("tfusertag%d", acctest.RandIntRange(10, 100))
+	cfg := func(tags string) string {
+		return fmt.Sprintf(`
+	resource "ibm_is_volume" "storage" {
+		name    = "%s"
+		profile = "10iops-tier"
+		zone    = "%s"
+		tags    = %s
+	}`, name, acc.ISZoneName, tags)
+	}
+	checkRemoteTagsEmpty := func(s *terraform.State) error {
+		rs, ok := s.RootModule().Resources["ibm_is_volume.storage"]
+		if !ok {
+			return errors.New("Not found: ibm_is_volume.storage")
+		}
+		sess, _ := acc.TestAccProvider.Meta().(conns.ClientSession).VpcV1API()
+		foundvol, _, err := sess.GetVolume(&vpcv1.GetVolumeOptions{ID: &rs.Primary.ID})
+		if err != nil {
+			return err
+		}
+		if len(foundvol.UserTags) != 0 {
+			return fmt.Errorf("expected no user tags on volume %s, got %v", rs.Primary.ID, foundvol.UserTags)
+		}
+		return nil
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVolumeDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: cfg(fmt.Sprintf(`["%s"]`, tag)),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "tags.#", "1"),
+				),
+			},
+			{
+				Config: cfg(`[]`),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "tags.#", "0"),
+					checkRemoteTagsEmpty,
+				),
+			},
+		},
+	})
+}
