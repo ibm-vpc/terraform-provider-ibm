@@ -1035,6 +1035,20 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 	}
 	options.IfMatch = &eTag
 
+	// refreshETag re-reads the volume and sets options.IfMatch to its current ETag. It is called right
+	// before a PATCH that follows earlier PATCH/wait cycles so that a stale If-Match is never sent.
+	refreshETag := func() diag.Diagnostics {
+		_, resp, err := sess.GetVolumeWithContext(context, &vpcv1.GetVolumeOptions{ID: &id})
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("GetVolumeWithContext failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
+		eTag = resp.Headers.Get("ETag")
+		options.IfMatch = &eTag
+		return nil
+	}
+
 	// bandwidth update
 	hasBandwidthChanged := false
 	if d.HasChange("bandwidth") {
@@ -1354,7 +1368,10 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 					return tfErr.GetDiag()
 				}
-				options.IfMatch = &eTag
+				// capacity (and other) PATCHes above change the ETag; use the latest one
+				if diags := refreshETag(); diags != nil {
+					return diags
+				}
 				options.VolumePatch = volumeNamePatch
 				_, response, err = sess.UpdateVolumeWithContext(context, options)
 				if err != nil {
