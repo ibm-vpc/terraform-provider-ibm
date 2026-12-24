@@ -59,15 +59,15 @@ func resourceIbmIsShareDeleteAccessorBindingCreate(context context.Context, d *s
 		ID:      &bindingId,
 	}
 	response, err := vpcClient.DeleteShareAccessorBindingWithContext(context, deleteAccessBindingOptions)
-	if err != nil {
-		return flex.TerraformErrorf(err, fmt.Sprintf("DeleteShareAccessorBindingWithContext failed: %s\n%s", err.Error(), response), "ibm_is_share_delete_accessor_binding", "delete").GetDiag()
+	if err != nil && (response == nil || response.StatusCode != 404) {
+		return flex.TerraformErrorf(err, fmt.Sprintf("DeleteShareAccessorBindingWithContext failed: %s\n%s", err.Error(), response), "ibm_is_share_delete_accessor_binding", "create").GetDiag()
 	}
+	d.SetId(share_id)
 
 	_, err = isWaitForShareAccessorBindingDeleted(context, vpcClient, share_id, bindingId, d, d.Timeout(schema.TimeoutCreate))
 	if err != nil {
-		return flex.TerraformErrorf(err, fmt.Sprintf("isWaitForShareAccessorBindingDeleted failed: %s", err.Error()), "ibm_is_share_delete_accessor_binding", "delete").GetDiag()
+		return flex.TerraformErrorf(err, fmt.Sprintf("isWaitForShareAccessorBindingDeleted failed: %s", err.Error()), "ibm_is_share_delete_accessor_binding", "create").GetDiag()
 	}
-	d.SetId(share_id)
 	return nil
 }
 
@@ -75,7 +75,7 @@ func isWaitForShareAccessorBindingDeleted(context context.Context, vpcClient *vp
 	log.Printf("Waiting for share accessor binding (%s) to be deleted.", shareid)
 
 	stateConf := &resource.StateChangeConf{
-		Pending:    []string{"pending", "deleting"},
+		Pending:    []string{"pending", "deleting", "stable"},
 		Target:     []string{"done"},
 		Refresh:    isShareAccessorBindingRefreshFunc(context, vpcClient, shareid, bindingId, d),
 		Timeout:    timeout,
@@ -99,6 +99,9 @@ func isShareAccessorBindingRefreshFunc(context context.Context, vpcClient *vpcv1
 				return shareBinding, "done", nil
 			}
 			return nil, "", fmt.Errorf("Error Getting Target: %s\n%s", err, response)
+		}
+		if *shareBinding.LifecycleState == "failed" {
+			return shareBinding, "failed", fmt.Errorf("The share accessor binding %s is in failed state", bindingId)
 		}
 		return shareBinding, *shareBinding.LifecycleState, nil
 	}

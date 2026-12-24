@@ -708,7 +708,7 @@ func dataSourceShareCollectionSharesToMap(meta interface{}, sharesItem vpcv1.Sha
 		if sharesItem.LatestSync.DataTransferred != nil {
 			latest_sync["data_transferred"] = *sharesItem.LatestSync.DataTransferred
 		}
-		latest_sync["started_at"] = flex.DateTimeToString(sharesItem.LatestSync.CompletedAt)
+		latest_sync["started_at"] = flex.DateTimeToString(sharesItem.LatestSync.StartedAt)
 		latest_syncs = append(latest_syncs, latest_sync)
 	}
 	sharesMap["latest_sync"] = latest_syncs
@@ -721,7 +721,7 @@ func dataSourceShareCollectionSharesToMap(meta interface{}, sharesItem vpcv1.Sha
 	if sharesItem.Name != nil {
 		sharesMap["name"] = sharesItem.Name
 	}
-	if sharesItem.Profile != nil {
+	if sharesItem.Profile != nil && sharesItem.Profile.Name != nil {
 		sharesMap["profile"] = *sharesItem.Profile.Name
 	}
 	if sharesItem.ReplicaShare != nil {
@@ -760,13 +760,17 @@ func dataSourceShareCollectionSharesToMap(meta interface{}, sharesItem vpcv1.Sha
 
 		sharesMap["origin_share"] = []map[string]interface{}{originShareMap}
 	}
-	sharesMap["replication_role"] = *sharesItem.ReplicationRole
-	sharesMap["replication_status"] = *sharesItem.ReplicationStatus
+	if sharesItem.ReplicationRole != nil {
+		sharesMap["replication_role"] = *sharesItem.ReplicationRole
+	}
+	if sharesItem.ReplicationStatus != nil {
+		sharesMap["replication_status"] = *sharesItem.ReplicationStatus
+	}
 
 	if sharesItem.ReplicationStatusReasons != nil {
 		sharesMap["replication_status_reasons"] = dataSourceShareFlattenReplicationStatusReasons(sharesItem.ReplicationStatusReasons)
 	}
-	if sharesItem.ResourceGroup != nil {
+	if sharesItem.ResourceGroup != nil && sharesItem.ResourceGroup.ID != nil {
 		sharesMap["resource_group"] = *sharesItem.ResourceGroup.ID
 	}
 	if sharesItem.ResourceType != nil {
@@ -785,7 +789,7 @@ func dataSourceShareCollectionSharesToMap(meta interface{}, sharesItem vpcv1.Sha
 		}
 		sharesMap["mount_targets"] = targetsList
 	}
-	if sharesItem.Zone != nil {
+	if sharesItem.Zone != nil && sharesItem.Zone.Name != nil {
 		sharesMap["zone"] = *sharesItem.Zone.Name
 	}
 	if sharesItem.SnapshotCount != nil {

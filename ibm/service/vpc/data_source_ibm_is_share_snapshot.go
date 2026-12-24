@@ -330,7 +330,10 @@ func dataSourceIBMIsShareSnapshotRead(context context.Context, d *schema.Resourc
 	}
 	if shareSnapshot.UserTags != nil {
 		if err = d.Set("tags", shareSnapshot.UserTags); err != nil {
-			return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting status: %s", err), "(Data) ibm_is_share_snapshot", "read", "set-tags").GetDiag()
+			return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting tags: %s", err), "(Data) ibm_is_share_snapshot", "read", "set-tags").GetDiag()
+		}
+		if err = d.Set("user_tags", shareSnapshot.UserTags); err != nil {
+			return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting user_tags: %s", err), "(Data) ibm_is_share_snapshot", "read", "set-user_tags").GetDiag()
 		}
 	}
 	statusReasons := []map[string]interface{}{}

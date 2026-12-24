@@ -1187,26 +1187,22 @@ func resourceIbmIsShareCreate(context context.Context, d *schema.ResourceData, m
 			sharePrototype.Size = &size
 		}
 
-		initial_owner := &vpcv1.ShareInitialOwner{}
-		if initialOwnerIntf, ok := d.GetOk("initial_owner"); ok {
-			initialOwnerMap := initialOwnerIntf.([]interface{})[0].(map[string]interface{})
-			if initialOwnerGIDIntf, ok := initialOwnerMap["gid"]; ok {
-				initialOwnerGID := int64(initialOwnerGIDIntf.(int))
-				initial_owner.Gid = &initialOwnerGID
+		if initialOwnerIntf, ok := d.GetOk("initial_owner"); ok && len(initialOwnerIntf.([]interface{})) > 0 {
+			initial_owner := &vpcv1.ShareInitialOwner{}
+			if initialOwnerGIDIntf, ok := d.GetOkExists("initial_owner.0.gid"); ok {
+				initial_owner.Gid = core.Int64Ptr(int64(initialOwnerGIDIntf.(int)))
 			}
-			if initialOwnerUIDIntf, ok := initialOwnerMap["uid"]; ok {
-				initialOwnerUID := int64(initialOwnerUIDIntf.(int))
-				initial_owner.Uid = &initialOwnerUID
+			if initialOwnerUIDIntf, ok := d.GetOkExists("initial_owner.0.uid"); ok {
+				initial_owner.Uid = core.Int64Ptr(int64(initialOwnerUIDIntf.(int)))
 			}
+			sharePrototype.InitialOwner = initial_owner
 		}
 
 		if replicaShareIntf, ok := d.GetOk("replica_share"); ok {
 			replicaShareMap := replicaShareIntf.([]interface{})[0].(map[string]interface{})
 			replicaShare := &vpcv1.SharePrototypeShareContext{}
 
-			iopsIntf, ok := replicaShareMap["iops"]
-			iops := iopsIntf.(int)
-			if ok && iops != 0 {
+			if iops, ok := replicaShareMap["iops"].(int); ok && iops != 0 {
 				replicaShare.Iops = core.Int64Ptr(int64(iops))
 			}
 			if replicaShareMap["name"] != nil {
@@ -1220,7 +1216,7 @@ func resourceIbmIsShareCreate(context context.Context, d *schema.ResourceData, m
 			if replicaShareMap["replication_cron_spec"] != nil {
 				replicaShare.ReplicationCronSpec = core.StringPtr(replicaShareMap["replication_cron_spec"].(string))
 			}
-			if replicaShareMap["zone"] != nil {
+			if zone, ok := replicaShareMap["zone"].(string); ok && zone != "" {
 				replicaShare.Zone = &vpcv1.ZoneIdentity{
 					Name: core.StringPtr(replicaShareMap["zone"].(string)),
 				}
@@ -1353,6 +1349,8 @@ func resourceIbmIsShareCreate(context context.Context, d *schema.ResourceData, m
 		return tfErr.GetDiag()
 	}
 
+	d.SetId(*share.ID)
+
 	_, err = isWaitForShareAvailable(context, vpcClient, *share.ID, d, d.Timeout(schema.TimeoutCreate))
 	if err != nil {
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("wait for share available failed: %s\n%s", err.Error(), response), "ibm_is_share", "create")
@@ -1377,8 +1375,6 @@ func resourceIbmIsShareCreate(context context.Context, d *schema.ResourceData, m
 			}
 		}
 	}
-	d.SetId(*share.ID)
-
 	if _, ok := d.GetOk(isFileShareAccessTags); ok {
 		oldList, newList := d.GetChange(isFileShareAccessTags)
 		err = flex.UpdateGlobalTagsUsingCRN(oldList, newList, meta, *share.CRN, "", isAccessTagType)
@@ -1402,13 +1398,12 @@ func resourceIbmIsShareMapToShareMountTargetPrototype(d *schema.ResourceData, sh
 		shareTargetPrototype.VPC = &vpcv1.VPCIdentity{
 			ID: &vpc,
 		}
-	} else if vniIntf, ok := shareTargetPrototypeMap["virtual_network_interface"]; ok {
+	} else if vniList, ok := shareTargetPrototypeMap["virtual_network_interface"].([]interface{}); ok && len(vniList) > 0 && vniList[0] != nil {
 		vniPrototype := vpcv1.ShareMountTargetVirtualNetworkInterfacePrototype{}
-		vniMap := vniIntf.([]interface{})[0].(map[string]interface{})
+		vniMap := vniList[0].(map[string]interface{})
 
-		VNIIdIntf, ok := vniMap["id"]
-		VNIId := VNIIdIntf.(string)
-		if ok && VNIId != "" {
+		VNIId, _ := vniMap["id"].(string)
+		if VNIId != "" {
 			vniPrototype.ID = &VNIId
 			shareTargetPrototype.VirtualNetworkInterface = &vniPrototype
 		} else {
@@ -1419,6 +1414,8 @@ func resourceIbmIsShareMapToShareMountTargetPrototype(d *schema.ResourceData, sh
 			shareTargetPrototype.VirtualNetworkInterface = &vniPrototype
 		}
 
+	} else {
+		return shareTargetPrototype, fmt.Errorf("one of `vpc` or `virtual_network_interface` must be specified for a mount target")
 	}
 	if accessProtocolIntf, ok := shareTargetPrototypeMap["access_protocol"]; ok && accessProtocolIntf != nil && accessProtocolIntf.(string) != "" {
 		accessProtocol := accessProtocolIntf.(string)
@@ -1553,8 +1550,8 @@ func resourceIbmIsShareRead(context context.Context, d *schema.ResourceData, met
 			shareTarget, response, err := vpcClient.GetShareMountTargetWithContext(context, GetShareMountTargetOptions)
 			if err != nil {
 				if response != nil && response.StatusCode == 404 {
-					d.SetId("")
-					return nil
+					// mount target is gone (e.g. being deleted); skip it, the share still exists
+					continue
 				}
 				log.Printf("[DEBUG] GetShareMountTargetWithContext failed %s\n%s", err, response)
 				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Get share mount target failed: %s\n%s", err.Error(), response), "ibm_is_share", "read")
@@ -1582,24 +1579,24 @@ func resourceIbmIsShareRead(context context.Context, d *schema.ResourceData, met
 
 			getShareOptions.SetID(*share.ReplicaShare.ID)
 
-			share, response, err := vpcClient.GetShareWithContext(context, getShareOptions)
-			if err != nil {
-				if response != nil && response.StatusCode == 404 {
-					d.SetId("")
-					return nil
-				}
+			replicaGet, response, err := vpcClient.GetShareWithContext(context, getShareOptions)
+			if err != nil && (response == nil || response.StatusCode != 404) {
 				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Get share failed: %s\n%s", err.Error(), response), "ibm_is_share", "read")
 				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 				return tfErr.GetDiag()
 			}
-			replicaShareItem, err := ShareReplicaToMap(context, vpcClient, d, meta, *share)
-			if err != nil {
-				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("ShareReplicaToMap failed: %s", err.Error()), "ibm_is_share", "read")
-				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-				return tfErr.GetDiag()
+			if err == nil {
+				replicaShareItem, err := ShareReplicaToMap(context, vpcClient, d, meta, *replicaGet)
+				if err != nil {
+					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("ShareReplicaToMap failed: %s", err.Error()), "ibm_is_share", "read")
+					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+					return tfErr.GetDiag()
+				}
+				replicaShare = append(replicaShare, replicaShareItem)
+				if err = d.Set("replica_share", replicaShare); err != nil {
+					return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share", "read", "set-replica_share").GetDiag()
+				}
 			}
-			replicaShare = append(replicaShare, replicaShareItem)
-			d.Set("replica_share", replicaShare)
 		}
 	}
 
@@ -1608,7 +1605,7 @@ func resourceIbmIsShareRead(context context.Context, d *schema.ResourceData, met
 			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share", "read", "set-zone").GetDiag()
 		}
 	}
-	if err = d.Set("created_at", share.CreatedAt.String()); err != nil {
+	if err = d.Set("created_at", flex.DateTimeToString(share.CreatedAt)); err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share", "read", "set-created_at").GetDiag()
 	}
 	if err = d.Set("crn", share.CRN); err != nil {
@@ -1656,10 +1653,12 @@ func resourceIbmIsShareRead(context context.Context, d *schema.ResourceData, met
 		if share.LatestSync.DataTransferred != nil {
 			latest_sync["data_transferred"] = *share.LatestSync.DataTransferred
 		}
-		latest_sync["started_at"] = flex.DateTimeToString(share.LatestSync.CompletedAt)
+		latest_sync["started_at"] = flex.DateTimeToString(share.LatestSync.StartedAt)
 		latest_syncs = append(latest_syncs, latest_sync)
 	}
-	d.Set("latest_sync", latest_syncs)
+	if err = d.Set("latest_sync", latest_syncs); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share", "read", "set-latest_sync").GetDiag()
+	}
 	latest_jobs := []map[string]interface{}{}
 	if share.LatestJob != nil {
 		latest_job := make(map[string]interface{})
@@ -1752,21 +1751,19 @@ func resourceIbmIsShareUpdate(context context.Context, d *schema.ResourceData, m
 			getShareOptions.SetID(*share.ReplicaShare.ID)
 
 			replicaShare, response, err := vpcClient.GetShareWithContext(context, getShareOptions)
-			if err != nil {
-				if response != nil && response.StatusCode == 404 {
-					d.SetId("")
-					return nil
-				}
+			if err != nil && (response == nil || response.StatusCode != 404) {
 				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Get share failed: %s\n%s", err.Error(), response), "ibm_is_share", "update")
 				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 				return tfErr.GetDiag()
 			}
-			eTag := response.Headers.Get("ETag")
-			err = shareUpdate(vpcClient, context, d, meta, "replica_share", *replicaShare.ID, eTag)
-			if err != nil {
-				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("shareUpdate failed: %s", err.Error()), "ibm_is_share", "update")
-				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-				return tfErr.GetDiag()
+			if err == nil {
+				eTag := response.Headers.Get("ETag")
+				err = shareUpdate(vpcClient, context, d, meta, "replica_share", *replicaShare.ID, eTag)
+				if err != nil {
+					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("shareUpdate failed: %s", err.Error()), "ibm_is_share", "update")
+					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+					return tfErr.GetDiag()
+				}
 			}
 		}
 	}
@@ -1837,17 +1834,16 @@ func resourceIbmIsShareDelete(context context.Context, d *schema.ResourceData, m
 		getShareOptions.SetID(*share.ReplicaShare.ID)
 
 		if _, ok := d.GetOk("replica_share"); ok {
+			// A missing replica (404/301) only means there is nothing to delete for it;
+			// the source share must still be deleted below.
 			replicaShare, response, err := vpcClient.GetShareWithContext(context, getShareOptions)
-			if err != nil {
-				if response != nil && response.StatusCode == 404 {
-					d.SetId("")
-					return nil
-				}
+			if err != nil && (response == nil || (response.StatusCode != 404 && response.StatusCode != 301)) {
 				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("share err %s\n%s", err, response), "ibm_is_share", "delete")
 				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 				return diag.FromErr(tfErr)
 			}
-			if replicaShare.MountTargets != nil {
+			replicaExists := err == nil
+			if replicaExists && replicaShare.MountTargets != nil {
 				if _, ok := d.GetOk("replica_share.0.mount_targets"); ok {
 					for _, targetsItem := range replicaShare.MountTargets {
 
@@ -1862,7 +1858,7 @@ func resourceIbmIsShareDelete(context context.Context, d *schema.ResourceData, m
 							log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 							return diag.FromErr(tfErr)
 						}
-						_, err = isWaitForTargetDelete(context, vpcClient, d, d.Id(), *targetsItem.ID)
+						_, err = isWaitForTargetDelete(context, vpcClient, d, *replicaShare.ID, *targetsItem.ID)
 						if err != nil {
 							tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Wait for target delete failed: %s", err.Error()), "ibm_is_share", "delete")
 							log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
@@ -1871,32 +1867,32 @@ func resourceIbmIsShareDelete(context context.Context, d *schema.ResourceData, m
 					}
 				}
 			}
-			replicaShare, response, err = vpcClient.GetShareWithContext(context, getShareOptions)
-			if err != nil {
-				if response != nil && response.StatusCode == 404 {
-					d.SetId("")
-					return nil
+			if replicaExists {
+				replicaShare, response, err = vpcClient.GetShareWithContext(context, getShareOptions)
+				if err != nil && (response == nil || (response.StatusCode != 404 && response.StatusCode != 301)) {
+					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("share err %s\n%s", err, response), "ibm_is_share", "delete")
+					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+					return diag.FromErr(tfErr)
 				}
-				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("share err %s\n%s", err, response), "ibm_is_share", "delete")
-				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-				return diag.FromErr(tfErr)
-			}
-			replicaETag := response.Headers.Get("ETag")
-			deleteShareOptions := &vpcv1.DeleteShareOptions{}
-			deleteShareOptions.IfMatch = &replicaETag
-			deleteShareOptions.SetID(*replicaShare.ID)
-			_, response, err = vpcClient.DeleteShareWithContext(context, deleteShareOptions)
-			if err != nil {
-				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("share err  %s\n%s", err, response), "ibm_is_share", "delete")
-				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-				return diag.FromErr(tfErr)
-			}
+				if err == nil {
+					replicaETag := response.Headers.Get("ETag")
+					deleteShareOptions := &vpcv1.DeleteShareOptions{}
+					deleteShareOptions.IfMatch = &replicaETag
+					deleteShareOptions.SetID(*replicaShare.ID)
+					_, response, err = vpcClient.DeleteShareWithContext(context, deleteShareOptions)
+					if err != nil {
+						tfErr := flex.TerraformErrorf(err, fmt.Sprintf("share err  %s\n%s", err, response), "ibm_is_share", "delete")
+						log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+						return diag.FromErr(tfErr)
+					}
 
-			_, err = isWaitForShareDelete(context, vpcClient, d, *replicaShare.ID)
-			if err != nil {
-				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Wait for share delete failed: %s", err.Error()), "ibm_is_share", "delete")
-				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-				return tfErr.GetDiag()
+					_, err = isWaitForShareDelete(context, vpcClient, d, *replicaShare.ID)
+					if err != nil {
+						tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Wait for share delete failed: %s", err.Error()), "ibm_is_share", "delete")
+						log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+						return tfErr.GetDiag()
+					}
+				}
 			}
 		}
 	}
@@ -1954,7 +1950,7 @@ func isWaitForShareAvailable(context context.Context, vpcClient *vpcv1.VpcV1, sh
 
 	stateConf := &resource.StateChangeConf{
 		Pending:    []string{"updating", "pending", "waiting"},
-		Target:     []string{"stable", "failed"},
+		Target:     []string{"stable"},
 		Refresh:    isShareRefreshFunc(context, vpcClient, shareid, d),
 		Timeout:    timeout,
 		Delay:      10 * time.Second,
@@ -1974,11 +1970,11 @@ func isShareRefreshFunc(context context.Context, vpcClient *vpcv1.VpcV1, shareid
 		if err != nil {
 			return nil, "", fmt.Errorf("Error Getting share: %s\n%s", err, response)
 		}
-		d.Set("lifecycle_state", *share.LifecycleState)
-		if *share.LifecycleState == "stable" || *share.LifecycleState == "failed" {
-
+		if *share.LifecycleState == "failed" {
+			return share, "failed", fmt.Errorf("The share %s is in failed state", shareid)
+		}
+		if *share.LifecycleState == "stable" {
 			return share, *share.LifecycleState, nil
-
 		}
 		return share, "pending", nil
 	}
@@ -2073,7 +2069,9 @@ func ShareReplicaToMap(context context.Context, vpcClient *vpcv1.VpcV1, d *schem
 	shareReplicaMap["iops"] = shareReplica.Iops
 	shareReplicaMap["replication_cron_spec"] = shareReplica.ReplicationCronSpec
 	shareReplicaMap["replication_role"] = shareReplica.ReplicationRole
-	shareReplicaMap["profile"] = shareReplica.Profile.Name
+	if shareReplica.Profile != nil {
+		shareReplicaMap["profile"] = shareReplica.Profile.Name
+	}
 	shareReplicaMap["replication_status"] = shareReplica.ReplicationStatus
 
 	if shareReplica.Zone != nil && shareReplica.Zone.Name != nil && *shareReplica.Zone.Name != "" {
@@ -2101,8 +2099,8 @@ func ShareReplicaToMap(context context.Context, vpcClient *vpcv1.VpcV1, d *schem
 		shareTarget, response, err := vpcClient.GetShareMountTargetWithContext(context, GetShareMountTargetOptions)
 		if err != nil {
 			if response != nil && response.StatusCode == 404 {
-				d.SetId("")
-				return nil, err
+				// mount target is gone (e.g. being deleted); skip it
+				continue
 			}
 			log.Printf("[DEBUG] GetShareMountTargetWithContext failed %s\n%s", err, response)
 			return nil, err
@@ -2137,6 +2135,9 @@ func ShareMountTargetToMap(context context.Context, vpcClient *vpcv1.VpcV1, d *s
 	mountTarget["id"] = *shareMountTarget.ID
 	mountTarget["href"] = *shareMountTarget.Href
 	mountTarget["resource_type"] = *shareMountTarget.ResourceType
+	if shareMountTarget.AccessProtocol != nil {
+		mountTarget["access_protocol"] = *shareMountTarget.AccessProtocol
+	}
 	if shareMountTarget.TransitEncryption != nil {
 		mountTarget["transit_encryption"] = *shareMountTarget.TransitEncryption
 	}
@@ -2232,13 +2233,12 @@ func shareUpdate(vpcClient *vpcv1.VpcV1, context context.Context, d *schema.Reso
 				hasChange = true
 			}
 		}
-		if d.HasChange("access_control_protocols") {
-			var access_control_protocols []string
-			for _, v := range d.Get("access_control_protocols").([]interface{}) {
-				allowedTransitEncryptionModesItem := v.(string)
-				access_control_protocols = append(access_control_protocols, allowedTransitEncryptionModesItem)
+		if d.HasChange("allowed_access_protocols") {
+			var allowedAccessProtocols []string
+			for _, v := range d.Get("allowed_access_protocols").([]interface{}) {
+				allowedAccessProtocols = append(allowedAccessProtocols, v.(string))
 			}
-			sharePatchModel.AllowedAccessProtocols = access_control_protocols
+			sharePatchModel.AllowedAccessProtocols = allowedAccessProtocols
 			hasChange = true
 		}
 	}
@@ -2267,26 +2267,23 @@ func shareUpdate(vpcClient *vpcv1.VpcV1, context context.Context, d *schema.Reso
 	}
 
 	if d.HasChange(shareTagsSchema) {
-		var userTags *schema.Set
+		// always send the list (possibly empty) so that removing all tags clears them
+		userTagsArray := []string{}
 		if v, ok := d.GetOk(shareTagsSchema); ok {
-
-			userTags = v.(*schema.Set)
-			if userTags != nil && userTags.Len() != 0 {
-				userTagsArray := make([]string, userTags.Len())
-				for i, userTag := range userTags.List() {
-					userTagStr := userTag.(string)
-					userTagsArray[i] = userTagStr
+			userTags := v.(*schema.Set)
+			if userTags != nil {
+				for _, userTag := range userTags.List() {
+					userTagsArray = append(userTagsArray, userTag.(string))
 				}
-				schematicTags := os.Getenv("IC_ENV_TAGS")
-				var envTags []string
-				if schematicTags != "" {
-					envTags = strings.Split(schematicTags, ",")
-					userTagsArray = append(userTagsArray, envTags...)
-				}
-
-				sharePatchModel.UserTags = userTagsArray
 			}
 		}
+		if len(userTagsArray) != 0 {
+			schematicTags := os.Getenv("IC_ENV_TAGS")
+			if schematicTags != "" {
+				userTagsArray = append(userTagsArray, strings.Split(schematicTags, ",")...)
+			}
+		}
+		sharePatchModel.UserTags = userTagsArray
 		hasChange = true
 	}
 	if hasChange {
@@ -2299,7 +2296,7 @@ func shareUpdate(vpcClient *vpcv1.VpcV1, context context.Context, d *schema.Reso
 		}
 		updateShareOptions.SetSharePatch(sharePatch)
 		if hasSizeChanged || hasBandwidthChanged {
-			_, err = isWaitForShareAvailable(context, vpcClient, d.Id(), d, d.Timeout(schema.TimeoutCreate))
+			_, err = isWaitForShareAvailable(context, vpcClient, shareId, d, d.Timeout(schema.TimeoutUpdate))
 			if err != nil {
 				return err
 			}
@@ -2309,7 +2306,7 @@ func shareUpdate(vpcClient *vpcv1.VpcV1, context context.Context, d *schema.Reso
 			log.Printf("[DEBUG] UpdateShareWithContext failed %s\n%s", err, response)
 			return err
 		}
-		_, err = isWaitForShareAvailable(context, vpcClient, d.Id(), d, d.Timeout(schema.TimeoutCreate))
+		_, err = isWaitForShareAvailable(context, vpcClient, shareId, d, d.Timeout(schema.TimeoutUpdate))
 		if err != nil {
 			return err
 		}
@@ -2384,6 +2381,9 @@ func shareUpdate(vpcClient *vpcv1.VpcV1, context context.Context, d *schema.Reso
 				if err != nil {
 					log.Printf("[DEBUG] GetShareMountTargetWithContext failed %s\n%s", err, response)
 					return err
+				}
+				if shareTarget.VirtualNetworkInterface == nil || shareTarget.VirtualNetworkInterface.ID == nil {
+					return fmt.Errorf("[ERROR] share mount target %s has no virtual network interface to update", mountTargetId)
 				}
 				vniId := *shareTarget.VirtualNetworkInterface.ID
 				updateVNIOptions := &vpcv1.UpdateVirtualNetworkInterfaceOptions{

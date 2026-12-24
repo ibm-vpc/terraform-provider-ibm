@@ -705,7 +705,7 @@ func dataSourceIbmIsShareRead(context context.Context, d *schema.ResourceData, m
 		if share.LatestSync.DataTransferred != nil {
 			latest_sync["data_transferred"] = *share.LatestSync.DataTransferred
 		}
-		latest_sync["started_at"] = flex.DateTimeToString(share.LatestSync.CompletedAt)
+		latest_sync["started_at"] = flex.DateTimeToString(share.LatestSync.StartedAt)
 		latest_syncs = append(latest_syncs, latest_sync)
 	}
 	d.Set("latest_sync", latest_syncs)
