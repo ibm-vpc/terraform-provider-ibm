@@ -1230,16 +1230,12 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 				return tfErr.GetDiag()
 			}
 		}
-		if d.HasChange(isVolumeProfileName) {
-			profile := d.Get(isVolumeProfileName).(string)
-			volumeProfilePatchModel.Profile = &vpcv1.VolumeProfileIdentity{
-				Name: &profile,
-			}
-		} else if d.HasChange(isVolumeIops) {
-			profile := d.Get(isVolumeProfileName).(string)
-			volumeProfilePatchModel.Profile = &vpcv1.VolumeProfileIdentity{
-				Name: &profile,
-			}
+		// profile is always sent; iops is sent whenever it changed, including together with a profile change
+		profile := d.Get(isVolumeProfileName).(string)
+		volumeProfilePatchModel.Profile = &vpcv1.VolumeProfileIdentity{
+			Name: &profile,
+		}
+		if d.HasChange(isVolumeIops) {
 			iops := int64(d.Get(isVolumeIops).(int))
 			volumeProfilePatchModel.Iops = &iops
 		}
