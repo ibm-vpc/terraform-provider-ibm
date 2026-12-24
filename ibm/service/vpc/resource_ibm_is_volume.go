@@ -1151,6 +1151,10 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 			return tfErr.GetDiag()
 		}
+		// the PATCH above used its own options/eTag, so the outer If-Match is now stale for the PATCHes below
+		if diags := refreshETag(); diags != nil {
+			return diags
+		}
 	}
 
 	// profile/ iops update

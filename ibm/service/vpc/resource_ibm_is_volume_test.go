@@ -1076,3 +1076,96 @@ func TestAccIBMISVolume_capacityAndTagsUpdate(t *testing.T) {
 		},
 	})
 }
+
+// allowed_use and iops changed in one apply on an sdp volume: the iops PATCH must not reuse the ETag from
+// before the allowed_use PATCH (412). The API only allows allowed_use updates on boot volumes that are not
+// attached, so the volume is restored from a snapshot of an sdp instance's boot volume and left unattached.
+func TestAccIBMISVolume_bootSnapshotAllowedUseAndIopsUpdate(t *testing.T) {
+	var vol string
+	vpcname := fmt.Sprintf("tf-vpc-%d", acctest.RandIntRange(10, 100))
+	insname := fmt.Sprintf("tf-instance-%d", acctest.RandIntRange(10, 100))
+	subnetname := fmt.Sprintf("tf-subnet-%d", acctest.RandIntRange(10, 100))
+	sshname := fmt.Sprintf("tf-ssh-%d", acctest.RandIntRange(10, 100))
+	snapName := fmt.Sprintf("tf-snap-%d", acctest.RandIntRange(10, 100))
+	volName := fmt.Sprintf("tf-vol-%d", acctest.RandIntRange(10, 100))
+
+	cfg := func(iops int, allowedUse string) string {
+		return fmt.Sprintf(`
+	resource "ibm_is_vpc" "testacc_vpc" {
+		name = "%s"
+	}
+
+	resource "ibm_is_subnet" "testacc_subnet" {
+		name            = "%s"
+		vpc             = ibm_is_vpc.testacc_vpc.id
+		zone            = "%s"
+		ipv4_cidr_block = "%s"
+	}
+
+	resource "ibm_is_ssh_key" "testacc_sshkey" {
+		name       = "%s"
+		public_key = "%s"
+	}
+
+	resource "ibm_is_instance" "testacc_instance" {
+		name    = "%s"
+		image   = "%s"
+		profile = "%s"
+		boot_volume {
+			size    = 250
+			profile = "sdp"
+			iops    = 10000
+		}
+		primary_network_interface {
+			subnet = ibm_is_subnet.testacc_subnet.id
+		}
+		vpc  = ibm_is_vpc.testacc_vpc.id
+		zone = "%s"
+		keys = [ibm_is_ssh_key.testacc_sshkey.id]
+	}
+
+	resource "ibm_is_snapshot" "testacc_snapshot" {
+		name          = "%s"
+		source_volume = ibm_is_instance.testacc_instance.boot_volume[0].volume_id
+	}
+
+	resource "ibm_is_volume" "storage" {
+		name            = "%s"
+		profile         = "sdp"
+		zone            = "%s"
+		capacity        = 250
+		iops            = %d
+		source_snapshot = ibm_is_snapshot.testacc_snapshot.id
+		%s
+	}`, vpcname, subnetname, acc.ISZoneName, acc.ISCIDR, sshname, testAccIBMISVolumePublicKey, insname, acc.IsImage, acc.InstanceProfileName, acc.ISZoneName,
+			snapName, volName, acc.ISZoneName, iops, allowedUse)
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVolumeDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: cfg(10000, ""),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "profile", "sdp"),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "iops", "10000"),
+				),
+			},
+			{
+				// iops and allowed_use change in one apply
+				Config: cfg(5000, `allowed_use {
+			api_version = "2025-07-02"
+			instance    = "true"
+		}`),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "iops", "5000"),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "allowed_use.0.instance", "true"),
+				),
+			},
+		},
+	})
+}
