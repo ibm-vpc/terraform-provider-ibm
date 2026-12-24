@@ -990,3 +990,304 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVE
 		}
 	`, vpcname, subnetname, acc.ISZoneName, sshname, publicKey, instanceName, acc.InstanceProfileName, acc.ISCatalogImageOfferingCRN, acc.ISCatalogImagePlanCRN, snapshotName, volname, acc.ISZoneName)
 }
+
+const testAccIBMISVolumePublicKey = `ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVERRN7/9484SOBJ3HSKxxNG5JN8owAjy5f9yYwcUg+JaUVuytn5Pv3aeYROHGGg+5G346xaq3DAwX6Y5ykr2fvjObgncQBnuU5KHWCECO/4h8uWuwh/kfniXPVjFToc+gnkqA+3RKpAecZhFXwfalQ9mMuYGFxn+fwn8cYEApsJbsEmb0iJwPiZ5hjFC8wREuiTlhPHDgkBLOiycd20op2nXzDbHfCHInquEe/gYxEitALONxm0swBOwJZwlTDOB7C6y2dzlrtxr1L59m7pCkWI4EtTRLvleehBoj3u7jB4usR`
+
+// testAccCheckIBMISVolumeAttachedConfig builds a config with a volume (body supplied by the caller) attached to an instance.
+func testAccCheckIBMISVolumeAttachedConfig(vpcname, subnetname, sshname, publicKey, insname, volumeBody string) string {
+	return fmt.Sprintf(`
+	resource "ibm_is_vpc" "testacc_vpc" {
+		name = "%s"
+	}
+
+	resource "ibm_is_subnet" "testacc_subnet" {
+		name                     = "%s"
+		vpc                      = ibm_is_vpc.testacc_vpc.id
+		zone                     = "%s"
+		total_ipv4_address_count = 16
+	}
+
+	resource "ibm_is_ssh_key" "testacc_sshkey" {
+		name       = "%s"
+		public_key = "%s"
+	}
+
+	resource "ibm_is_volume" "storage" {
+		%s
+	}
+
+	resource "ibm_is_instance" "testacc_instance" {
+		name    = "%s"
+		image   = "%s"
+		profile = "%s"
+		volumes = [ibm_is_volume.storage.id]
+		primary_network_interface {
+			subnet = ibm_is_subnet.testacc_subnet.id
+		}
+		vpc  = ibm_is_vpc.testacc_vpc.id
+		zone = "%s"
+		keys = [ibm_is_ssh_key.testacc_sshkey.id]
+	}
+`, vpcname, subnetname, acc.ISZoneName, sshname, publicKey, volumeBody, insname, acc.IsImage, acc.InstanceProfileName, acc.ISZoneName)
+}
+
+// Capacity and user tags changed in one apply: the tags PATCH must not reuse the pre-capacity ETag (412).
+func TestAccIBMISVolume_capacityAndTagsUpdate(t *testing.T) {
+	var vol string
+	vpcname := fmt.Sprintf("tf-vpc-%d", acctest.RandIntRange(10, 100))
+	insname := fmt.Sprintf("tf-instance-%d", acctest.RandIntRange(10, 100))
+	subnetname := fmt.Sprintf("tf-subnet-%d", acctest.RandIntRange(10, 100))
+	sshname := fmt.Sprintf("tf-ssh-%d", acctest.RandIntRange(10, 100))
+	volName := fmt.Sprintf("tf-vol-%d", acctest.RandIntRange(10, 100))
+	tag1 := fmt.Sprintf("tfusertag%d", acctest.RandIntRange(10, 100))
+	tag2 := fmt.Sprintf("tfusertagupd%d", acctest.RandIntRange(10, 100))
+	cfg := func(capacity int, tag string) string {
+		return testAccCheckIBMISVolumeAttachedConfig(vpcname, subnetname, sshname, testAccIBMISVolumePublicKey, insname,
+			fmt.Sprintf(`name = "%s"
+		profile  = "10iops-tier"
+		zone     = "%s"
+		capacity = %d
+		tags     = ["%s"]`, volName, acc.ISZoneName, capacity, tag))
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVolumeDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: cfg(100, tag1),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "capacity", "100"),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "tags.#", "1"),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "tags.0", tag1),
+				),
+			},
+			{
+				Config: cfg(120, tag2),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "capacity", "120"),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "tags.#", "1"),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "tags.0", tag2),
+				),
+			},
+		},
+	})
+}
+
+// allowed_use and iops changed in one apply on an sdp volume: the iops PATCH must not reuse the ETag from
+// before the allowed_use PATCH (412). The API only allows allowed_use updates on boot volumes that are not
+// attached, so the volume is restored from a snapshot of an sdp instance's boot volume and left unattached.
+func TestAccIBMISVolume_bootSnapshotAllowedUseAndIopsUpdate(t *testing.T) {
+	var vol string
+	vpcname := fmt.Sprintf("tf-vpc-%d", acctest.RandIntRange(10, 100))
+	insname := fmt.Sprintf("tf-instance-%d", acctest.RandIntRange(10, 100))
+	subnetname := fmt.Sprintf("tf-subnet-%d", acctest.RandIntRange(10, 100))
+	sshname := fmt.Sprintf("tf-ssh-%d", acctest.RandIntRange(10, 100))
+	snapName := fmt.Sprintf("tf-snap-%d", acctest.RandIntRange(10, 100))
+	volName := fmt.Sprintf("tf-vol-%d", acctest.RandIntRange(10, 100))
+
+	cfg := func(iops int, allowedUse string) string {
+		return fmt.Sprintf(`
+	resource "ibm_is_vpc" "testacc_vpc" {
+		name = "%s"
+	}
+
+	resource "ibm_is_subnet" "testacc_subnet" {
+		name            = "%s"
+		vpc             = ibm_is_vpc.testacc_vpc.id
+		zone            = "%s"
+		ipv4_cidr_block = "%s"
+	}
+
+	resource "ibm_is_ssh_key" "testacc_sshkey" {
+		name       = "%s"
+		public_key = "%s"
+	}
+
+	resource "ibm_is_instance" "testacc_instance" {
+		name    = "%s"
+		image   = "%s"
+		profile = "%s"
+		boot_volume {
+			size    = 250
+			profile = "sdp"
+			iops    = 10000
+		}
+		primary_network_interface {
+			subnet = ibm_is_subnet.testacc_subnet.id
+		}
+		vpc  = ibm_is_vpc.testacc_vpc.id
+		zone = "%s"
+		keys = [ibm_is_ssh_key.testacc_sshkey.id]
+	}
+
+	resource "ibm_is_snapshot" "testacc_snapshot" {
+		name          = "%s"
+		source_volume = ibm_is_instance.testacc_instance.boot_volume[0].volume_id
+	}
+
+	resource "ibm_is_volume" "storage" {
+		name            = "%s"
+		profile         = "sdp"
+		zone            = "%s"
+		capacity        = 250
+		iops            = %d
+		source_snapshot = ibm_is_snapshot.testacc_snapshot.id
+		%s
+	}`, vpcname, subnetname, acc.ISZoneName, acc.ISCIDR, sshname, testAccIBMISVolumePublicKey, insname, acc.IsImage, acc.InstanceProfileName, acc.ISZoneName,
+			snapName, volName, acc.ISZoneName, iops, allowedUse)
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVolumeDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: cfg(10000, ""),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "profile", "sdp"),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "iops", "10000"),
+				),
+			},
+			{
+				// iops and allowed_use change in one apply
+				Config: cfg(5000, `allowed_use {
+			api_version = "2025-07-02"
+			instance    = "true"
+		}`),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "iops", "5000"),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "allowed_use.0.instance", "true"),
+				),
+			},
+		},
+	})
+}
+
+// Removing all user tags (tags = []) must actually clear them on the volume.
+func TestAccIBMISVolume_clearUserTags(t *testing.T) {
+	var vol string
+	name := fmt.Sprintf("tf-vol-%d", acctest.RandIntRange(10, 100))
+	tag := fmt.Sprintf("tfusertag%d", acctest.RandIntRange(10, 100))
+	cfg := func(tags string) string {
+		return fmt.Sprintf(`
+	resource "ibm_is_volume" "storage" {
+		name    = "%s"
+		profile = "10iops-tier"
+		zone    = "%s"
+		tags    = %s
+	}`, name, acc.ISZoneName, tags)
+	}
+	checkRemoteTagsEmpty := func(s *terraform.State) error {
+		rs, ok := s.RootModule().Resources["ibm_is_volume.storage"]
+		if !ok {
+			return errors.New("Not found: ibm_is_volume.storage")
+		}
+		sess, _ := acc.TestAccProvider.Meta().(conns.ClientSession).VpcV1API()
+		foundvol, _, err := sess.GetVolume(&vpcv1.GetVolumeOptions{ID: &rs.Primary.ID})
+		if err != nil {
+			return err
+		}
+		if len(foundvol.UserTags) != 0 {
+			return fmt.Errorf("expected no user tags on volume %s, got %v", rs.Primary.ID, foundvol.UserTags)
+		}
+		return nil
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVolumeDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: cfg(fmt.Sprintf(`["%s"]`, tag)),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "tags.#", "1"),
+				),
+			},
+			{
+				Config: cfg(`[]`),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "tags.#", "0"),
+					checkRemoteTagsEmpty,
+				),
+			},
+		},
+	})
+}
+
+// delete_all_snapshots must only delete snapshots when it is changed to true, not on every update while it is true.
+func TestAccIBMISVolume_deleteAllSnapshotsOnlyOnChange(t *testing.T) {
+	var vol string
+	vpcname := fmt.Sprintf("tf-vpc-%d", acctest.RandIntRange(10, 100))
+	insname := fmt.Sprintf("tf-instance-%d", acctest.RandIntRange(10, 100))
+	subnetname := fmt.Sprintf("tf-subnet-%d", acctest.RandIntRange(10, 100))
+	sshname := fmt.Sprintf("tf-ssh-%d", acctest.RandIntRange(10, 100))
+	volName := fmt.Sprintf("tf-vol-%d", acctest.RandIntRange(10, 100))
+	volName2 := volName + "-upd"
+	snapName := fmt.Sprintf("tf-snap-%d", acctest.RandIntRange(10, 100))
+
+	// volume attached to an instance with delete_all_snapshots = true from creation, plus a snapshot of it
+	cfg := func(volumeName string) string {
+		return testAccCheckIBMISVolumeAttachedConfig(vpcname, subnetname, sshname, testAccIBMISVolumePublicKey, insname,
+			fmt.Sprintf(`name = "%s"
+		profile              = "10iops-tier"
+		zone                 = "%s"
+		delete_all_snapshots = true`, volumeName, acc.ISZoneName)) + fmt.Sprintf(`
+	resource "ibm_is_snapshot" "snap" {
+		name          = "%s"
+		source_volume = ibm_is_volume.storage.id
+		depends_on    = [ibm_is_instance.testacc_instance]
+	}`, snapName)
+	}
+	countSnapshots := func(want int) resource.TestCheckFunc {
+		return func(s *terraform.State) error {
+			rs, ok := s.RootModule().Resources["ibm_is_volume.storage"]
+			if !ok {
+				return errors.New("Not found: ibm_is_volume.storage")
+			}
+			sess, _ := acc.TestAccProvider.Meta().(conns.ClientSession).VpcV1API()
+			list, _, err := sess.ListSnapshots(&vpcv1.ListSnapshotsOptions{SourceVolumeID: &rs.Primary.ID})
+			if err != nil {
+				return err
+			}
+			if len(list.Snapshots) != want {
+				return fmt.Errorf("expected %d snapshot(s) for volume %s, got %d", want, rs.Primary.ID, len(list.Snapshots))
+			}
+			return nil
+		}
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVolumeDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: cfg(volName),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "delete_all_snapshots", "true"),
+					countSnapshots(1),
+				),
+			},
+			{
+				// unrelated update (rename) while the flag stays true: the snapshot must survive
+				Config: cfg(volName2),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "name", volName2),
+					countSnapshots(1),
+				),
+			},
+		},
+	})
+}

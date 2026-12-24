@@ -7066,7 +7066,12 @@ func instanceUpdate(context context.Context, d *schema.ResourceData, meta interf
 
 		if v, ok := d.GetOk("boot_volume.0.allowed_use"); ok && len(v.([]interface{})) > 0 {
 			volId := d.Get("boot_volume.0.volume_id").(string)
-			allowedUseModel, _ := ResourceIBMIsInstanceMapToVolumeAllowedUsePatchPrototype(d.Get("boot_volume.0.allowed_use").([]interface{})[0].(map[string]interface{}))
+			allowedUseModel, err := ResourceIBMIsVolumeMapToVolumeAllowedUsePatch(d.Get("boot_volume.0.allowed_use").([]interface{})[0].(map[string]interface{}))
+			if err != nil {
+				tfErr := flex.TerraformErrorf(err, fmt.Sprintf("ResourceIBMIsVolumeMapToVolumeAllowedUsePatch failed: %s", err.Error()), "ibm_is_instance", "update")
+				log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+				return tfErr.GetDiag()
+			}
 			optionsget := &vpcv1.GetVolumeOptions{
 				ID: &volId,
 			}

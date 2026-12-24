@@ -113,7 +113,7 @@ Review the argument references that you can specify for your resource.
   ~> **NOTE:** Supports only expansion on update (must be attached to a running instance and must not be less than the current volume capacity). Can be updated only if volume is attached to an running virtual server instance. Stopped instance will be started on update of capacity of the volume.If `source_snapshot` is provided `capacity` must be at least the snapshot's minimum_capacity. The maximum value may increase in the future and If unspecified, the capacity will be the source snapshot's minimum_capacity.
 
 - `bandwidth` - (Integer) The maximum bandwidth (in megabits per second) for the volume
-- `delete_all_snapshots` - (Optional, Bool) Deletes all snapshots created from this volume.
+- `delete_all_snapshots` - (Optional, Bool) Deletes all snapshots created from this volume. Snapshots are deleted only when this argument is changed to `true` during an update. They are not deleted on other updates or when the volume is destroyed.
 - `encryption_key` - (Optional, Forces new resource, String) The key to use for encrypting this volume.
 - `iops` - (Optional, Integer) The total input/ output operations per second (IOPS) for your storage. This value is required for `custom` storage profiles only.
 
