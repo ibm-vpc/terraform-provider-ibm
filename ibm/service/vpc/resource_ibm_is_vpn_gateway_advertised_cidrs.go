@@ -96,8 +96,18 @@ func resourceIBMISVPNGatewayAdvertisedCidrRead(context context.Context, d *schem
 		return diag.FromErr(tfErr)
 	}
 
+	if len(parts) != 3 {
+		err = fmt.Errorf("invalid ID %q, expected <vpn_gateway_id>/<cidr_ip>/<prefix_length>", d.Id())
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_advertised_cidrs", "read", "sep-id-parts").GetDiag()
+	}
 	gID := parts[0]
 	gAdvertisedCidr := parts[1] + "/" + parts[2]
+	if err = d.Set("vpn_gateway", gID); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_advertised_cidrs", "read", "set-vpn_gateway").GetDiag()
+	}
+	if err = d.Set("cidr", gAdvertisedCidr); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpn_gateway_advertised_cidrs", "read", "set-cidr").GetDiag()
+	}
 
 	checkVPNGatewayAdvertisedCIDROptions := &vpcv1.CheckVPNGatewayAdvertisedCIDROptions{
 		VPNGatewayID: &gID,

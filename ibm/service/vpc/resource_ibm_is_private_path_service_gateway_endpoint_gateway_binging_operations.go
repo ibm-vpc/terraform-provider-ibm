@@ -93,7 +93,17 @@ func resourceIBMIsPrivatePathServiceGatewayEndpointGatewayBindingOperationsCreat
 }
 
 func resourceIBMIsPrivatePathServiceGatewayEndpointGatewayBindingOperationsRead(context context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
-
+	// The binding is not fetched here, so populate the ForceNew arguments from the ID so that import does not force replacement.
+	parts, err := flex.SepIdParts(d.Id(), "/")
+	if err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_private_path_service_gateway_endpoint_gateway_binging_operations", "read", "sep-id-parts").GetDiag()
+	}
+	if err = d.Set("private_path_service_gateway", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_private_path_service_gateway_endpoint_gateway_binging_operations", "read", "set-private_path_service_gateway").GetDiag()
+	}
+	if err = d.Set("endpoint_gateway_binding", parts[1]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_private_path_service_gateway_endpoint_gateway_binging_operations", "read", "set-endpoint_gateway_binding").GetDiag()
+	}
 	return nil
 }
 

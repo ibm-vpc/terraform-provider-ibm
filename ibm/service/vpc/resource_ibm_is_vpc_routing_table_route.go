@@ -290,6 +290,16 @@ func resourceIBMISVPCRoutingTableRouteRead(context context.Context, d *schema.Re
 	}
 
 	idSet := strings.Split(d.Id(), "/")
+	if len(idSet) != 3 || idSet[0] == "" || idSet[1] == "" || idSet[2] == "" {
+		err = fmt.Errorf("invalid ID %q, expected <vpc_id>/<routing_table_id>/<route_id>", d.Id())
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpc_routing_table_route", "read", "sep-id-parts").GetDiag()
+	}
+	if err = d.Set("vpc", idSet[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpc_routing_table_route", "read", "set-vpc").GetDiag()
+	}
+	if err = d.Set("routing_table", idSet[1]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_vpc_routing_table_route", "read", "set-routing_table").GetDiag()
+	}
 	getVpcRoutingTableRouteOptions := sess.NewGetVPCRoutingTableRouteOptions(idSet[0], idSet[1], idSet[2])
 	route, response, err := sess.GetVPCRoutingTableRouteWithContext(context, getVpcRoutingTableRouteOptions)
 	if err != nil {
@@ -304,7 +314,14 @@ func resourceIBMISVPCRoutingTableRouteRead(context context.Context, d *schema.Re
 
 	d.Set(rID, *route.ID)
 	if route.Advertise != nil {
-		d.Set("Advertise", route.Advertise)
+		if err = d.Set("advertise", *route.Advertise); err != nil {
+			return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting advertise: %s", err), "ibm_is_vpc_routing_table_route", "read", "set-advertise").GetDiag()
+		}
+	}
+	if route.Action != nil {
+		if err = d.Set(rAction, *route.Action); err != nil {
+			return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting action: %s", err), "ibm_is_vpc_routing_table_route", "read", "set-action").GetDiag()
+		}
 	}
 	if err = d.Set(rName, *route.Name); err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting name: %s", err), "ibm_is_vpc_routing_table_route", "read", "set-name").GetDiag()

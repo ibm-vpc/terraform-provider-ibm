@@ -337,6 +337,9 @@ func resourceIBMIsInstanceClusterNetworkAttachmentRead(context context.Context, 
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_cluster_network_attachment", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("instance_id", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_cluster_network_attachment", "read", "set-instance_id").GetDiag()
+	}
 
 	getInstanceClusterNetworkAttachmentOptions.SetInstanceID(parts[0])
 	getInstanceClusterNetworkAttachmentOptions.SetID(parts[1])

@@ -35,6 +35,11 @@ func TestAccIBMIsImageExportBasic(t *testing.T) {
 					resource.TestCheckResourceAttrSet("ibm_is_image_export_job.is_image_export", "storage_bucket.0.crn"),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_image_export_job.is_image_export",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
 		},
 	})
 }

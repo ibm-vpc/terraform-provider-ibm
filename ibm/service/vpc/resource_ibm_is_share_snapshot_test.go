@@ -39,6 +39,11 @@ func TestAccIBMIsShareSnapshotBasic(t *testing.T) {
 					resource.TestCheckResourceAttr("ibm_is_share_snapshot.is_share_snapshot_instance", "name", shareSnapshotName),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_share_snapshot.is_share_snapshot_instance",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
 		},
 	})
 }

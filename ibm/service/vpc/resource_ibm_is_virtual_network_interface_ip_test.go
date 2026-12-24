@@ -40,6 +40,11 @@ func TestAccIBMIsVirtualNetworkInterfaceIPBasic(t *testing.T) {
 					resource.TestCheckResourceAttrSet("ibm_is_virtual_network_interface_ip.testacc_vni_reservedip", "virtual_network_interface"),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_virtual_network_interface_ip.testacc_vni_reservedip",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
 		},
 	})
 }

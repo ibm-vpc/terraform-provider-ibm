@@ -67,6 +67,11 @@ func TestAccIBMIsVirtualEndpointGatewayResourceBindingBasic(t *testing.T) {
 					resource.TestCheckResourceAttr("ibm_is_virtual_endpoint_gateway_resource_binding.testacc_vpe_rb", "name", endpointGatewayRBNameUpdated),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_virtual_endpoint_gateway_resource_binding.testacc_vpe_rb",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
 		},
 	})
 }

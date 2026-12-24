@@ -47,6 +47,11 @@ func TestAccIBMIsClusterNetworkSubnetBasic(t *testing.T) {
 					resource.TestCheckResourceAttr("ibm_is_cluster_network_subnet.is_cluster_network_subnet_instance", "total_ipv4_address_count", "64"),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_cluster_network_subnet.is_cluster_network_subnet_instance",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
 		},
 	})
 }

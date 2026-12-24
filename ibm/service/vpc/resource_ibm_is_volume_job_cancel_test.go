@@ -43,6 +43,11 @@ func TestAccIBMIsVolumeJobCancelBasic(t *testing.T) {
 					resource.TestCheckResourceAttr("ibm_is_volume_job.is_volume_job_instance", "job_type", jobTypeUpdate),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_volume_job_cancel.cancel_migration",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
 		},
 	})
 }

@@ -231,6 +231,9 @@ func resourceIBMIsClusterNetworkSubnetRead(context context.Context, d *schema.Re
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_cluster_network_subnet", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("cluster_network_id", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_cluster_network_subnet", "read", "set-cluster_network_id").GetDiag()
+	}
 
 	getClusterNetworkSubnetOptions.SetClusterNetworkID(parts[0])
 	getClusterNetworkSubnetOptions.SetID(parts[1])

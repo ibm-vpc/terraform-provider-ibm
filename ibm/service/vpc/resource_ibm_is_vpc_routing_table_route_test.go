@@ -24,8 +24,8 @@ func TestAccIBMISVPCRoutingTableRoute_basic(t *testing.T) {
 	routeName1 := fmt.Sprintf("tfvpcuat-create-%d", acctest.RandIntRange(10, 100))
 	routeTableName := fmt.Sprintf("tfvpcrt-create-%d", acctest.RandIntRange(10, 100))
 	routeTableName1 := fmt.Sprintf("tfvpcrt-up-create-%d", acctest.RandIntRange(10, 100))
-	advertiseVal := fmt.Sprintf("tfpvpcuat-create-%d", acctest.RandIntRange(10, 50))
-	advertiseValUpd := fmt.Sprintf("tfpvpcuat-update-%d", acctest.RandIntRange(60, 100))
+	advertiseVal := "false"
+	advertiseValUpd := "true"
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:     func() { acc.TestAccPreCheck(t) },
@@ -51,6 +51,11 @@ func TestAccIBMISVPCRoutingTableRoute_basic(t *testing.T) {
 					resource.TestCheckResourceAttr(
 						"ibm_is_vpc_routing_table_route.test_custom_route1", "advertise", advertiseValUpd),
 				),
+			},
+			{
+				ResourceName:      "ibm_is_vpc_routing_table_route.test_custom_route1",
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 		},
 	})
@@ -143,7 +148,7 @@ resource "ibm_is_vpc_routing_table_route" "test_custom_route1" {
   depends_on = [ibm_is_vpc_routing_table.test_ibm_is_vpc_routing_table, ibm_is_subnet.test_cr_subnet1]
   vpc = ibm_is_vpc.testacc_vpc.id
   routing_table = ibm_is_vpc_routing_table.test_ibm_is_vpc_routing_table.routing_table
-  advertise = "%s"
+  advertise = %s
   name = "%s"
   zone = "%s"
   next_hop = "%s"

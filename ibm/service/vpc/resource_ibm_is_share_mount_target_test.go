@@ -40,6 +40,11 @@ func TestAccIbmIsShareMountTarget(t *testing.T) {
 					resource.TestCheckResourceAttr("ibm_is_share_mount_target.is_share_target", "name", targetNameUpdate),
 				),
 			},
+			{
+				ResourceName:      "ibm_is_share_mount_target.is_share_target",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
 		},
 	})
 }

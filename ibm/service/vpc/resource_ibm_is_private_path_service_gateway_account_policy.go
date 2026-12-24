@@ -136,6 +136,9 @@ func resourceIBMIsPrivatePathServiceGatewayAccountPolicyRead(context context.Con
 	if err != nil {
 		return diag.FromErr(err)
 	}
+	if err = d.Set("private_path_service_gateway", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_private_path_service_gateway_account_policy", "read", "set-private_path_service_gateway").GetDiag()
+	}
 
 	getPrivatePathServiceGatewayAccountPolicyOptions.SetPrivatePathServiceGatewayID(parts[0])
 	getPrivatePathServiceGatewayAccountPolicyOptions.SetID(parts[1])
@@ -153,6 +156,11 @@ func resourceIBMIsPrivatePathServiceGatewayAccountPolicyRead(context context.Con
 
 	if err = d.Set("access_policy", privatePathServiceGatewayAccountPolicy.AccessPolicy); err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting access_policy: %s", err), "ibm_is_private_path_service_gateway_account_policy", "read", "set-access_policy").GetDiag()
+	}
+	if privatePathServiceGatewayAccountPolicy.Account != nil && privatePathServiceGatewayAccountPolicy.Account.ID != nil {
+		if err = d.Set("account", *privatePathServiceGatewayAccountPolicy.Account.ID); err != nil {
+			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_private_path_service_gateway_account_policy", "read", "set-account").GetDiag()
+		}
 	}
 	if err = d.Set("created_at", flex.DateTimeToString(privatePathServiceGatewayAccountPolicy.CreatedAt)); err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("Error setting created_at: %s", err), "ibm_is_private_path_service_gateway_account_policy", "read", "set-created_at").GetDiag()

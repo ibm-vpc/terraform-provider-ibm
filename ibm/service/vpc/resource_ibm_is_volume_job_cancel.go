@@ -216,6 +216,9 @@ func resourceIBMIsVolumeJobCancelRead(context context.Context, d *schema.Resourc
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_volume_job_cancel", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("volume_id", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_volume_job_cancel", "read", "set-volume_id").GetDiag()
+	}
 
 	getVolumeJobOptions.SetVolumeID(parts[0])
 	getVolumeJobOptions.SetID(parts[1])

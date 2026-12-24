@@ -245,6 +245,9 @@ func ResourceIBMIsImageExportRead(context context.Context, d *schema.ResourceDat
 	if err != nil {
 		return diag.FromErr(err)
 	}
+	if err = d.Set("image", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_image_export_job", "read", "set-image").GetDiag()
+	}
 
 	getImageExportJobOptions.SetImageID(parts[0])
 	getImageExportJobOptions.SetID(parts[1])

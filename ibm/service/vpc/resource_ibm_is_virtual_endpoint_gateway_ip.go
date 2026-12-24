@@ -139,6 +139,9 @@ func resourceIBMisVirtualEndpointGatewayIPRead(context context.Context, d *schem
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_endpoint_gateway_ip", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("gateway", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_virtual_endpoint_gateway_ip", "read", "set-gateway").GetDiag()
+	}
 	gatewayID := parts[0]
 	ipID := parts[1]
 	opt := sess.NewGetEndpointGatewayIPOptions(gatewayID, ipID)

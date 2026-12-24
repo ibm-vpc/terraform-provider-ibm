@@ -237,6 +237,9 @@ func resourceIBMISInstanceGroupMembershipRead(context context.Context, d *schema
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_group_membership", "read", "sep-id-parts").GetDiag()
 	}
+	if err = d.Set("instance_group", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_instance_group_membership", "read", "set-instance_group").GetDiag()
+	}
 	instanceGroupID := parts[0]
 	instanceGroupMembershipID := parts[1]
 
