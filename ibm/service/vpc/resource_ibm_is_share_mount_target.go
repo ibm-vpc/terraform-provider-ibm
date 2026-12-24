@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"strings"
 	"time"
 
 	"github.com/IBM-Cloud/terraform-provider-ibm/ibm/conns"
@@ -271,27 +272,6 @@ func ResourceIBMIsShareMountTargetValidator() *validate.ResourceValidator {
 	return &resourceValidator
 }
 
-func isWaitForOldTargetDelete(context context.Context, vpcClient *vpcv1.VpcV1, d *schema.ResourceData, shareid, targetid string) {
-
-	shareTargetOptions := &vpcv1.GetShareMountTargetOptions{}
-
-	shareTargetOptions.SetShareID(shareid)
-	shareTargetOptions.SetID(targetid)
-	for i := 0; i < 6; i++ {
-		target, _, err := vpcClient.GetShareMountTargetWithContext(context, shareTargetOptions)
-		if err != nil {
-			return
-		}
-		if target != nil && *target.LifecycleState != "deleting" {
-			time.Sleep(10 * time.Second)
-		} else {
-			break
-		}
-	}
-
-	return
-}
-
 func resourceIBMIsShareMountTargetCreate(context context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
 	vpcClient, err := meta.(conns.ClientSession).VpcV1API()
 	if err != nil {
@@ -309,9 +289,8 @@ func resourceIBMIsShareMountTargetCreate(context context.Context, d *schema.Reso
 
 	shareTargets, response, err := vpcClient.ListShareMountTargetsWithContext(context, listShareMountTargetOptions)
 	if err != nil || shareTargets == nil {
-		if response != nil && response.StatusCode == 404 {
-			d.SetId("")
-			return nil
+		if err == nil {
+			err = fmt.Errorf("no mount targets returned for share %s", shareId)
 		}
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("ListShareMountTargetsWithContext failed: %s\n%s", err.Error(), response), "ibm_is_share_mount_target", "create")
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
@@ -319,8 +298,7 @@ func resourceIBMIsShareMountTargetCreate(context context.Context, d *schema.Reso
 	}
 	for _, mountTargets := range shareTargets.MountTargets {
 		if mountTargets.VPC != nil && *mountTargets.VPC.ID == vpcId {
-			isWaitForOldTargetDelete(context, vpcClient, d, shareId, *mountTargets.ID)
-			if *mountTargets.LifecycleState == "deleting" {
+			if mountTargets.LifecycleState != nil && *mountTargets.LifecycleState == "deleting" {
 				_, err = isWaitForTargetDelete(context, vpcClient, d, shareId, *mountTargets.ID)
 				if err != nil {
 					return flex.TerraformErrorf(err, fmt.Sprintf("isWaitForTargetDelete failed: %s", err.Error()), "ibm_is_share_mount_target", "create").GetDiag()
@@ -339,13 +317,12 @@ func resourceIBMIsShareMountTargetCreate(context context.Context, d *schema.Reso
 			ID: &vpcId,
 		}
 		shareMountTargetPrototype.VPC = vpc
-	} else if vniIntf, ok := d.GetOk("virtual_network_interface"); ok {
+	} else if vniIntf, ok := d.GetOk("virtual_network_interface"); ok && len(vniIntf.([]interface{})) > 0 && vniIntf.([]interface{})[0] != nil {
 		vniPrototype := vpcv1.ShareMountTargetVirtualNetworkInterfacePrototype{}
 		vniMap := vniIntf.([]interface{})[0].(map[string]interface{})
 
-		VNIIdIntf, ok := vniMap["id"]
-		VNIId := VNIIdIntf.(string)
-		if ok && VNIId != "" {
+		VNIId, _ := vniMap["id"].(string)
+		if VNIId != "" {
 			vniPrototype.ID = &VNIId
 		} else {
 			vniPrototype, err = ShareMountTargetMapToShareMountTargetPrototype(d, vniMap, "virtual_network_interface.0.auto_delete")
@@ -378,6 +355,9 @@ func resourceIBMIsShareMountTargetCreate(context context.Context, d *schema.Reso
 		}
 		share, _, err := vpcClient.GetShareWithContext(context, getShareOptions)
 		if err != nil || share == nil {
+			if err == nil {
+				err = fmt.Errorf("share %s not found", shareId)
+			}
 			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("GetShareWithContext failed: %s", err.Error()), "ibm_is_share_mount_target", "create")
 			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 			return tfErr.GetDiag()
@@ -393,6 +373,9 @@ func resourceIBMIsShareMountTargetCreate(context context.Context, d *schema.Reso
 	createShareMountTargetOptions.ShareMountTargetPrototype = shareMountTargetPrototype
 	shareTarget, response, err := vpcClient.CreateShareMountTargetWithContext(context, createShareMountTargetOptions)
 	if err != nil || shareTarget == nil {
+		if err == nil {
+			err = fmt.Errorf("empty response creating mount target")
+		}
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("CreateShareMountTargetWithContext failed: %s\n%s", err.Error(), response), "ibm_is_share_mount_target", "create")
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 		return tfErr.GetDiag()
@@ -424,6 +407,9 @@ func resourceIBMIsShareMountTargetRead(context context.Context, d *schema.Resour
 	getShareMountTargetOptions := &vpcv1.GetShareMountTargetOptions{}
 
 	parts, err := flex.IdParts(d.Id())
+	if err == nil && len(parts) != 2 {
+		err = fmt.Errorf("invalid ID %q, expected <share>/<mount_target>", d.Id())
+	}
 	if err != nil {
 		return flex.TerraformErrorf(err, fmt.Sprintf("Split ID parts failed: %s", err.Error()), "ibm_is_share_mount_target", "read").GetDiag()
 	}
@@ -440,6 +426,9 @@ func resourceIBMIsShareMountTargetRead(context context.Context, d *schema.Resour
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("share mount target err %s\n%s", err, response), "ibm_is_share_mount_target", "read")
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 		return diag.FromErr(tfErr)
+	}
+	if err = d.Set("share", parts[0]); err != nil {
+		return flex.DiscriminatedTerraformErrorf(err, fmt.Sprintf("[ERROR] Error setting share: %s", err), "ibm_is_share_mount_target", "read", "set-share").GetDiag()
 	}
 	if shareTarget.AccessControlMode != nil {
 		d.Set("access_control_mode", *shareTarget.AccessControlMode)
@@ -504,11 +493,14 @@ func resourceIBMIsShareMountTargetUpdate(context context.Context, d *schema.Reso
 	updateShareMountTargetOptions := &vpcv1.UpdateShareMountTargetOptions{}
 
 	parts, err := flex.IdParts(d.Id())
-	shareId := parts[0]
-	mountTargetId := parts[1]
+	if err == nil && len(parts) != 2 {
+		err = fmt.Errorf("invalid ID %q, expected <share>/<mount_target>", d.Id())
+	}
 	if err != nil {
 		return flex.TerraformErrorf(err, fmt.Sprintf("Split ID parts failed: %s", err.Error()), "ibm_is_share_mount_target", "update").GetDiag()
 	}
+	shareId := parts[0]
+	mountTargetId := parts[1]
 
 	updateShareMountTargetOptions.SetShareID(shareId)
 	updateShareMountTargetOptions.SetID(mountTargetId)
@@ -550,6 +542,9 @@ func resourceIBMIsShareMountTargetUpdate(context context.Context, d *schema.Reso
 			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("Error while getting share mount target %s", err), "ibm_is_share_mount_target", "update")
 			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 			return tfErr.GetDiag()
+		}
+		if shareTarget.VirtualNetworkInterface == nil || shareTarget.VirtualNetworkInterface.ID == nil {
+			return flex.TerraformErrorf(fmt.Errorf("share mount target %s has no virtual network interface", mountTargetId), "share mount target has no virtual network interface to update", "ibm_is_share_mount_target", "update").GetDiag()
 		}
 		vniId := *shareTarget.VirtualNetworkInterface.ID
 		updateVNIOptions := &vpcv1.UpdateVirtualNetworkInterfaceOptions{
@@ -698,6 +693,9 @@ func resourceIBMIsShareMountTargetDelete(context context.Context, d *schema.Reso
 	deleteShareMountTargetOptions := &vpcv1.DeleteShareMountTargetOptions{}
 
 	parts, err := flex.IdParts(d.Id())
+	if err == nil && len(parts) != 2 {
+		err = fmt.Errorf("invalid ID %q, expected <share>/<mount_target>", d.Id())
+	}
 	if err != nil {
 		return diag.FromErr(err)
 	}
@@ -707,6 +705,10 @@ func resourceIBMIsShareMountTargetDelete(context context.Context, d *schema.Reso
 
 	_, response, err := vpcClient.DeleteShareMountTargetWithContext(context, deleteShareMountTargetOptions)
 	if err != nil {
+		if response != nil && response.StatusCode == 404 {
+			d.SetId("")
+			return nil
+		}
 		log.Printf("[DEBUG] DeleteShareMountTargetWithContext failed %s\n%s", err, response)
 		return diag.FromErr(err)
 	}
@@ -725,7 +727,7 @@ func WaitForMountTargetAvailable(context context.Context, vpcClient *vpcv1.VpcV1
 
 	stateConf := &resource.StateChangeConf{
 		Pending:    []string{"updating", "pending", "waiting"},
-		Target:     []string{"stable", "failed"},
+		Target:     []string{"stable"},
 		Refresh:    mountTargetRefresh(context, vpcClient, shareid, targetid, d),
 		Timeout:    timeout,
 		Delay:      10 * time.Second,
@@ -746,11 +748,11 @@ func mountTargetRefresh(context context.Context, vpcClient *vpcv1.VpcV1, shareid
 		if err != nil {
 			return nil, "", fmt.Errorf("Error Getting target: %s\n%s", err, response)
 		}
-		d.Set("lifecycle_state", *target.LifecycleState)
-		if *target.LifecycleState == "stable" || *target.LifecycleState == "failed" {
-
+		if *target.LifecycleState == "failed" {
+			return target, "failed", fmt.Errorf("The mount target %s is in failed state", targetid)
+		}
+		if *target.LifecycleState == "stable" {
 			return target, *target.LifecycleState, nil
-
 		}
 		return target, "pending", nil
 	}
@@ -829,10 +831,6 @@ func ShareMountTargetVirtualNetworkInterfaceToMap(context context.Context, vpcCl
 	}
 	vni, response, err := vpcClient.GetVirtualNetworkInterfaceWithContext(context, vniOptions)
 	if err != nil {
-		if response != nil && response.StatusCode == 404 {
-			d.SetId("")
-			return nil, err
-		}
 		log.Printf("[DEBUG] GetVirtualNetworkInterfaceWithContext failed %s\n%s", err, response)
 		return nil, err
 	}
@@ -862,9 +860,13 @@ func ShareMountTargetVirtualNetworkInterfaceToMap(context context.Context, vpcCl
 		vniMap["primary_ip"] = primaryIpList
 	}
 
-	vniMap["subnet"] = vni.Subnet.ID
+	if vni.Subnet != nil {
+		vniMap["subnet"] = vni.Subnet.ID
+	}
 	vniMap["resource_type"] = vni.ResourceType
-	vniMap["resource_group"] = vni.ResourceGroup.ID
+	if vni.ResourceGroup != nil {
+		vniMap["resource_group"] = vni.ResourceGroup.ID
+	}
 	vniMap["protocol_state_filtering_mode"] = vni.ProtocolStateFilteringMode
 
 	if len(vni.SecurityGroups) != 0 {
@@ -911,7 +913,8 @@ func ShareMountTargetMapToShareMountTargetPrototype(d *schema.ResourceData, vniM
 			if reservedIpName != "" {
 				primaryIpPrototype.Name = &reservedIpName
 			}
-			if autoDeleteIntf, ok := d.GetOkExists("mount_targets.0.virtual_network_interface.0.primary_ip.0.auto_delete"); ok {
+			primaryIpAutoDeleteSchema := strings.TrimSuffix(autoDeleteSchema, ".auto_delete") + ".primary_ip.0.auto_delete"
+			if autoDeleteIntf, ok := d.GetOkExists(primaryIpAutoDeleteSchema); ok {
 				reservedIpAutoDelete := autoDeleteIntf.(bool)
 				primaryIpPrototype.AutoDelete = &reservedIpAutoDelete
 			}
@@ -986,7 +989,7 @@ func WaitForVNIAvailable(vpcClient *vpcv1.VpcV1, vniId string, d *schema.Resourc
 
 	stateConf := &resource.StateChangeConf{
 		Pending:    []string{"updating", "pending", "waiting"},
-		Target:     []string{"stable", "failed"},
+		Target:     []string{"stable"},
 		Refresh:    VNIRefreshFunc(vpcClient, vniId, d),
 		Timeout:    timeout,
 		Delay:      10 * time.Second,
@@ -1018,7 +1021,7 @@ func WaitForTargetAvailable(context context.Context, vpcClient *vpcv1.VpcV1, sha
 
 	stateConf := &resource.StateChangeConf{
 		Pending:    []string{"updating", "pending", "waiting"},
-		Target:     []string{"stable", "failed"},
+		Target:     []string{"stable"},
 		Refresh:    mountTargetRefreshFunc(context, vpcClient, shareid, targetid, d),
 		Timeout:    timeout,
 		Delay:      10 * time.Second,
@@ -1039,11 +1042,11 @@ func mountTargetRefreshFunc(context context.Context, vpcClient *vpcv1.VpcV1, sha
 		if err != nil {
 			return nil, "", fmt.Errorf("Error Getting target: %s\n%s", err, response)
 		}
-		d.Set("lifecycle_state", *target.LifecycleState)
-		if *target.LifecycleState == "stable" || *target.LifecycleState == "failed" {
-
+		if *target.LifecycleState == "failed" {
+			return target, "failed", fmt.Errorf("The mount target %s is in failed state", targetid)
+		}
+		if *target.LifecycleState == "stable" {
 			return target, *target.LifecycleState, nil
-
 		}
 		return target, "pending", nil
 	}

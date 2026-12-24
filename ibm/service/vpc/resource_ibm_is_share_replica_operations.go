@@ -128,11 +128,12 @@ func resourceIbmIsShareReplicaOperationsCreate(context context.Context, d *schem
 			return tfErr.GetDiag()
 		}
 	}
+	// the action has been accepted; record the ID so the resource is tracked (tainted) if the wait fails
+	d.SetId(share_id)
 	_, err = isWaitForShareReplicationJobDone(context, vpcClient, share_id, d, d.Timeout(schema.TimeoutCreate))
 	if err != nil {
 		return flex.TerraformErrorf(err, fmt.Sprintf("isWaitForShareReplicationJobDone failed: %s", err.Error()), "ibm_is_share_replica_operations", "create").GetDiag()
 	}
-	d.SetId(share_id)
 	return nil
 }
 
@@ -161,7 +162,7 @@ func isShareReplicationJobRefreshFunc(context context.Context, vpcClient *vpcv1.
 		if err != nil {
 			return nil, "", fmt.Errorf("Error Getting share: %s\n%s", err, response)
 		}
-		if *share.ReplicationStatus == "active" || *share.ReplicationStatus == "none" {
+		if share.ReplicationStatus != nil && (*share.ReplicationStatus == "active" || *share.ReplicationStatus == "none") {
 
 			return share, *share.ReplicationStatus, nil
 

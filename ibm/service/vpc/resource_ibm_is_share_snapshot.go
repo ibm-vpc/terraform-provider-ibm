@@ -382,6 +382,9 @@ func resourceIBMIsShareSnapshotRead(context context.Context, d *schema.ResourceD
 	getShareSnapshotOptions := &vpcv1.GetShareSnapshotOptions{}
 
 	parts, err := flex.SepIdParts(d.Id(), "/")
+	if err == nil && len(parts) != 2 {
+		err = fmt.Errorf("invalid ID %q, expected <share>/<share_snapshot>", d.Id())
+	}
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "sep-id-parts").GetDiag()
 	}
@@ -400,6 +403,10 @@ func resourceIBMIsShareSnapshotRead(context context.Context, d *schema.ResourceD
 		return tfErr.GetDiag()
 	}
 
+	if err = d.Set("share", parts[0]); err != nil {
+		err = fmt.Errorf("Error setting share: %s", err)
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "set-share").GetDiag()
+	}
 	if !core.IsNil(shareSnapshot.Name) {
 		if err = d.Set("name", shareSnapshot.Name); err != nil {
 			err = fmt.Errorf("Error setting name: %s", err)
@@ -412,14 +419,15 @@ func resourceIBMIsShareSnapshotRead(context context.Context, d *schema.ResourceD
 			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "set-tags").GetDiag()
 		}
 	}
-	backupPolicyPlanMap := make(map[string]interface{}, 1)
+	backupPolicyPlans := []map[string]interface{}{}
 	if !core.IsNil(shareSnapshot.BackupPolicyPlan) {
-		backupPolicyPlanMap, err = ResourceIBMIsShareSnapshotBackupPolicyPlanReferenceToMap(shareSnapshot.BackupPolicyPlan)
+		backupPolicyPlanMap, err := ResourceIBMIsShareSnapshotBackupPolicyPlanReferenceToMap(shareSnapshot.BackupPolicyPlan)
 		if err != nil {
 			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "backup_policy_plan-to-map").GetDiag()
 		}
+		backupPolicyPlans = append(backupPolicyPlans, backupPolicyPlanMap)
 	}
-	if err = d.Set("backup_policy_plan", []map[string]interface{}{backupPolicyPlanMap}); err != nil {
+	if err = d.Set("backup_policy_plan", backupPolicyPlans); err != nil {
 		err = fmt.Errorf("Error setting backup_policy_plan: %s", err)
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "set-backup_policy_plan").GetDiag()
 	}
@@ -484,14 +492,15 @@ func resourceIBMIsShareSnapshotRead(context context.Context, d *schema.ResourceD
 		err = fmt.Errorf("Error setting status_reasons: %s", err)
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "set-status_reasons").GetDiag()
 	}
-	zoneMap := make(map[string]interface{})
+	zones := []map[string]interface{}{}
 	if shareSnapshot.Zone != nil {
-		zoneMap, err = ResourceIBMIsShareSnapshotZoneReferenceToMap(shareSnapshot.Zone)
+		zoneMap, err := ResourceIBMIsShareSnapshotZoneReferenceToMap(shareSnapshot.Zone)
 		if err != nil {
 			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "zone-to-map").GetDiag()
 		}
+		zones = append(zones, zoneMap)
 	}
-	if err = d.Set("zone", []map[string]interface{}{zoneMap}); err != nil {
+	if err = d.Set("zone", zones); err != nil {
 		err = fmt.Errorf("Error setting zone: %s", err)
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "read", "set-zone").GetDiag()
 	}
@@ -519,6 +528,9 @@ func resourceIBMIsShareSnapshotUpdate(context context.Context, d *schema.Resourc
 	updateShareSnapshotOptions := &vpcv1.UpdateShareSnapshotOptions{}
 
 	parts, err := flex.SepIdParts(d.Id(), "/")
+	if err == nil && len(parts) != 2 {
+		err = fmt.Errorf("invalid ID %q, expected <share>/<share_snapshot>", d.Id())
+	}
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "update", "sep-id-parts").GetDiag()
 	}
@@ -545,34 +557,36 @@ func resourceIBMIsShareSnapshotUpdate(context context.Context, d *schema.Resourc
 	}
 	patchVals := &vpcv1.ShareSnapshotPatch{}
 
+	if d.HasChange("name") {
+		patchVals.Name = core.StringPtr(d.Get("name").(string))
+		hasChange = true
+	}
 	if d.HasChange("tags") {
-		var userTags *schema.Set
+		// always send the list (possibly empty) so that removing all tags clears them
+		userTagsArray := []string{}
 		if v, ok := d.GetOk("tags"); ok {
-
-			userTags = v.(*schema.Set)
-			if userTags != nil && userTags.Len() != 0 {
-				userTagsArray := make([]string, userTags.Len())
-				for i, userTag := range userTags.List() {
-					userTagStr := userTag.(string)
-					userTagsArray[i] = userTagStr
+			userTags := v.(*schema.Set)
+			if userTags != nil {
+				for _, userTag := range userTags.List() {
+					userTagsArray = append(userTagsArray, userTag.(string))
 				}
-				schematicTags := os.Getenv("IC_ENV_TAGS")
-				var envTags []string
-				if schematicTags != "" {
-					envTags = strings.Split(schematicTags, ",")
-					userTagsArray = append(userTagsArray, envTags...)
-				}
-				patchVals.UserTags = userTagsArray
-				hasChange = true
 			}
 		}
+		if len(userTagsArray) != 0 {
+			schematicTags := os.Getenv("IC_ENV_TAGS")
+			if schematicTags != "" {
+				userTagsArray = append(userTagsArray, strings.Split(schematicTags, ",")...)
+			}
+		}
+		patchVals.UserTags = userTagsArray
+		hasChange = true
 	}
 	updateShareSnapshotOptions.SetIfMatch(response.Headers.Get("Etag"))
 
 	if hasChange {
-		updateShareSnapshotOptions.ShareSnapshotPatch, _ = patchVals.AsPatch()
-		if _, exists := d.GetOk("tags"); d.HasChange("tags") && !exists {
-			updateShareSnapshotOptions.ShareSnapshotPatch["tags"] = nil
+		updateShareSnapshotOptions.ShareSnapshotPatch, err = patchVals.AsPatch()
+		if err != nil {
+			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "update", "snapshot-patch").GetDiag()
 		}
 
 		_, _, err = vpcClient.UpdateShareSnapshotWithContext(context, updateShareSnapshotOptions)
@@ -609,6 +623,9 @@ func resourceIBMIsShareSnapshotDelete(context context.Context, d *schema.Resourc
 	deleteShareSnapshotOptions := &vpcv1.DeleteShareSnapshotOptions{}
 
 	parts, err := flex.SepIdParts(d.Id(), "/")
+	if err == nil && len(parts) != 2 {
+		err = fmt.Errorf("invalid ID %q, expected <share>/<share_snapshot>", d.Id())
+	}
 	if err != nil {
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "ibm_is_share_snapshot", "delete", "sep-id-parts").GetDiag()
 	}
@@ -616,11 +633,20 @@ func resourceIBMIsShareSnapshotDelete(context context.Context, d *schema.Resourc
 	deleteShareSnapshotOptions.SetShareID(parts[0])
 	deleteShareSnapshotOptions.SetID(parts[1])
 
-	_, _, err = vpcClient.DeleteShareSnapshotWithContext(context, deleteShareSnapshotOptions)
+	_, response, err := vpcClient.DeleteShareSnapshotWithContext(context, deleteShareSnapshotOptions)
 	if err != nil {
+		if response != nil && response.StatusCode == 404 {
+			d.SetId("")
+			return nil
+		}
 		tfErr := flex.TerraformErrorf(err, fmt.Sprintf("DeleteShareSnapshotWithContext failed: %s", err.Error()), "ibm_is_share_snapshot", "delete")
 		log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 		return tfErr.GetDiag()
+	}
+
+	_, err = isWaitForShareSnapshotDeleted(context, vpcClient, parts[0], parts[1], d.Timeout(schema.TimeoutDelete))
+	if err != nil {
+		return flex.TerraformErrorf(err, fmt.Sprintf("isWaitForShareSnapshotDeleted failed: %s", err.Error()), "ibm_is_share_snapshot", "delete").GetDiag()
 	}
 
 	d.SetId("")
@@ -701,12 +727,39 @@ func ResourceIBMIsShareSnapshotZoneReferenceToMap(model *vpcv1.ZoneReference) (m
 	return modelMap, nil
 }
 
+func isWaitForShareSnapshotDeleted(context context.Context, vpcClient *vpcv1.VpcV1, shareid string, shareSnapshotId string, timeout time.Duration) (interface{}, error) {
+	log.Printf("Waiting for share snapshot (%s) to be deleted.", shareSnapshotId)
+
+	stateConf := &resource.StateChangeConf{
+		Pending: []string{"deleting"},
+		Target:  []string{"done"},
+		Refresh: func() (interface{}, string, error) {
+			shareSnapshot, response, err := vpcClient.GetShareSnapshotWithContext(context, &vpcv1.GetShareSnapshotOptions{
+				ShareID: &shareid,
+				ID:      &shareSnapshotId,
+			})
+			if err != nil {
+				if response != nil && response.StatusCode == 404 {
+					return shareSnapshot, "done", nil
+				}
+				return nil, "", fmt.Errorf("Error Getting share snapshot: %s\n%s", err, response)
+			}
+			return shareSnapshot, "deleting", nil
+		},
+		Timeout:    timeout,
+		Delay:      5 * time.Second,
+		MinTimeout: 5 * time.Second,
+	}
+
+	return stateConf.WaitForState()
+}
+
 func isWaitForShareSnapshotAvailable(context context.Context, vpcClient *vpcv1.VpcV1, shareid string, shareSnapshotId string, d *schema.ResourceData, timeout time.Duration) (interface{}, error) {
 	log.Printf("Waiting for share snapshot (%s) to be available.", shareid)
 
 	stateConf := &resource.StateChangeConf{
 		Pending:    []string{"updating", "pending", "waiting"},
-		Target:     []string{"available", "failed"},
+		Target:     []string{"available"},
 		Refresh:    isShareSnapshotRefreshFunc(context, vpcClient, shareid, shareSnapshotId, d),
 		Timeout:    timeout,
 		Delay:      10 * time.Second,
@@ -728,15 +781,14 @@ func isShareSnapshotRefreshFunc(context context.Context, vpcClient *vpcv1.VpcV1,
 			return nil, "", fmt.Errorf("Error Getting share snapshot: %s\n%s", err, response)
 		}
 		d.Set("status", *shareSnapshot.Status)
-		if *shareSnapshot.Status == "available" || *shareSnapshot.Status == "failed" {
-
-			if *shareSnapshot.Status == "available" {
-				if _, ok := d.GetOk("tags"); ok && len(shareSnapshot.UserTags) == 0 {
-					return shareSnapshot, "pending", nil
-				}
+		if *shareSnapshot.Status == "failed" {
+			return shareSnapshot, "failed", fmt.Errorf("The share snapshot %s is in failed state", shareSnapshotId)
+		}
+		if *shareSnapshot.Status == "available" {
+			if _, ok := d.GetOk("tags"); ok && len(shareSnapshot.UserTags) == 0 {
+				return shareSnapshot, "pending", nil
 			}
 			return shareSnapshot, *shareSnapshot.Status, nil
-
 		}
 		return shareSnapshot, "pending", nil
 	}

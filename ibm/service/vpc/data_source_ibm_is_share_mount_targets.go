@@ -321,12 +321,14 @@ func dataSourceIBMIsShareTargetsRead(context context.Context, d *schema.Resource
 	}
 	d.SetId(dataSourceIBMIsShareTargetsID(d))
 
-	if len(allrecs) > 0 {
-		err = d.Set("mount_targets", dataSourceShareMountTargetCollectionFlattenTargets(allrecs))
-		if err != nil {
-			err = fmt.Errorf("Error setting mount_targets: %s", err)
-			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "(Data) ibm_is_share_mount_targets", "read", "set-mount_targets").GetDiag()
-		}
+	mountTargets := dataSourceShareMountTargetCollectionFlattenTargets(allrecs)
+	if mountTargets == nil {
+		mountTargets = []map[string]interface{}{}
+	}
+	err = d.Set("mount_targets", mountTargets)
+	if err != nil {
+		err = fmt.Errorf("Error setting mount_targets: %s", err)
+		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "(Data) ibm_is_share_mount_targets", "read", "set-mount_targets").GetDiag()
 	}
 
 	return nil

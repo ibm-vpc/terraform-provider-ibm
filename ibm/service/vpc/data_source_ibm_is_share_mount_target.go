@@ -305,10 +305,14 @@ func dataSourceIBMIsShareTargetRead(context context.Context, d *schema.ResourceD
 			return tfErr.GetDiag()
 		}
 		for _, sharesItem := range shareCollection.Shares {
-			if *sharesItem.Name == share_name {
+			if sharesItem.Name != nil && *sharesItem.Name == share_name {
 				share_id = *sharesItem.ID
 				break
 			}
+		}
+		if share_id == "" {
+			err = fmt.Errorf("no share found with name %q", share_name)
+			return flex.TerraformErrorf(err, err.Error(), "(Data) ibm_is_share_mount_target", "read").GetDiag()
 		}
 	}
 	if share_target_name != "" {
@@ -324,10 +328,14 @@ func dataSourceIBMIsShareTargetRead(context context.Context, d *schema.ResourceD
 			return tfErr.GetDiag()
 		}
 		for _, targetsItem := range shareTargetCollection.MountTargets {
-			if *targetsItem.Name == share_target_name {
+			if targetsItem.Name != nil && *targetsItem.Name == share_target_name {
 				shareTarget = &targetsItem
 				break
 			}
+		}
+		if shareTarget == nil {
+			err = fmt.Errorf("no mount target found with name %q on share %s", share_target_name, share_id)
+			return flex.TerraformErrorf(err, err.Error(), "(Data) ibm_is_share_mount_target", "read").GetDiag()
 		}
 	} else {
 		getShareTargetOptions := &vpcv1.GetShareMountTargetOptions{}
@@ -349,7 +357,7 @@ func dataSourceIBMIsShareTargetRead(context context.Context, d *schema.ResourceD
 			return flex.DiscriminatedTerraformErrorf(err, err.Error(), "(Data) ibm_is_share_mount_target", "read", "set-access_control_mode").GetDiag()
 		}
 	}
-	if err = d.Set("created_at", shareTarget.CreatedAt.String()); err != nil {
+	if err = d.Set("created_at", flex.DateTimeToString(shareTarget.CreatedAt)); err != nil {
 		err = fmt.Errorf("Error setting created_at: %s", err)
 		return flex.DiscriminatedTerraformErrorf(err, err.Error(), "(Data) ibm_is_share_mount_target", "read", "set-created_at").GetDiag()
 	}
