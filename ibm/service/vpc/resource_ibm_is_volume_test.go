@@ -1223,3 +1223,71 @@ func TestAccIBMISVolume_clearUserTags(t *testing.T) {
 		},
 	})
 }
+
+// delete_all_snapshots must only delete snapshots when it is changed to true, not on every update while it is true.
+func TestAccIBMISVolume_deleteAllSnapshotsOnlyOnChange(t *testing.T) {
+	var vol string
+	vpcname := fmt.Sprintf("tf-vpc-%d", acctest.RandIntRange(10, 100))
+	insname := fmt.Sprintf("tf-instance-%d", acctest.RandIntRange(10, 100))
+	subnetname := fmt.Sprintf("tf-subnet-%d", acctest.RandIntRange(10, 100))
+	sshname := fmt.Sprintf("tf-ssh-%d", acctest.RandIntRange(10, 100))
+	volName := fmt.Sprintf("tf-vol-%d", acctest.RandIntRange(10, 100))
+	volName2 := volName + "-upd"
+	snapName := fmt.Sprintf("tf-snap-%d", acctest.RandIntRange(10, 100))
+
+	// volume attached to an instance with delete_all_snapshots = true from creation, plus a snapshot of it
+	cfg := func(volumeName string) string {
+		return testAccCheckIBMISVolumeAttachedConfig(vpcname, subnetname, sshname, testAccIBMISVolumePublicKey, insname,
+			fmt.Sprintf(`name = "%s"
+		profile              = "10iops-tier"
+		zone                 = "%s"
+		delete_all_snapshots = true`, volumeName, acc.ISZoneName)) + fmt.Sprintf(`
+	resource "ibm_is_snapshot" "snap" {
+		name          = "%s"
+		source_volume = ibm_is_volume.storage.id
+		depends_on    = [ibm_is_instance.testacc_instance]
+	}`, snapName)
+	}
+	countSnapshots := func(want int) resource.TestCheckFunc {
+		return func(s *terraform.State) error {
+			rs, ok := s.RootModule().Resources["ibm_is_volume.storage"]
+			if !ok {
+				return errors.New("Not found: ibm_is_volume.storage")
+			}
+			sess, _ := acc.TestAccProvider.Meta().(conns.ClientSession).VpcV1API()
+			list, _, err := sess.ListSnapshots(&vpcv1.ListSnapshotsOptions{SourceVolumeID: &rs.Primary.ID})
+			if err != nil {
+				return err
+			}
+			if len(list.Snapshots) != want {
+				return fmt.Errorf("expected %d snapshot(s) for volume %s, got %d", want, rs.Primary.ID, len(list.Snapshots))
+			}
+			return nil
+		}
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVolumeDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config: cfg(volName),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "delete_all_snapshots", "true"),
+					countSnapshots(1),
+				),
+			},
+			{
+				// unrelated update (rename) while the flag stays true: the snapshot must survive
+				Config: cfg(volName2),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", vol),
+					resource.TestCheckResourceAttr("ibm_is_volume.storage", "name", volName2),
+					countSnapshots(1),
+				),
+			},
+		},
+	})
+}

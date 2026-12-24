@@ -974,8 +974,11 @@ func resourceIBMISVolumeUpdate(context context.Context, d *schema.ResourceData, 
 	hasNameChanged := false
 	delete := false
 
-	if delete_all_snapshots, ok := d.GetOk(isVolumeDeleteAllSnapshots); ok && delete_all_snapshots.(bool) {
-		delete = true
+	// only act when delete_all_snapshots is changed to true, not on every update while it is true
+	if d.HasChange(isVolumeDeleteAllSnapshots) {
+		if delete_all_snapshots, ok := d.GetOk(isVolumeDeleteAllSnapshots); ok && delete_all_snapshots.(bool) {
+			delete = true
+		}
 	}
 
 	if d.HasChange(isVolumeName) {
@@ -999,7 +1002,11 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 	}
 	var capacity int64
 	if delete {
-		deleteAllSnapshots(sess, id)
+		if err := deleteAllSnapshots(sess, id); err != nil {
+			tfErr := flex.TerraformErrorf(err, err.Error(), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
 	}
 
 	if d.HasChange(isVolumeAccessTags) {
