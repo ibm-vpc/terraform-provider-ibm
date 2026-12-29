@@ -665,7 +665,12 @@ func volCreate(context context.Context, d *schema.ResourceData, meta interface{}
 		}
 	}
 	if allowedUse, ok := d.GetOk("allowed_use"); ok && len(allowedUse.([]interface{})) > 0 {
-		allowedUseModel, _ := ResourceIBMIsVolumeAllowedUseMapToVolumeAllowedUsePrototype(allowedUse.([]interface{})[0].(map[string]interface{}))
+		allowedUseModel, err := ResourceIBMIsVolumeAllowedUseMapToVolumeAllowedUsePrototype(allowedUse.([]interface{})[0].(map[string]interface{}))
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("ResourceIBMIsVolumeAllowedUseMapToVolumeAllowedUsePrototype failed: %s", err.Error()), "ibm_is_volume", "create")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
 		volTemplate.AllowedUse = allowedUseModel
 	}
 
@@ -969,8 +974,11 @@ func resourceIBMISVolumeUpdate(context context.Context, d *schema.ResourceData, 
 	hasNameChanged := false
 	delete := false
 
-	if delete_all_snapshots, ok := d.GetOk(isVolumeDeleteAllSnapshots); ok && delete_all_snapshots.(bool) {
-		delete = true
+	// only act when delete_all_snapshots is changed to true, not on every update while it is true
+	if d.HasChange(isVolumeDeleteAllSnapshots) {
+		if delete_all_snapshots, ok := d.GetOk(isVolumeDeleteAllSnapshots); ok && delete_all_snapshots.(bool) {
+			delete = true
+		}
 	}
 
 	if d.HasChange(isVolumeName) {
@@ -994,7 +1002,11 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 	}
 	var capacity int64
 	if delete {
-		deleteAllSnapshots(sess, id)
+		if err := deleteAllSnapshots(sess, id); err != nil {
+			tfErr := flex.TerraformErrorf(err, err.Error(), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
 	}
 
 	if d.HasChange(isVolumeAccessTags) {
@@ -1034,6 +1046,20 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 		ID: &id,
 	}
 	options.IfMatch = &eTag
+
+	// refreshETag re-reads the volume and sets options.IfMatch to its current ETag. It is called right
+	// before a PATCH that follows earlier PATCH/wait cycles so that a stale If-Match is never sent.
+	refreshETag := func() diag.Diagnostics {
+		_, resp, err := sess.GetVolumeWithContext(context, &vpcv1.GetVolumeOptions{ID: &id})
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("GetVolumeWithContext failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
+		eTag = resp.Headers.Get("ETag")
+		options.IfMatch = &eTag
+		return nil
+	}
 
 	// bandwidth update
 	hasBandwidthChanged := false
@@ -1097,7 +1123,12 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 	}
 
 	if d.HasChange("allowed_use") && len(d.Get("allowed_use").([]interface{})) > 0 {
-		allowedUseModel, _ := ResourceIBMIsInstanceMapToVolumeAllowedUsePatchPrototype(d.Get("allowed_use").([]interface{})[0].(map[string]interface{}))
+		allowedUseModel, err := ResourceIBMIsVolumeMapToVolumeAllowedUsePatch(d.Get("allowed_use").([]interface{})[0].(map[string]interface{}))
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("ResourceIBMIsVolumeMapToVolumeAllowedUsePatch failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
 		optionsget := &vpcv1.GetVolumeOptions{
 			ID: &id,
 		}
@@ -1136,6 +1167,10 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("isWaitForVolumeAvailable failed: %s", err.Error()), "ibm_is_volume", "update")
 			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
 			return tfErr.GetDiag()
+		}
+		// the PATCH above used its own options/eTag, so the outer If-Match is now stale for the PATCHes below
+		if diags := refreshETag(); diags != nil {
+			return diags
 		}
 	}
 
@@ -1212,16 +1247,12 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 				return tfErr.GetDiag()
 			}
 		}
-		if d.HasChange(isVolumeProfileName) {
-			profile := d.Get(isVolumeProfileName).(string)
-			volumeProfilePatchModel.Profile = &vpcv1.VolumeProfileIdentity{
-				Name: &profile,
-			}
-		} else if d.HasChange(isVolumeIops) {
-			profile := d.Get(isVolumeProfileName).(string)
-			volumeProfilePatchModel.Profile = &vpcv1.VolumeProfileIdentity{
-				Name: &profile,
-			}
+		// profile is always sent; iops is sent whenever it changed, including together with a profile change
+		profile := d.Get(isVolumeProfileName).(string)
+		volumeProfilePatchModel.Profile = &vpcv1.VolumeProfileIdentity{
+			Name: &profile,
+		}
+		if d.HasChange(isVolumeIops) {
 			iops := int64(d.Get(isVolumeIops).(int))
 			volumeProfilePatchModel.Iops = &iops
 		}
@@ -1331,44 +1362,42 @@ func volUpdate(context context.Context, d *schema.ResourceData, meta interface{}
 
 	// user tags update
 	if d.HasChange(isVolumeTags) {
-		var userTags *schema.Set
+		// Always send user_tags on change; an empty set must be sent as [] so that all user tags are cleared.
+		userTagsArray := []string{}
 		if v, ok := d.GetOk(isVolumeTags); ok {
-			userTags = v.(*schema.Set)
-			if userTags != nil && userTags.Len() != 0 {
-				userTagsArray := make([]string, userTags.Len())
-				for i, userTag := range userTags.List() {
-					userTagStr := userTag.(string)
-					userTagsArray[i] = userTagStr
-				}
-				schematicTags := os.Getenv("IC_ENV_TAGS")
-				var envTags []string
-				if schematicTags != "" {
-					envTags = strings.Split(schematicTags, ",")
-					userTagsArray = append(userTagsArray, envTags...)
-				}
-				volumeNamePatchModel := &vpcv1.VolumePatch{}
-				volumeNamePatchModel.UserTags = userTagsArray
-				volumeNamePatch, err := volumeNamePatchModel.AsPatch()
-				if err != nil {
-					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("volumeNamePatchModel.AsPatch() failed: %s", err.Error()), "ibm_is_volume", "update")
-					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-					return tfErr.GetDiag()
-				}
-				options.IfMatch = &eTag
-				options.VolumePatch = volumeNamePatch
-				_, response, err = sess.UpdateVolumeWithContext(context, options)
-				if err != nil {
-					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("UpdateVolumeWithContext failed: %s", err.Error()), "ibm_is_volume", "update")
-					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-					return tfErr.GetDiag()
-				}
-				_, err = isWaitForVolumeAvailable(sess, d.Id(), d.Timeout(schema.TimeoutCreate))
-				if err != nil {
-					tfErr := flex.TerraformErrorf(err, fmt.Sprintf("isWaitForVolumeAvailable failed: %s", err.Error()), "ibm_is_volume", "update")
-					log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
-					return tfErr.GetDiag()
+			if userTags, ok := v.(*schema.Set); ok && userTags != nil {
+				for _, userTag := range userTags.List() {
+					userTagsArray = append(userTagsArray, userTag.(string))
 				}
 			}
+		}
+		if schematicTags := os.Getenv("IC_ENV_TAGS"); schematicTags != "" {
+			userTagsArray = append(userTagsArray, strings.Split(schematicTags, ",")...)
+		}
+		volumeNamePatchModel := &vpcv1.VolumePatch{}
+		volumeNamePatchModel.UserTags = userTagsArray
+		volumeNamePatch, err := volumeNamePatchModel.AsPatch()
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("volumeNamePatchModel.AsPatch() failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
+		// capacity (and other) PATCHes above change the ETag; use the latest one
+		if diags := refreshETag(); diags != nil {
+			return diags
+		}
+		options.VolumePatch = volumeNamePatch
+		_, _, err = sess.UpdateVolumeWithContext(context, options)
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("UpdateVolumeWithContext failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
+		}
+		_, err = isWaitForVolumeAvailable(sess, d.Id(), d.Timeout(schema.TimeoutCreate))
+		if err != nil {
+			tfErr := flex.TerraformErrorf(err, fmt.Sprintf("isWaitForVolumeAvailable failed: %s", err.Error()), "ibm_is_volume", "update")
+			log.Printf("[DEBUG]\n%s", tfErr.GetDebugMessage())
+			return tfErr.GetDiag()
 		}
 	}
 
@@ -1533,6 +1562,17 @@ func isVolumeRefreshFunc(client *vpcv1.VpcV1, id string) resource.StateRefreshFu
 			return vol, isVolumeProvisioningDone, nil
 		}
 
+		// a failed volume never becomes available, so stop waiting and report why instead of timing out
+		if *vol.Status == "failed" {
+			reasons := make([]string, 0, len(vol.StatusReasons))
+			for _, reason := range vol.StatusReasons {
+				if reason.Code != nil && reason.Message != nil {
+					reasons = append(reasons, fmt.Sprintf("%s: %s", *reason.Code, *reason.Message))
+				}
+			}
+			return vol, "failed", fmt.Errorf("[ERROR] Volume %s is in failed state. Status reasons: [%s]", id, strings.Join(reasons, "; "))
+		}
+
 		return vol, isVolumeProvisioning, nil
 	}
 }
@@ -1561,7 +1601,7 @@ func ResourceIBMIsVolumeAllowedUseMapToVolumeAllowedUsePrototype(modelMap map[st
 	return model, nil
 }
 
-func ResourceIBMIsInstanceMapToVolumeAllowedUsePatchPrototype(modelMap map[string]interface{}) (*vpcv1.VolumeAllowedUsePatch, error) {
+func ResourceIBMIsVolumeMapToVolumeAllowedUsePatch(modelMap map[string]interface{}) (*vpcv1.VolumeAllowedUsePatch, error) {
 	model := &vpcv1.VolumeAllowedUsePatch{}
 	if modelMap["api_version"] != nil && modelMap["api_version"].(string) != "" {
 		model.ApiVersion = core.StringPtr(modelMap["api_version"].(string))
