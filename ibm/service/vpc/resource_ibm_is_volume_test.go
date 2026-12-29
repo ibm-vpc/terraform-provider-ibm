@@ -567,6 +567,67 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVE
 	})
 }
 
+func TestAccIBMISVolumeDeleteWhileAttached(t *testing.T) {
+	insname := fmt.Sprintf("tf-ins-%d", acctest.RandIntRange(10, 100))
+	volname := fmt.Sprintf("tf-vol-%d", acctest.RandIntRange(10, 100))
+	vpcname := fmt.Sprintf("tf-vpc-%d", acctest.RandIntRange(10, 100))
+	subnetname := fmt.Sprintf("tf-subnet-%d", acctest.RandIntRange(10, 100))
+	sshname := fmt.Sprintf("tf-ssh-%d", acctest.RandIntRange(10, 100))
+	publicKey := strings.TrimSpace(`
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCKVmnMOlHKcZK8tpt3MP1lqOLAcqcJzhsvJcjscgVERRN7/9484SOBJ3HSKxxNG5JN8owAjy5f9yYwcUg+JaUVuytn5Pv3aeYROHGGg+5G346xaq3DAwX6Y5ykr2fvjObgncQBnuU5KHWCECO/4h8uWuwh/kfniXPVjFToc+gnkqA+3RKpAecZhFXwfalQ9mMuYGFxn+fwn8cYEApsJbsEmb0iJwPiZ5hjFC8wREuiTlhPHDgkBLOiycd20op2nXzDbHfCHInquEe/gYxEitALONxm0swBOwJZwlTDOB7C6y2dzlrtxr1L59m7pCkWI4EtTRLvleehBoj3u7jB4usR
+`)
+	var volID string
+	resource.Test(t, resource.TestCase{
+		PreCheck:     func() { acc.TestAccPreCheck(t) },
+		Providers:    acc.TestAccProviders,
+		CheckDestroy: testAccCheckIBMISVolumeDestroy,
+		Steps: []resource.TestStep{
+			{
+				// Create the instance and an unattached volume, then attach the
+				// volume outside of terraform so that deleting the volume
+				// resource has to detach it first.
+				Config: testAccCheckIBMISVolumeDeleteWhileAttachedConfig(vpcname, subnetname, sshname, publicKey, insname, volname, true),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckIBMISVolumeExists("ibm_is_volume.storage", volID),
+					testAccAttachIBMISVolumeOutsideTerraform("ibm_is_instance.testacc_instance", "ibm_is_volume.storage"),
+				),
+			},
+			{
+				// Removing the volume runs volDelete, which must wait for the
+				// attachment to be gone before calling DeleteVolume.
+				Config: testAccCheckIBMISVolumeDeleteWhileAttachedConfig(vpcname, subnetname, sshname, publicKey, insname, volname, false),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("ibm_is_instance.testacc_instance", "name", insname),
+				),
+			},
+		},
+	})
+}
+
+func testAccAttachIBMISVolumeOutsideTerraform(instanceName, volumeName string) resource.TestCheckFunc {
+	return func(s *terraform.State) error {
+		ins, ok := s.RootModule().Resources[instanceName]
+		if !ok {
+			return fmt.Errorf("Not found: %s", instanceName)
+		}
+		vol, ok := s.RootModule().Resources[volumeName]
+		if !ok {
+			return fmt.Errorf("Not found: %s", volumeName)
+		}
+
+		sess, _ := acc.TestAccProvider.Meta().(conns.ClientSession).VpcV1API()
+		attachName := "tf-out-of-band-att"
+		_, _, err := sess.CreateInstanceVolumeAttachment(&vpcv1.CreateInstanceVolumeAttachmentOptions{
+			InstanceID: &ins.Primary.ID,
+			Name:       &attachName,
+			Volume: &vpcv1.VolumeAttachmentPrototypeVolumeVolumeIdentityVolumeIdentityByID{
+				ID: &vol.Primary.ID,
+			},
+		})
+		return err
+	}
+}
+
 func testAccCheckIBMISVolumeDestroy(s *terraform.State) error {
 
 	sess, _ := acc.TestAccProvider.Meta().(conns.ClientSession).VpcV1API()
@@ -811,6 +872,53 @@ func testAccCheckIBMISVolumeAttachmentDeleteConfig(vpcname, subnetname, sshname,
 		}
 `, capacityArray, acc.ISZoneName, vpcname, subnetname, acc.ISZoneName, sshname, publicKey, insname, acc.IsImage, acc.InstanceProfileName, acc.ISZoneName)
 
+}
+
+func testAccCheckIBMISVolumeDeleteWhileAttachedConfig(vpcname, subnetname, sshname, publicKey, insname, volname string, withVolume bool) string {
+	volume := ""
+	if withVolume {
+		// Intentionally not referenced by the instance, so terraform has no
+		// dependency that would detach it before deleting it.
+		volume = fmt.Sprintf(`
+		resource "ibm_is_volume" "storage" {
+			name     = "%s"
+			profile  = "general-purpose"
+			zone     = "%s"
+			capacity = 10
+		}
+		`, volname, acc.ISZoneName)
+	}
+	return fmt.Sprintf(`
+		%s
+
+		resource "ibm_is_vpc" "testacc_vpc" {
+			name = "%s"
+		}
+
+		resource "ibm_is_subnet" "testacc_subnet" {
+			name                     = "%s"
+			vpc                      = ibm_is_vpc.testacc_vpc.id
+			zone                     = "%s"
+			total_ipv4_address_count = 16
+		}
+
+		resource "ibm_is_ssh_key" "testacc_sshkey" {
+			name       = "%s"
+			public_key = "%s"
+		}
+
+		resource "ibm_is_instance" "testacc_instance" {
+			name    = "%s"
+			image   = "%s"
+			profile = "%s"
+			primary_network_interface {
+				subnet = ibm_is_subnet.testacc_subnet.id
+			}
+			vpc  = ibm_is_vpc.testacc_vpc.id
+			zone = "%s"
+			keys = [ibm_is_ssh_key.testacc_sshkey.id]
+		}
+`, volume, vpcname, subnetname, acc.ISZoneName, sshname, publicKey, insname, acc.IsImage, acc.InstanceProfileName, acc.ISZoneName)
 }
 
 func testAccCheckIBMISVolumeCapacityConfig(vpcname, subnetname, sshname, publicKey, name, volName string, capacity int64) string {

@@ -74,6 +74,7 @@ resource "ibm_is_volume" "storage" {
 The `ibm_is_volume` resource provides the following [Timeouts](https://www.terraform.io/docs/language/resources/syntax.html) configuration options:
 
 - **create** - (Default 10 minutes) Used for creating instance.
+- **update** - (Default 10 minutes) Used for waiting on a volume to detach from an instance before it is deleted.
 - **delete** - (Default 10 minutes) Used for deleting instance.
 
 
